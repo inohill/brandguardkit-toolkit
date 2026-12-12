@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Run full verification suite (n8n, CLI, offline verifier)
+        run: pnpm run verify
+      - name: Secret & private-core leak guard
+        run: |
+          if [ -d "packages/core" ]; then echo "Forbidden packages/core detected"; exit 1; fi
+          if grep -rnE "sk_live_[A-Za-z0-9]{10,}|whsec_[A-Za-z0-9]{10,}|bg_live_[A-Za-z0-9]{10,}" packages templates verifier skills; then
+            echo "Forbidden secret literal detected"; exit 1;
+          fi

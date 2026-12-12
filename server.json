@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.knovalabs/brandguardkit",
+  "title": "BrandGuardKit MAP Evidence & Compliance MCP",
+  "description": "Pay-per-call Amazon US, Walmart US, and Google Shopping US MAP compliance evidence with deterministic 3-State Noise Gate and RFC 8785 JCS SHA-256 Sealed Receipts.",
+  "version": "1.3.0",
+  "websiteUrl": "https://brandguardkit.knovalabs.com",
+  "repository": {
+    "url": "https://github.com/inohill/brandguardkit-toolkit",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://brandguardkit.knovalabs.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "brandguardkit",
+      "version": "1.3.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

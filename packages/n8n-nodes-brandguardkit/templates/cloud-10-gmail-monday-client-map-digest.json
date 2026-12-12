@@ -1,0 +1,466 @@
+{
+  "name": "BrandGuardKit Cloud 10 — Gmail Monday Client Executive MAP Digest",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_connector_variant",
+    "connectorTarget": "Gmail",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+  },
+  "nodes": [
+    {
+      "id": "gmail-master",
+      "name": "Gmail MAP Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -240
+      ],
+      "parameters": {
+        "content": "![BrandGuardKit Banner](https://brandguardkit.knovalabs.com/covers/map-monitoring-software-pricing-2026.jpg#full-width)\n\n## BrandGuardKit Cloud 10 — Gmail Monday Client Executive MAP Digest\n\n### How it works\n1. **00 · Configure Brand & Connector** sets your ASIN, MAP floor, and Gmail destination fields in one place (pre-wired for `demo: true` at `$0.00`).\n2. **Binding Quote → 3-Channel Scan** checks Amazon US, Walmart US, and Google Shopping US with deterministic 3-lane noise filtering (Used returns, promos, and wrong sizes excluded).\n3. **4-Way Verdict Switch** prevents HTTP 200 CAPTCHA \"fake green\" alerts by routing `INCONCLUSIVE` runs away from client updates.\n4. **Compose Clean HTML Client Digest** maps confirmed New-condition violations, filtered noise counts, and the RFC 8785 SHA-256 verification link directly into **Gmail** schema.\n- Formats a calm, white-label Monday morning HTML email showing Confirmed Violations alongside **False Alarms Filtered** so clients see your agency's vetting judgment immediately.\n\n### Setup\n- Click **Test Workflow** right now — runs keyless in `demo: true` mode (`$0.00`).\n- Connect n8n's built-in **Gmail (Create Draft or Send)** node after the composer — we recommend **Create Draft** first for 2-minute human review!\n- Ready for live client SKUs? Claim **$1.00 free** (6 live 3-channel checks) at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-gmail).\n\n### Customization\n- Swap the Manual Trigger for a Monday 7:00 AM **Schedule Trigger** — logical key `brand-asin-yyyy-WW` prevents double billing on restarts.\n- Verify any sealed receipt offline at [map-evidence-verifier](https://brandguardkit.knovalabs.com/tools/map-evidence-verifier).",
+        "height": 660,
+        "width": 340,
+        "color": 3
+      }
+    },
+    {
+      "id": "gmail-z1",
+      "name": "Phase 1 · Input & 1-Box Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Trigger & 1-Box Config\nEdit ASIN, MAP floor, and destination fields once.",
+        "height": 340,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "gmail-z2",
+      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "height": 340,
+        "width": 620,
+        "color": 5
+      }
+    },
+    {
+      "id": "gmail-z3",
+      "name": "Phase 3 · Gmail Executive Digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Honest 4-Way Routing -> Gmail\nMaps verified proof & SHA-256 seal into Gmail.",
+        "height": 340,
+        "width": 680,
+        "color": 6
+      }
+    },
+    {
+      "id": "gmail-z4",
+      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        420
+      ],
+      "parameters": {
+        "content": "### 4. Zero Silent Failures\n3x retry + continueErrorOutput catches errors at `$0`.",
+        "height": 220,
+        "width": 620,
+        "color": 7
+      }
+    },
+    {
+      "id": "gmail-t1",
+      "name": "Manual Trigger (Test Gmail Flow)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        190
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "gmail-cfg",
+      "name": "00 · Configure Brand & Connector",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        310,
+        190
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "gmail-c1",
+              "name": "brand_id",
+              "type": "string",
+              "value": "demo_brand"
+            },
+            {
+              "id": "gmail-c2",
+              "name": "asin",
+              "type": "string",
+              "value": "B0758JHZM3"
+            },
+            {
+              "id": "gmail-c3",
+              "name": "map_floor_usd",
+              "type": "number",
+              "value": 349.95
+            },
+            {
+              "id": "gmail-c4",
+              "name": "demo_mode",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "gmail-c5",
+              "name": "logical_idempotency_key",
+              "type": "string",
+              "value": "={{ 'demo_brand-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-gmail' }}"
+            },
+            {
+              "id": "gm-to",
+              "name": "client_recipient_email",
+              "type": "string",
+              "value": "brand-vp@example.com"
+            },
+            {
+              "id": "gm-ag",
+              "name": "agency_name",
+              "type": "string",
+              "value": "Your Agency Name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gmail-quote",
+      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        190
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-10-gmail-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $json.demo_mode, op: 'scan', input: ( { brand_id: $json.brand_id, asin: $json.asin, map_floor_cents: Math.round(Number($json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } ) }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "gmail-scan",
+      "name": "02 · Run 3-Channel MAP Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        190
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-10-gmail-v1"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "gmail-sw",
+      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1280,
+        190
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Violations",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "VIOLATIONS_FOUND",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "NeedsReview",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "NEEDS_REVIEW",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Clean",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "CLEAN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Inconclusive",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "INCONCLUSIVE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "gmail-map",
+      "name": "Compose Clean HTML Client Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        190
+      ],
+      "parameters": {
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nconst rowsHtml = rows.length\n  ? rows.map((r) => `<tr><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\">${r.marketplace}</td><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\">${r.seller_label ?? \"Unknown\"} (<code>${r.seller_id ?? \"n/a\"}</code>)</td><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\"><strong>$${((r.effective_price_cents ?? 0) / 100).toFixed(2)}</strong></td></tr>`).join(\"\")\n  : `<tr><td colspan=\"3\" style=\"padding:10px;color:#0f6e4a;\"><strong>All Clear:</strong> Zero confirmed New-condition violations detected across monitored channels.</td></tr>`;\nreturn [{\n  json: {\n    connector: \"gmail\",\n    to: cfg.client_recipient_email,\n    subject: `[${cfg.agency_name}] Weekly 3-Channel MAP Brief · ${cfg.asin} (${rows.length} Confirmed)`,\n    html: `<div style=\"font-family:system-ui,-apple-system,sans-serif;max-width:640px;color:#241735;\">\n      <h2 style=\"margin:0 0 8px;\">Weekly 3-Channel MAP Evidence Brief</h2>\n      <p style=\"margin:0 0 14px;color:#514959;\">ASIN <strong>${cfg.asin}</strong> · Floor <strong>$${Number(cfg.map_floor_usd).toFixed(2)}</strong> · Observed ${scan.observed_at_utc}</p>\n      <p style=\"padding:10px 14px;background:#faf8f5;border-left:3px solid #5a189a;font-size:14px;\"><strong>Verification Summary:</strong> ${scan.counts?.flagged_comparable ?? 0} Confirmed Violations · ${scan.counts?.needs_review ?? 0} Needs Review · <strong>${scan.counts?.excluded ?? 0} False Alarms Filtered</strong> (Used returns, active promos, or wrong sizes excluded before hitting your inbox).</p>\n      <table style=\"width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;\"><thead><tr style=\"background:#f3efe8;text-align:left;\"><th style=\"padding:8px;\">Marketplace</th><th style=\"padding:8px;\">Seller (Permanent ID)</th><th style=\"padding:8px;\">Price</th></tr></thead><tbody>${rowsHtml}</tbody></table>\n      <p style=\"font-size:12px;color:#756b7e;\">Tamper-proof RFC 8785 SHA-256 Seal: <code>${scan.evidence_sha256}</code> · <a href=\"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\">Verify offline</a></p>\n    </div>`\n  }\n}];"
+      }
+    },
+    {
+      "id": "gmail-err",
+      "name": "Safety Net · Capture Error ($0)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-10-gmail-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Test Gmail Flow)": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure Brand & Connector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Configure Brand & Connector": {
+      "main": [
+        [
+          {
+            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 · Binding Pre-Flight Quote ($0)": {
+      "main": [
+        [
+          {
+            "node": "02 · Run 3-Channel MAP Scan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Run 3-Channel MAP Scan": {
+      "main": [
+        [
+          {
+            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · 4-Way Verdict & Coverage Switch": {
+      "main": [
+        [
+          {
+            "node": "Compose Clean HTML Client Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compose Clean HTML Client Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compose Clean HTML Client Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

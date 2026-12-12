@@ -1,0 +1,51 @@
+{
+  "name": "@brandguardkit/n8n-nodes-brandguardkit",
+  "version": "1.3.0",
+  "description": "Official BrandGuardKit community node for n8n (advertised-price MAP evidence, deterministic 3-state noise gate, zero external runtime dependencies)",
+  "license": "MIT",
+  "homepage": "https://brandguardkit.knovalabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/inohill/brandguardkit-toolkit.git",
+    "directory": "packages/n8n-nodes-brandguardkit"
+  },
+  "bugs": {
+    "url": "https://github.com/inohill/brandguardkit-toolkit/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n-nodes",
+    "n8n",
+    "brandguardkit",
+    "map-monitoring"
+  ],
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/BrandGuardKitApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/BrandGuardKit/BrandGuardKit.node.js"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "test": "pnpm run build && node --test tests/*.test.mjs",
+    "lint:n8n": "node scripts/lint-n8n-package.mjs"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "n8n-workflow": "^3.5.3",
+    "typescript": "^7.0.2"
+  }
+}

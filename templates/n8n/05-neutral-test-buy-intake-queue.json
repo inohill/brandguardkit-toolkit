@@ -1,0 +1,208 @@
+{
+  "name": "BrandGuardKit 05 — Neutral Test-Buy Evidence Intake Queue (Native Node + Sticky UX)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "native_node",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Neutral Test-Buy Records preserve both observed_differences[] and contrary_or_matching_evidence[] for counsel review."
+  },
+  "nodes": [
+    {
+      "id": "n5-master",
+      "name": "Overview — Counsel Neutral Test-Buy Queue",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        40
+      ],
+      "parameters": {
+        "content": "![Counsel MAP Evidence Pack](https://brandguardkit.knovalabs.com/covers/map-violation-evidence-pack-for-counsel.jpg#full-width)\n\n## Counsel Neutral Test-Buy Intake Queue (Native Node)\nAuto-paginates immutable BrandGuardKit snapshots into neutral Test-Buy records preserving both matching and contrary evidence for brand counsel.\n\n### How it works\n1. Runs a 3-channel scan with deterministic logical idempotency key.\n2. Auto-paginates `getEvidence` (`bucket: prefilled_test_buy_records`, `autoPaginate: true`) at **$0.00**.\n3. Exports clean rows ready for Google Sheets, Notion, or legal case trackers.\n\n### Setup\n- Click **Test Workflow** right now for a **$0.00** demo run.\n- Verify any sealed JSON offline at [brandguardkit.knovalabs.com/tools/map-evidence-verifier](https://brandguardkit.knovalabs.com/tools/map-evidence-verifier).",
+        "height": 580,
+        "width": 460,
+        "color": 3
+      }
+    },
+    {
+      "id": "n5-z1",
+      "name": "Phase 1 · SKU Policy Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. SKU Config\nSet target ASIN and MAP floor here.",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "n5-z2",
+      "name": "Phase 2 · Scan & Auto-Paginated Evidence",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Scan -> Auto-Paginate Test-Buy Queue\nFetches every neutral record safely without dropping items.",
+        "height": 360,
+        "width": 920,
+        "color": 5
+      }
+    },
+    {
+      "id": "t1",
+      "name": "Manual Trigger (Build Demo Test-Buy Queue)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "t2",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "tk1",
+              "name": "logical_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-tbq' }}"
+            },
+            {
+              "id": "ti1",
+              "name": "scan_input",
+              "type": "object",
+              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t3",
+      "name": "Quote Demo Scan",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        620,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "scan",
+        "inputJson": "={{ JSON.stringify($json.scan_input) }}"
+      }
+    },
+    {
+      "id": "t4",
+      "name": "Scan Demo SKU",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        900,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "scan",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').item.json.logical_key }}",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').item.json.scan_input) }}"
+      }
+    },
+    {
+      "id": "t5",
+      "name": "Auto-Paginate Neutral Test-Buy Records ($0)",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "getEvidence",
+        "demo": true,
+        "snapshotId": "={{ $json.snapshot_id }}",
+        "evidenceBucket": "prefilled_test_buy_records",
+        "autoPaginate": true
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Build Demo Test-Buy Queue)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "Quote Demo Scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Demo Scan": {
+      "main": [
+        [
+          {
+            "node": "Scan Demo SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan Demo SKU": {
+      "main": [
+        [
+          {
+            "node": "Auto-Paginate Neutral Test-Buy Records ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

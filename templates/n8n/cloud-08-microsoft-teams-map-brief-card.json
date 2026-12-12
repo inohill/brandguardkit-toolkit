@@ -1,0 +1,460 @@
+{
+  "name": "BrandGuardKit Cloud 08 — Microsoft Teams Adaptive Card MAP Brief",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_connector_variant",
+    "connectorTarget": "Microsoft Teams",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+  },
+  "nodes": [
+    {
+      "id": "teams-master",
+      "name": "Microsoft Teams MAP Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -240
+      ],
+      "parameters": {
+        "content": "![BrandGuardKit Banner](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## BrandGuardKit Cloud 08 — Microsoft Teams Adaptive Card MAP Brief\n\n### How it works\n1. **00 · Configure Brand & Connector** sets your ASIN, MAP floor, and Microsoft Teams destination fields in one place (pre-wired for `demo: true` at `$0.00`).\n2. **Binding Quote → 3-Channel Scan** checks Amazon US, Walmart US, and Google Shopping US with deterministic 3-lane noise filtering (Used returns, promos, and wrong sizes excluded).\n3. **4-Way Verdict Switch** prevents HTTP 200 CAPTCHA \"fake green\" alerts by routing `INCONCLUSIVE` runs away from client updates.\n4. **Build Microsoft Teams Adaptive Card v1.5** maps confirmed New-condition violations, filtered noise counts, and the RFC 8785 SHA-256 verification link directly into **Microsoft Teams** schema.\n- Builds a crisp **Adaptive Card v1.5** showing Confirmed Violations, Needs Review, Filtered False Alarms Prevented, and a 1-click button to the offline SHA-256 Verifier.\n\n### Setup\n- Click **Test Workflow** right now — runs keyless in `demo: true` mode (`$0.00`).\n- POST the output JSON straight to your Microsoft Teams Incoming Webhook / Power Automate Workflow URL.\n- Ready for live client SKUs? Claim **$1.00 free** (6 live 3-channel checks) at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-teams).\n\n### Customization\n- Swap the Manual Trigger for a Monday 7:00 AM **Schedule Trigger** — logical key `brand-asin-yyyy-WW` prevents double billing on restarts.\n- Verify any sealed receipt offline at [map-evidence-verifier](https://brandguardkit.knovalabs.com/tools/map-evidence-verifier).",
+        "height": 660,
+        "width": 340,
+        "color": 3
+      }
+    },
+    {
+      "id": "teams-z1",
+      "name": "Phase 1 · Input & 1-Box Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Trigger & 1-Box Config\nEdit ASIN, MAP floor, and destination fields once.",
+        "height": 340,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "teams-z2",
+      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "height": 340,
+        "width": 620,
+        "color": 5
+      }
+    },
+    {
+      "id": "teams-z3",
+      "name": "Phase 3 · MS Teams Adaptive Card",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Honest 4-Way Routing -> Microsoft Teams\nMaps verified proof & SHA-256 seal into Microsoft Teams.",
+        "height": 340,
+        "width": 680,
+        "color": 6
+      }
+    },
+    {
+      "id": "teams-z4",
+      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        420
+      ],
+      "parameters": {
+        "content": "### 4. Zero Silent Failures\n3x retry + continueErrorOutput catches errors at `$0`.",
+        "height": 220,
+        "width": 620,
+        "color": 7
+      }
+    },
+    {
+      "id": "teams-t1",
+      "name": "Manual Trigger (Test Microsoft Teams Flow)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        190
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "teams-cfg",
+      "name": "00 · Configure Brand & Connector",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        310,
+        190
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "teams-c1",
+              "name": "brand_id",
+              "type": "string",
+              "value": "demo_brand"
+            },
+            {
+              "id": "teams-c2",
+              "name": "asin",
+              "type": "string",
+              "value": "B0758JHZM3"
+            },
+            {
+              "id": "teams-c3",
+              "name": "map_floor_usd",
+              "type": "number",
+              "value": 349.95
+            },
+            {
+              "id": "teams-c4",
+              "name": "demo_mode",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "teams-c5",
+              "name": "logical_idempotency_key",
+              "type": "string",
+              "value": "={{ 'demo_brand-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-teams' }}"
+            },
+            {
+              "id": "ms-hook",
+              "name": "teams_workflow_webhook_url",
+              "type": "string",
+              "value": "https://prod-00.westus.logic.azure.com/workflows/REPLACE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teams-quote",
+      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        190
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-08-teams-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $json.demo_mode, op: 'scan', input: ( { brand_id: $json.brand_id, asin: $json.asin, map_floor_cents: Math.round(Number($json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } ) }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "teams-scan",
+      "name": "02 · Run 3-Channel MAP Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        190
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-08-teams-v1"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "teams-sw",
+      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1280,
+        190
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Violations",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "VIOLATIONS_FOUND",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "NeedsReview",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "NEEDS_REVIEW",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Clean",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "CLEAN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Inconclusive",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "INCONCLUSIVE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "teams-map",
+      "name": "Build Microsoft Teams Adaptive Card v1.5",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        190
+      ],
+      "parameters": {
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst violations = (scan.flagged_comparable ?? []).map((v) => ({\n  title: `${v.marketplace} · ${v.seller_label ?? \"Unknown\"} (${v.seller_id ?? \"id_n/a\"})`,\n  value: `$${((v.effective_price_cents ?? 0) / 100).toFixed(2)} (Floor $${Number(cfg.map_floor_usd).toFixed(2)})`\n}));\nreturn [{\n  json: {\n    connector: \"microsoft_teams\",\n    webhook_url: cfg.teams_workflow_webhook_url,\n    type: \"message\",\n    attachments: [{\n      contentType: \"application/vnd.microsoft.card.adaptive\",\n      content: {\n        $schema: \"http://adaptivecards.io/schemas/adaptive-card.json\",\n        type: \"AdaptiveCard\",\n        version: \"1.5\",\n        body: [\n          { type: \"TextBlock\", size: \"Medium\", weight: \"Bolder\", text: `MAP Audit Brief · ${cfg.asin} (${scan.verdict})` },\n          { type: \"TextBlock\", isSubtle: true, wrap: true, text: `Confirmed: ${scan.counts?.flagged_comparable ?? 0} · Needs Review: ${scan.counts?.needs_review ?? 0} · False Alarms Filtered: ${scan.counts?.excluded ?? 0}` },\n          ...(violations.length ? [{ type: \"FactSet\", facts: violations }] : []),\n          { type: \"TextBlock\", size: \"Small\", fontType: \"Monospace\", wrap: true, text: `SHA-256: ${scan.evidence_sha256 ?? \"\"}` }\n        ],\n        actions: [\n          { type: \"Action.OpenUrl\", title: \"Verify SHA-256 Seal Offline\", url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\" }\n        ]\n      }\n    }]\n  }\n}];"
+      }
+    },
+    {
+      "id": "teams-err",
+      "name": "Safety Net · Capture Error ($0)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-08-teams-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Test Microsoft Teams Flow)": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure Brand & Connector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Configure Brand & Connector": {
+      "main": [
+        [
+          {
+            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 · Binding Pre-Flight Quote ($0)": {
+      "main": [
+        [
+          {
+            "node": "02 · Run 3-Channel MAP Scan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Run 3-Channel MAP Scan": {
+      "main": [
+        [
+          {
+            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · 4-Way Verdict & Coverage Switch": {
+      "main": [
+        [
+          {
+            "node": "Build Microsoft Teams Adaptive Card v1.5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Microsoft Teams Adaptive Card v1.5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Microsoft Teams Adaptive Card v1.5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

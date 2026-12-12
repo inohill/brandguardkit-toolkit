@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Interactive n8n Workflow Studio (10 Live Templates)
+    url: https://brandguardkit.knovalabs.com/templates
+    about: Preview live n8n canvases and generate custom Cmd+V workflow JSONs.
+  - name: Browser SHA-256 Receipt Verifier
+    url: https://brandguardkit.knovalabs.com/tools/map-evidence-verifier
+    about: Verify BrandGuardKit JSON receipts locally in your browser.

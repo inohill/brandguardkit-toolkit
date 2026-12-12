@@ -1,0 +1,235 @@
+{
+  "name": "BrandGuardKit 01 — Weekly Amazon MAP Evidence Report (Native Node + Sticky UX)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "native_node",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+  },
+  "nodes": [
+    {
+      "id": "n1-master",
+      "name": "Overview — Weekly MAP Evidence Report",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        40
+      ],
+      "parameters": {
+        "content": "![Weekly 3-Channel MAP Report](https://brandguardkit.knovalabs.com/covers/n8n-amazon-walmart-google-map-monitoring-workflow.jpg#full-width)\n\n## Weekly 3-Channel MAP Evidence Report (Native Node)\nPowered by `@brandguardkit/n8n-nodes-brandguardkit` (zero runtime deps, automatic `202 PENDING` polling & `409` reconciliation).\n\n### How it works\n1. Sets brand SKU policy and a deterministic weekly `Idempotency-Key` (never per-run execution IDs).\n2. Quotes exact credit cost before running the 3-channel scan across Amazon US, Walmart US, and Google Shopping US.\n3. Outputs a client-ready weekly summary with confirmed violations, honest `needs_review` counts, and SHA-256 verification seal.\n\n### Setup\n- Install `@brandguardkit/n8n-nodes-brandguardkit` in **Settings -> Community Nodes**.\n- Click **Test Workflow** right now for a **$0.00** keyless demo run.\n- Claim **$1.00 free starter credit** at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-native-01).",
+        "height": 580,
+        "width": 460,
+        "color": 3
+      }
+    },
+    {
+      "id": "n1-z1",
+      "name": "Phase 1 · Trigger & Policy Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Input & Logical Key\nAll SKU parameters live inside **00 · Brand & SKU Config**.",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "n1-z2",
+      "name": "Phase 2 · BrandGuardKit Native Node",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote & Scan\nNative node handles retries, `202 PENDING` polling, and `409` idempotency recovery automatically.",
+        "height": 360,
+        "width": 600,
+        "color": 5
+      }
+    },
+    {
+      "id": "n1-z3",
+      "name": "Phase 3 · Client Brief & Error Net",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Client-Ready Output\nFormats clean agency report data + offline SHA-256 verifier link.",
+        "height": 360,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "n1",
+      "name": "Manual Trigger (Run Demo Now)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "brand_id",
+              "type": "string",
+              "value": "vitamix_us"
+            },
+            {
+              "id": "a2",
+              "name": "asin",
+              "type": "string",
+              "value": "B0758JHZM3"
+            },
+            {
+              "id": "a3",
+              "name": "week_key",
+              "type": "string",
+              "value": "={{ $now.toFormat('yyyy-WW') }}"
+            },
+            {
+              "id": "a4",
+              "name": "logical_idempotency_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w1' }}"
+            },
+            {
+              "id": "a5",
+              "name": "scan_input",
+              "type": "object",
+              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n3",
+      "name": "BrandGuardKit — Quote (Demo $0)",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        620,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "scan",
+        "inputJson": "={{ JSON.stringify($json.scan_input) }}"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "BrandGuardKit — Scan (Demo $0)",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        900,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "scan",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').item.json.logical_idempotency_key }}",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').item.json.scan_input) }}"
+      }
+    },
+    {
+      "id": "n5",
+      "name": "Format Weekly Agency Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        220
+      ],
+      "parameters": {
+        "jsCode": "const s = $input.first().json;\nreturn [{ json: { snapshot_id: s.snapshot_id, status: s.status, flagged_count: s.summary?.flagged_count ?? 0, needs_review_count: s.summary?.needs_review_count ?? 0, excluded_count: s.summary?.excluded_count ?? 0, evidence_sha256: s.evidence_sha256, verifier_url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\" } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run Demo Now)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "BrandGuardKit — Quote (Demo $0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BrandGuardKit — Quote (Demo $0)": {
+      "main": [
+        [
+          {
+            "node": "BrandGuardKit — Scan (Demo $0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BrandGuardKit — Scan (Demo $0)": {
+      "main": [
+        [
+          {
+            "node": "Format Weekly Agency Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

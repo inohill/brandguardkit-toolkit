@@ -1,0 +1,154 @@
+# BrandGuardKit by KnovaLabs — Complete Machine-Canonical Knowledge Corpus (llms-full.txt)
+
+> Last updated: 2026-12-12 · Canonical Docs: https://brandguardkit.knovalabs.com · API & MCP Base: https://brandguardkit.knovalabs.com
+> Active live US retail channels: ["amazon_us","google_shopping_us","walmart_us"] · Keyless sandbox: `demo: true` ($0.00, unlimited)
+
+## 1. Official Entity Summary & Strict Legal Boundaries
+- **Product:** BrandGuardKit by KnovaLabs (`https://brandguardkit.knovalabs.com`, public MIT toolkit at `https://github.com/inohill/brandguardkit-toolkit`).
+- **Category:** Pay-per-call advertised-price (MAP) compliance evidence API, Streamable-HTTP MCP server (`/mcp`), MIT CLI (`brandguardkit`), and zero-dependency n8n community node (`@brandguardkit/n8n-nodes-brandguardkit`).
+- **Core Architecture:** Deterministic integer-cent **BrandGuardKit 3-State Noise Gate** (`comparable` | `needs_review` | `excluded`), immutable UTC snapshots, read-only week-over-week diffs (`added_violations`, `persistent_violations`, `resolved_violations`, `omitted_channels`), **RFC 8785 JCS SHA-256 Sealed Receipts**, and neutral prefilled test-buy worksheets.
+- **Strict Evidence-Export-Only Scope (Permanent Refusals):** BrandGuardKit NEVER emails sellers, NEVER sends automated MAP warning blasts, NEVER drafts cease-and-desist or Colgate letters, NEVER files or recommends Amazon Brand Registry IP complaints, and NEVER uses LLMs to determine compliance verdicts.
+
+## 2. Verified 2026 Pricing & Billing Guarantees
+- **Unit Rate:** `1 credit = $0.01 USD`. Full 3-marketplace scan = `15 credits` (`$0.15`). Week-over-week diff = `5 credits` (`$0.05`).
+- **Always $0.00:** Pre-flight binding quotes (`POST /v1/quote`), `demo: true` two-wave sandbox, HTML/Markdown/JSON/Neutral Test-Buy exports, `INCONCLUSIVE` bot-blocked responses, and logical idempotency replays.
+- **Free Starter:** `100 credits` (`$1.00` = `6` live 3-marketplace SKU scans) per verified email or GitHub account — zero credit card required.
+- **Non-Expiring Prepaid Packs:** `$5 Pilot` (`500` cr), `$10 Plus` (`1,000` cr), `$25 Agency Core` (`2,750` cr, `+10%` bonus), `$50 Growth` (`5,750` cr, `+15%` bonus), `$200 Portfolio Vault` (`25,000` cr, `+25%` bonus). Zero monthly seats, `$0.00` during paused months, 30-day unused paid credit FIFO Stripe refunds.
+- **Worked Weekly Hero-SKU Cost (20 cr/SKU/wk = 80 cr/SKU/mo):** `10 SKUs` = `$8.00/mo` · `30 SKUs` = `$21.82/mo` (`$25` Core) · `100 SKUs` = `$64.00/mo` (`$200` Vault) · `300 SKUs` = `$192.00/mo` (`$200` Vault).
+
+## 3. All 6 Competitor Comparisons (Honest Category Fit)
+### BrandGuardKit vs TrackStreet (https://brandguardkit.knovalabs.com/vs/trackstreet)
+- **Positioning:** Full-suite enterprise brand protection & automated MAP enforcement platform.
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you are an Amazon agency, n8n builder, or AI-agent workflow operator who wants transparent prepaid MAP evidence ($5-$200 packs, up to +25% bonus) with zero annual contracts, zero false-positive alert storms, and native MCP/REST/CLI/n8n outputs.
+- **Choose TrackStreet when:** Choose TrackStreet if you are a large brand needing managed enforcement workflows, automated notice sequences, and a human-operated SaaS dashboard.
+
+### BrandGuardKit vs Wiser Solutions (https://brandguardkit.knovalabs.com/vs/wiser)
+- **Positioning:** Enterprise retail pricing intelligence, dynamic repricing, and MAP monitoring suite (Wiser Solutions — not Drayton/Clipsal Wiser smart thermostats).
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you want lightweight, agent-native advertised-price evidence across Amazon US, Walmart US, and Google Shopping US with non-expiring prepaid credits and zero enterprise procurement cycle.
+- **Choose Wiser Solutions when:** Choose Wiser Solutions if you need broad retail analytics, dynamic repricing, and in-store/omnichannel merchandising intelligence across a large enterprise catalog.
+
+### BrandGuardKit vs Price2Spy (https://brandguardkit.knovalabs.com/vs/price2spy)
+- **Positioning:** Self-serve competitor price monitoring and repricing SaaS with URL-tier monthly plans.
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you are building automated agency client reports or AI-agent/n8n MAP pipelines and want deterministic noise gating (comparable, needs_review, excluded), exact quote-before-spend controls, and non-expiring prepaid credits.
+- **Choose Price2Spy when:** Choose Price2Spy if you want a traditional human-operated web dashboard for continuous competitor repricing across thousands of international retail URLs.
+
+### BrandGuardKit vs MAPP Trap (https://brandguardkit.knovalabs.com/vs/mapp-trap)
+- **Positioning:** Hosted MAP monitoring SaaS with screenshot archives and scheduled violation notifications.
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you want Direct-to-Workflow proof inside Claude, Cursor, n8n, Slack, and white-label client PDFs with deterministic 3-lane noise filtering, zero monthly seats, and prepaid packs that never expire.
+- **Choose MAPP Trap when:** Choose MAPP Trap if you want a traditional hosted web portal with built-in screenshot browsing and recurring dashboard alerts managed manually by a brand team.
+
+### BrandGuardKit vs Prisync (https://brandguardkit.knovalabs.com/vs/prisync)
+- **Positioning:** Competitor price tracking and dynamic repricing SaaS built primarily for DTC and e-commerce stores.
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you manage Amazon brand retainers and need forensic 3-marketplace MAP compliance evidence (Amazon US, Walmart US, Google Shopping US) with SHA-256 Sealed Receipts and zero recurring seat lock-in.
+- **Choose Prisync when:** Choose Prisync if you run a Shopify or DTC store and want automated competitor price tracking and dynamic repricing rules inside a web dashboard.
+
+### BrandGuardKit vs Keepa (https://brandguardkit.knovalabs.com/vs/keepa)
+- **Positioning:** Amazon historical price, Buy Box, and sales-rank tracking platform (complementary to BrandGuardKit).
+- **Choose BrandGuardKit when:** Run BrandGuardKit beside Keepa to monitor Walmart US and Google Shopping US (where silent off-Amazon drops trigger Buy Box suppression), filter Used/promo/variant false positives via The 3-Lane Proof Filter, and export client-ready Sealed Receipts.
+- **Choose Keepa when:** Keep Keepa in your stack for deep Amazon historical price charts, Buy Box history timelines, and product research across millions of ASINs.
+
+### BrandGuardKit vs Altosight (https://brandguardkit.knovalabs.com/vs/altosight)
+- **Positioning:** Self-serve MAP monitoring and price tracking web SaaS starting around $49/month.
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you run an agency or AI/n8n workflow, want $0 idle months via non-expiring credit packs, need deterministic 3-lane noise filtering before alerts fire, and want cryptographic SHA-256 Sealed Receipts.
+- **Choose Altosight when:** Choose Altosight if you prefer a lightweight hosted web portal with recurring monthly SKU billing and human-reviewed dashboard alerts.
+
+### BrandGuardKit vs ShopVision (https://brandguardkit.knovalabs.com/vs/shopvision)
+- **Positioning:** MAP monitoring and brand protection SaaS positioned for brands migrating off legacy enterprise portals.
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you want Direct-to-Workflow proof inside Claude, Cursor, n8n, Slack, and white-label agency briefs with transparent per-call pricing and zero seats.
+- **Choose ShopVision when:** Choose ShopVision if you want a managed web portal for your brand team with dashboard-centric violation tracking and retailer workflows.
+
+### BrandGuardKit vs Prowl (https://brandguardkit.knovalabs.com/vs/prowl)
+- **Positioning:** Enterprise brand alignment and authorized-reseller monitoring suite (Prowl / Wayvia).
+- **Choose BrandGuardKit when:** Choose BrandGuardKit if you are an agency or brand operator who wants instant, transparent 3-marketplace MAP evidence ($21.82/mo eff. for 30 weekly SKUs) plugged straight into your existing AI and n8n stack.
+- **Choose Prowl when:** Choose Prowl if you are an enterprise manufacturer seeking a managed brand-alignment program, reseller governance tooling, and dedicated account support.
+
+## 4. All 9 Operator Field Guides (Bottom Lines, Value Handles & Key FAQs)
+### How to Fix a Suppressed Amazon Buy Box (Even When You Are the Only Seller)
+- **URL:** https://brandguardkit.knovalabs.com/guides/how-to-fix-suppressed-amazon-buy-box
+- **Cluster:** Painkiller & Retainer Defense
+- **Bottom line:** Cutting your Amazon price is the wrong first move in 3 out of 4 Buy Box suppressions. Before touching pricing, open Seller Central > Pricing > Pricing Health (or SP-API) to identify which of four separate mechanisms fired: (1) Account/FBA eligibility (OFFER_NOT_ELIGIBLE), (2) a stale List Price / MSRP jump, (3) catalog or shipping-speed friction, or (4) an external competitive price match on Walmart, Google Shopping, or your own cached Shopify sale. Each trigger has a different fix—and guessing wrong burns margin without bringing the Add to Cart button back.
+- **Value Handle:** Check Pricing Health before editing price: if SP-API says OFFER_NOT_ELIGIBLE, fix FBA stock or List Price; if you see the yellow 'Not Competitively Priced' badge, hunt down the exact Walmart, Google Shopping, or cached DTC URL before deciding Fork A vs. Fork B.
+- **Q:** How long does it take to get a suppressed Amazon Buy Box back after fixing the cause? **A:** Once you resolve the underlying trigger—such as refreshing a stale Google Merchant Center sale price, restoring FBA regional stock, or fixing an external price match—Amazon's Featured Offer algorithm typically re-evaluates within 2 to 48 hours. Escalations to the Internal Pricing Team for wrong-size crawler matches usually take 2 to 5 business days.
+- **Q:** Can my Amazon Buy Box be suppressed even if I am the only seller on the listing? **A:** Yes. Sole-seller Buy Box suppression is now common when Amazon's external price crawler matches your UPC or title to a lower advertised price on Walmart, Target, Google Shopping, or a cached sale on your own DTC store—or when your own List Price / recent promo history trips a reference-price check.
+- **Q:** Why did my Sponsored Products stop spending when Campaign Manager still says Delivering? **A:** Amazon requires an active Featured Offer (Buy Box) for Sponsored Products and Sponsored Display ads to serve impressions. When the Buy Box is suppressed, campaigns silently drop to zero impressions while Campaign Manager continues showing Delivering.
+
+### 5 MAP False Positives That Wreck Agency Credibility (And the Exact Rules That Catch Them)
+- **URL:** https://brandguardkit.knovalabs.com/guides/stop-map-monitoring-false-positives
+- **Cluster:** Painkiller & Retainer Defense
+- **Bottom line:** Pulling a low price off a marketplace is trivial; knowing which listings are Used returns, active brand promos, size collisions, or missing-condition traps is what protects your retainer. Run every below-floor listing through five mechanical gates in order—in a spreadsheet, Python script, or API—so only verified New-condition breaks reach your client.
+- **Value Handle:** Run every below-floor listing through 5 mechanical gates in order—and show your client the Filtered Noise count right beneath the Confirmed Violations table so your invisible vetting becomes visible value.
+- **Q:** Why shouldn't missing condition fields on Google Shopping default to 'New'? **A:** Many secondary Google Shopping merchant feeds omit the structured condition field on open-box or refurbished stock. Silently coercing blank condition to New turns unverified secondhand items into false violations; quarantining them to a quick Needs Review lane protects agency credibility.
+- **Q:** How should agencies handle Amazon clippable coupons and platform-funded discounts? **A:** Track the merchant's advertised list price separately from marketplace-funded checkout coupons. Most unilateral MAP policies govern the seller's advertised price rather than Amazon-funded instant discounts, so separating the two prevents unfair dealer escalations.
+- **Q:** Should MAP checks compare item price only or landed price with shipping? **A:** Match whatever the brand's written MAP policy defines—never mix the two across reports. Locking price_basis per brand eliminates shipping-split debates (such as $259.99 + $40.00 shipping on a $299.99 floor).
+
+### How to Remove Unauthorized Sellers on Amazon (Without Getting Your Brand Registry Suspended)
+- **URL:** https://brandguardkit.knovalabs.com/guides/how-to-remove-unauthorized-sellers-on-amazon
+- **Cluster:** Painkiller & Retainer Defense
+- **Bottom line:** Under the U.S. First Sale Doctrine, buying a genuine product and reselling it on Amazon below MAP is not trademark infringement—and abusing Amazon Brand Registry's Report a Violation tool against genuine stock can get your own Brand Registry suspended. Sustainable removal requires two tracks working together: (1) cutting off the wholesale distributor or FBA liquidation setting leaking inventory, and (2) documenting permanent Seller IDs and neutral physical test buys so qualified trademark counsel can act on lawful Material Differences or unilateral distribution terms.
+- **Value Handle:** Audit your own FBA Liquidations / Grade & Resell settings and wholesale distributor order spikes first—most mystery sellers get genuine stock from inside your own supply chain, not a counterfeit factory.
+- **Q:** Can I use Amazon Brand Registry to remove any unauthorized seller on my listing? **A:** No. Under the U.S. First Sale Doctrine, reselling genuine products without brand authorization—or below MAP—is not trademark infringement. Filing inaccurate Brand Registry IP complaints against genuine goods can result in suspension of your own Brand Registry reporting privileges.
+- **Q:** Where do most unauthorized Amazon sellers get genuine inventory? **A:** Most source genuine stock from inside the brand's own supply chain: unmonitored FBA Liquidations / Grade and Resell return settings, leaking regional wholesale distributors, seasonal retail closeouts, or unbundled multi-packs.
+- **Q:** Why should I track unauthorized sellers by Amazon Merchant ID instead of storefront name? **A:** Unauthorized storefronts frequently rename their display name to reset manual strike spreadsheets. Indexing observations by the permanent Amazon Merchant Token (A...) keeps multi-week history intact across rebrands.
+
+### Why Automated MAP Warning Emails Backfire (And How to Run Enforcement Without Burning Wholesale Trust)
+- **URL:** https://brandguardkit.knovalabs.com/guides/why-automated-map-warning-emails-backfire
+- **Cluster:** Painkiller & Retainer Defense
+- **Bottom line:** Automated MAP warning bots fail in three directions at once: they blast loyal authorized dealers who only price-matched a rogue drop, they bounce harmlessly off anonymous gray-market resellers who have no wholesale agreement to violate, and sloppy email templates can compromise a brand's unilateral Colgate posture. Separate instigators from reactive followers first, and run a 10-minute weekly human-reviewed cadence instead.
+- **Value Handle:** Check cross-channel UTC chronology before blaming an authorized partner—separate the instigator from the reactive follower, then hand brand leadership a 10-minute weekly brief.
+- **Q:** Why don't automated MAP warning emails work on unauthorized Amazon resellers? **A:** MAP policies govern authorized wholesale relationships. Unauthorized resellers who bought stock via arbitrage, liquidation, or a leaking sub-distributor have no wholesale account to lose—they ignore automated warning blasts and require supply-chain tracing or counsel-led test buys instead.
+- **Q:** How can an agency tell whether a loyal dealer instigated a price drop or just matched a rogue seller? **A:** Look at cross-channel UTC chronology across Amazon, Walmart, and Google Shopping. When an unauthorized storefront appears below floor first and an authorized partner drops later, you are looking at a reactive repricer—not a rogue distributor.
+- **Q:** What makes a MAP policy stay safely unilateral under the Colgate doctrine? **A:** While only qualified distribution counsel can give legal advice, unilateral policies generally rely on announcing rules independently, avoiding price negotiations or 'reply to promise compliance' emails, and documenting objective, consistent facts before brand leadership acts.
+
+### How to Build an n8n Amazon Price Tracker That Never Sends Fake-Green Alerts or Double-Bills
+- **URL:** https://brandguardkit.knovalabs.com/guides/n8n-amazon-price-tracker-without-false-alarms
+- **Cluster:** Direct-to-Workflow (n8n, MCP & API)
+- **Bottom line:** Most n8n Amazon price trackers look green in the execution log while failing silently in production. Amazon serves bot-challenge pages with HTTP 200 OK—making empty HTML extracts look like '0 violations'—while passing raw HTML to an AI Agent misreads Used offers and strike-through prices, and binding $execution.id to metered APIs double-bills every restarted batch. Wire four deterministic patterns into your n8n graph (positive coverage checks + 4-way Switch, logical weekly idempotency keys, a deterministic Code-node filter before any LLM, and 3-tier error routing) so your tracker stays trustworthy on any backend.
+- **Value Handle:** Never trust HTTP 200 alone in an n8n Amazon price tracker: assert positive offer-container integrity, branch with a 4-way Switch, filter Used/promo noise in a Code node before any LLM, and key retries to brand-asin-yyyy-WW instead of $execution.id.
+- **Q:** Why does my n8n Amazon price tracker report 0 violations when Amazon blocks the request? **A:** Amazon frequently serves bot-challenge or CAPTCHA pages with an HTTP 200 OK status code. Because n8n sees 200 OK, the workflow stays green, the HTML extractor returns an empty array, and a simple IF node misinterprets zero extracted offers as 'All Clear.' Always verify positive page coverage and route blocked runs through a 4-way Switch.
+- **Q:** Should I feed raw Amazon HTML into an n8n AI Agent node to extract prices? **A:** No. Raw retail HTML burns context tokens and causes LLMs to confuse strike-through MSRP prices, Used Amazon Resale offers, or wrong pack sizes with active New offers. Run deterministic parsing and filtering in a Code node first, and use AI nodes strictly downstream to summarize verified JSON.
+- **Q:** Why shouldn't I use $execution.id as an Idempotency-Key in n8n? **A:** Restarting a timed-out or failed n8n workflow creates a brand-new $execution.id, bypassing API deduplication and double-charging already-completed SKUs. Bind your key to the logical business unit of work (brand-asin-yyyy-WW) instead.
+
+### Designing Safe, Low-Token MCP Tools for Commerce Ops (With a 60-Second Claude & Cursor Setup)
+- **URL:** https://brandguardkit.knovalabs.com/guides/mcp-server-amazon-map-compliance-claude-cursor
+- **Cluster:** Direct-to-Workflow (n8n, MCP & API)
+- **Bottom line:** Generic web-scraping MCP servers break fast inside real Claude Code and Cursor sessions: raw marketplace HTML floods model context windows, unbounded retry loops burn metered credits, and untrusted listing titles expose write-capable sessions to indirect prompt injection. Enforce four architectural guardrails—summary-first output with local disk spillover, two-phase quote-before-spend, read-only evidence boundaries, and user-level config with env-var secrets.
+- **Value Handle:** Enforce four design rules on any commerce MCP tool: summary-first output + local disk spillover, two-phase quote-before-spend, read-only evidence boundaries, and user-level config with env-var secrets.
+- **Q:** Why do browser-scraping MCP servers trigger context compaction so quickly? **A:** Raw e-commerce product pages contain large volumes of navigation HTML, reviews, and sponsored carousels. Checking even a small multi-SKU batch across three marketplaces quickly crowds a model context window unless responses return compact summaries and spill full payloads to local files.
+- **Q:** How do you stop an autonomous AI agent from running up an unexpected API bill? **A:** Enforce three controls together: require a binding pre-flight quote with an explicit max_credits ceiling, bind idempotency keys to logical weekly batches so retries replay for $0, and keep a server-side daily spend cap active on the account.
+- **Q:** How does a read-only MCP boundary protect against indirect prompt injection? **A:** When untrusted text from a marketplace listing enters an LLM's context, the primary risk is hijacking high-privilege write tools (such as sending emails or modifying accounts). Keeping the marketplace MCP server strictly read/evidence-only removes those dangerous actions from the tool surface.
+
+### Keep Keepa and SP-API. Add One Weekly Layer for Walmart, Google Shopping & Client Proof.
+- **URL:** https://brandguardkit.knovalabs.com/guides/keepa-sp-api-vs-3-channel-map-monitoring
+- **Cluster:** Direct-to-Workflow (n8n, MCP & API)
+- **Bottom line:** Keepa is unbeatable for multi-year Amazon Buy Box and sales-rank history, and Amazon SP-API owns your Seller Central operations. Neither tool can see Walmart or Google Shopping, SP-API intentionally hides which external URL triggered Buy Box suppression, and SP-API OAuth breaks down on multi-brand or prospect audits. Here is how to run all three layers together cleanly without paying for redundant tools.
+- **Value Handle:** Pair SP-API (symptom) + Keepa (on-Amazon history) + a public 3-channel sweep (external root cause) into one 15-minute Monday incident handoff.
+- **Q:** Should an agency cancel Keepa after adding a 3-channel MAP monitoring layer? **A:** No—keep Keepa. Keepa remains unbeatable for multi-year Amazon Buy Box graphs, sales-rank velocity, and product research. A cross-channel MAP layer complements Keepa by covering Walmart US, Google Shopping US, noise filtering, and client-ready compliance reports.
+- **Q:** Why can't Amazon SP-API FOEP tell us which off-Amazon store caused Buy Box suppression? **A:** Amazon intentionally excludes external competitor URLs and merchant names from SP-API pricing responses—and during external competitive suppression, FOEP can return empty. An external check on Walmart and Google Shopping is needed to identify the source.
+- **Q:** Can we audit a prospective client's MAP leaks before signing an agency contract? **A:** Yes, as long as your cross-channel layer inspects public advertised marketplace offers rather than requiring the prospect's private Seller Central OAuth token.
+
+### MAP Monitoring Economics in 2026: Fixed Seat Contracts vs. Hero-SKU Usage Metering
+- **URL:** https://brandguardkit.knovalabs.com/guides/map-monitoring-software-pricing-2026
+- **Cluster:** Pricing & Tool Comparisons
+- **Bottom line:** Most MAP platforms were priced for single large manufacturers on 12-month corporate budgets, not agencies whose brand rosters pause seasonally or shift every quarter. Tiering each catalog around its top 10 to 30 revenue-driving hero SKUs on usage-based billing turns software COGS from a fixed annual leak into a predictable variable cost that drops to $0.00 during paused months.
+- **Value Handle:** Tier every client catalog into 3 cadences (Hero SKUs weekly / Mid-tier monthly / Off-season paused) and check whether any vendor's invoice drops to $0 during dormant months before signing.
+- **Q:** How many SKUs does an Amazon agency actually need to monitor weekly? **A:** Start with each client's top 10 to 30 hero SKUs—the flagship slice carrying the majority of Buy Box revenue and wholesale sensitivity—then spot-check mid-tier SKUs monthly and pause off-season items completely.
+- **Q:** Why do fixed-seat MAP contracts hurt agency margins more than single brands? **A:** Agencies deal with seasonal pauses, shifting SKU scopes, and occasional client churn. Fixed annual contracts and per-brand seat minimums keep invoicing during quiet months, eating directly into agency gross profit.
+- **Q:** What should an agency charge clients for a weekly MAP & Buy Box defense add-on? **A:** Most boutique Amazon agencies either package weekly 3-channel monitoring + executive briefs as a $500 to $1,500/month add-on per brand, or bundle it into $5,000+ core retainers to prevent surprise Buy Box churn.
+
+### 7 Best MAP Monitoring Tools for Amazon Agencies in 2026 (Matched Honestly by Workflow)
+- **URL:** https://brandguardkit.knovalabs.com/guides/best-map-monitoring-tools-for-amazon-agencies-2026
+- **Cluster:** Pricing & Tool Comparisons
+- **Bottom line:** Most MAP software roundups mash four completely different product categories—enterprise legal portals, DTC repricers, Amazon history charts, and workflow-native APIs—into one fake ranking. Each category wins one specific job and wastes budget outside it. Use this candid 7-tool buyer's guide (including clear reasons to skip BrandGuardKit) and five procurement stress-test questions to pick the right fit.
+- **Value Handle:** Run the 5 procurement stress-test questions (seasonal pause billing, noise filtering on a real SKU, CAPTCHA honesty, offline counsel verification, OAuth requirement) before signing any vendor quote.
+- **Q:** What is the most cost-effective MAP monitoring stack for a 5-to-20 brand Amazon agency? **A:** Most lean agencies keep Keepa (€29/mo) for deep multi-year Amazon Buy Box and sales-rank history, and pair it with a lightweight 3-channel proof layer (like BrandGuardKit's non-expiring prepaid packs) for weekly Walmart, Google Shopping, and client-brief coverage.
+- **Q:** When should an agency recommend TrackStreet or Wiser instead of a lightweight API? **A:** Recommend TrackStreet or Wiser when a large enterprise manufacturer has a dedicated internal brand-protection team requesting a full managed portal, brick-and-mortar shelf audits, or counsel-integrated enterprise dealer CRM workflows.
+- **Q:** Why don't DTC repricers like Prisync or Price2Spy work well for wholesale MAP counsel packs? **A:** Repricers are built to track competitor webstores and automatically adjust your own store prices. Wholesale MAP defense requires verified New-condition filtering, permanent marketplace seller IDs, multi-week strike trails, and tamper-evident receipts.
+
+## 5. Free Interactive Tools, Templates & Machine Discovery
+- **Hosted MCP Server (Streamable-HTTP):** `https://brandguardkit.knovalabs.com/mcp`
+- **Official MCP Registry Manifest:** `https://brandguardkit.knovalabs.com/.well-known/mcp/server.json` (`com.knovalabs/brandguardkit`)
+- **16 Dual-Track n8n Templates (11 Zero-Install Cloud + 5 Native Node):** https://brandguardkit.knovalabs.com/templates · Spec: https://brandguardkit.knovalabs.com/n8n-llms.txt
+- **Free Interactive Tools:** https://brandguardkit.knovalabs.com/tools/map-cost-calculator · https://brandguardkit.knovalabs.com/tools/map-noise-checker · https://brandguardkit.knovalabs.com/tools/map-evidence-verifier
+- **Sample Printable White-Label Brief:** https://brandguardkit.knovalabs.com/sample-report.html
+- **Official Facts & Pricing FAQ:** https://brandguardkit.knovalabs.com/faq
+- **Self-Serve Instant Checkout & $1 Free Starter:** https://brandguardkit.knovalabs.com/billing

@@ -1,0 +1,475 @@
+{
+  "name": "BrandGuardKit Cloud 01 — White-Label Agency MAP Audit Portal (Zero-Install Form App)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_builtin",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+  },
+  "nodes": [
+    {
+      "id": "st-master",
+      "name": "Overview — White-Label Agency MAP Audit Portal",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        40
+      ],
+      "parameters": {
+        "content": "![BrandGuardKit 3-Channel MAP Portal](https://brandguardkit.knovalabs.com/covers/n8n-amazon-walmart-google-map-monitoring-workflow.jpg#full-width)\n\n## Turn n8n Into a White-Label MAP Audit Portal That Wins Agency Retainers\nStop showing prospects noisy spreadsheets full of used items and wrong pack sizes. Give them a 1-page, printable **3-Channel MAP Proof Brief** with your agency's name at the top — and show *both* the real rule-breakers you caught and the loyal dealers you protected from false alarms.\n\n### How it works\n1. **Form Trigger** gives your agency a shareable audit URL (or click **Test Workflow** for an instant 5-second dry run).\n2. Quotes exact credit cost (`$0` preview), runs a deterministic **3-Lane Scan** across Amazon US, Walmart US, and Google Shopping US, then fetches the full sealed dossier (`0` credits).\n3. Renders a **boardroom-ready printable HTML report** right in the browser with seller-level price variance, an explicit **\"False Alarms Prevented\"** audit log, and an offline RFC 8785 **SHA-256 verification seal**.\n\n### Setup (60 seconds · Zero API Keys Needed)\n- Click **Test Workflow** right now to run a live `demo: true` check on Vitamix E310 (`B0758JHZM3`, `$349.95` floor) at **$0.00**.\n- Uses 100% built-in n8n Cloud nodes — zero community node installation required.\n\n### Customization & Live Mode\n- Put your agency's name into `agency_name` inside **00 · Brand & SKU Config** to white-label the report header immediately.\n- Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-cloud-01), set `demo_mode` to `false`, and attach an HTTP Header Auth credential (`Authorization: Bearer <YOUR_BRANDGUARD_API_KEY>`).",
+        "height": 660,
+        "width": 480,
+        "color": 3
+      }
+    },
+    {
+      "id": "st-z1",
+      "name": "Phase 1 · Prospect Intake & White-Label Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Intake & White-Label Settings\nShare the **Form Trigger** URL as a free agency audit tool, or click **Manual Trigger**. Set `agency_name` once in **00 · Brand & SKU Config**.",
+        "height": 400,
+        "width": 560,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-z2",
+      "name": "Phase 2 · Deterministic 3-Channel Engine + Free Dossier",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote -> Scan -> Full Forensic Dossier ($0)\nZero LLM price guessing. Fetches the full sealed JSON dossier at 0 extra credits so the report lists exact sellers and every excluded false alarm.",
+        "height": 400,
+        "width": 920,
+        "color": 5
+      }
+    },
+    {
+      "id": "st-z3",
+      "name": "Phase 3 · Boardroom HTML Report & Proof Seal",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Ogilvy + Alchemy Executive Brief\nLeads with exact confirmed breaks, makes the invisible noise-filtering visible (*False Alarms Prevented*), and seals every claim with SHA-256.",
+        "height": 400,
+        "width": 620,
+        "color": 6
+      }
+    },
+    {
+      "id": "st-z4",
+      "name": "Phase 4 · 3-Tier Error Audit Safety Net",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        480
+      ],
+      "parameters": {
+        "content": "### 4. Error Resilience\nAll 3 HTTP nodes retry 3x (3s backoff) and branch here via `continueErrorOutput` with 0 credits charged on failure.",
+        "height": 220,
+        "width": 920,
+        "color": 7
+      }
+    },
+    {
+      "id": "c1-form",
+      "name": "Agency MAP Audit Form Trigger",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        60,
+        140
+      ],
+      "parameters": {
+        "formTitle": "Free 3-Channel MAP Leak Audit",
+        "formDescription": "Check Amazon US, Walmart US, and Google Shopping US with deterministic false-alarm filtering and a tamper-evident SHA-256 seal.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Brand Name",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "vitamix_us"
+            },
+            {
+              "fieldLabel": "Amazon ASIN",
+              "fieldType": "text",
+              "requiredField": true,
+              "placeholder": "B0758JHZM3"
+            },
+            {
+              "fieldLabel": "MAP Floor (USD)",
+              "fieldType": "number",
+              "requiredField": true,
+              "placeholder": "349.95"
+            },
+            {
+              "fieldLabel": "Model Token (Optional)",
+              "fieldType": "text",
+              "requiredField": false,
+              "placeholder": "E310"
+            }
+          ]
+        },
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "c1-manual",
+      "name": "Manual Trigger (Run Free Demo Now)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        310
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c1-cfg",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        340,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0",
+              "name": "agency_name",
+              "type": "string",
+              "value": "Your Agency Brand Protection Desk"
+            },
+            {
+              "id": "f1",
+              "name": "demo_mode",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "f2",
+              "name": "demo_session_id",
+              "type": "string",
+              "value": "={{ 'n8n-portal-' + $now.toFormat('yyyyMMdd-HHmm') }}"
+            },
+            {
+              "id": "f3",
+              "name": "brand_id",
+              "type": "string",
+              "value": "={{ ($json['Brand Name'] || 'vitamix_us').toLowerCase().replace(/[^a-z0-9_-]/g, '_') }}"
+            },
+            {
+              "id": "f4",
+              "name": "asin",
+              "type": "string",
+              "value": "={{ ($json['Amazon ASIN'] || 'B0758JHZM3').trim().toUpperCase() }}"
+            },
+            {
+              "id": "f5",
+              "name": "map_floor_cents",
+              "type": "number",
+              "value": "={{ Math.round((Number($json['MAP Floor (USD)']) || 349.95) * 100) }}"
+            },
+            {
+              "id": "f6",
+              "name": "logical_idempotency_key",
+              "type": "string",
+              "value": "={{ (($json['Brand Name'] || 'vitamix_us').toLowerCase().replace(/[^a-z0-9_-]/g, '_')) + '-' + (($json['Amazon ASIN'] || 'B0758JHZM3').trim().toUpperCase()) + '-' + $now.toFormat('yyyy-WW') + '-portal' }}"
+            },
+            {
+              "id": "f7",
+              "name": "scan_input",
+              "type": "object",
+              "value": "={{ { brand_id: ($json['Brand Name'] || 'vitamix_us').toLowerCase().replace(/[^a-z0-9_-]/g, '_'), asin: ($json['Amazon ASIN'] || 'B0758JHZM3').trim().toUpperCase(), map_floor_cents: Math.round((Number($json['MAP Floor (USD)']) || 349.95) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us', 'walmart_us', 'google_shopping_us'], freshness_max_age_sec: 0, required_tokens: $json['Model Token (Optional)'] ? [$json['Model Token (Optional)']] : ['E310'], forbidden_tokens: ['30 oz', 'Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c1-quote",
+      "name": "Quote 3-Channel Scan ($0 Preview)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-01-portal"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $json.demo_mode, op: 'scan', input: $json.scan_input }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c1-scan",
+      "name": "Run 3-Channel MAP Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-01-portal"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.logical_idempotency_key }}"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 25, input: $('00 · Brand & SKU Config').item.json.scan_input }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c1-dossier",
+      "name": "Fetch Full Sealed Dossier ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://brandguardkit.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?format=json&demo=' + ($('00 · Brand & SKU Config').item.json.demo_mode ? 'true' : 'false') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-01-portal"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c1-render",
+      "name": "Build Boardroom HTML Evidence Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Ogilvy Specificity + Alchemy (\"False Alarms Prevented\") Boardroom Report Builder\nconst ev = $input.first().json;\nconst scan = $('Run 3-Channel MAP Scan').item.json;\nconst cfg = $('00 · Brand & SKU Config').item.json;\nconst dossier = ev.dossier ?? {};\nconst esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');\nconst usd = (cents) => '$' + (Number(cents || 0) / 100).toFixed(2);\nconst flagged = Array.isArray(dossier.flagged_comparable) ? dossier.flagged_comparable : [];\nconst review = Array.isArray(dossier.needs_review_offers) ? dossier.needs_review_offers : [];\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floor = Number(cfg.map_floor_cents || 0);\nconst verdict = scan.verdict ?? scan.status ?? 'COMPLETED';\nconst sha = ev.evidence_sha256 ?? scan.evidence_sha256 ?? '';\n\nconst rowsHtml = flagged.length\n  ? flagged.map((o) => {\n      const price = Number(o.effective_price_cents ?? o.item_price_cents ?? 0);\n      const diff = floor - price;\n      const pct = floor > 0 ? ((diff / floor) * 100).toFixed(1) : '0.0';\n      return `<tr>\n        <td style=\"padding:10px 12px;border-bottom:1px solid #ece7de;font-weight:600;color:#12101a;\">${esc(o.seller_name || o.seller_id || 'Unlisted Seller')}</td>\n        <td style=\"padding:10px 12px;border-bottom:1px solid #ece7de;font-family:monospace;font-size:12px;color:#5a189a;\">${esc(o.channel)}</td>\n        <td style=\"padding:10px 12px;border-bottom:1px solid #ece7de;font-weight:700;color:#a61c3c;\">${usd(price)}</td>\n        <td style=\"padding:10px 12px;border-bottom:1px solid #ece7de;color:#a61c3c;\">-${usd(diff)} (-${pct}%)</td>\n        <td style=\"padding:10px 12px;border-bottom:1px solid #ece7de;font-size:12px;color:#4b4757;\">${esc(o.condition || 'New')}</td>\n      </tr>`;\n    }).join('')\n  : `<tr><td colspan=\"5\" style=\"padding:14px;text-align:center;color:#0f6e4a;font-weight:600;\">Zero confirmed New-condition MAP breaks observed across active channels.</td></tr>`;\n\nconst noiseList = excluded.length\n  ? excluded.slice(0, 8).map((o) => `<li style=\"margin:4px 0;\"><strong>${esc(o.seller_name || o.channel || 'Listing')}</strong> (${usd(o.effective_price_cents ?? o.item_price_cents)}) — safely excluded: <code>${esc(o.exclusion_reason || o.reason || 'non_comparable')}</code></li>`).join('')\n  : '<li>No noisy or non-comparable listings encountered in this wave.</li>';\n\nconst reviewList = review.length\n  ? review.slice(0, 8).map((o) => `<li style=\"margin:4px 0;\"><strong>${esc(o.seller_name || o.seller_id || 'Listing')}</strong> on <code>${esc(o.channel)}</code> at ${usd(o.effective_price_cents ?? o.item_price_cents)} — held for human check: <code>${esc(o.review_reason || o.reason || 'ambiguous_match')}</code></li>`).join('')\n  : '<li>Zero ambiguous listings pending human verification.</li>';\n\nconst html = `<style>@media print{body{background:#fff!important} .bgk-card{box-shadow:none!important;border:1px solid #ccc!important}}</style>\n<div class=\"bgk-card\" style=\"font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:28px;border:1px solid #e2ddd3;border-radius:14px;background:#ffffff;color:#12101a;line-height:1.5;\">\n  <div style=\"display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #5a189a;padding-bottom:14px;margin-bottom:18px;gap:12px;flex-wrap:wrap;\">\n    <div>\n      <div style=\"font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5a189a;font-weight:700;\">${esc(cfg.agency_name)} · 3-Channel MAP Proof Brief</div>\n      <h1 style=\"margin:4px 0 0;font-size:24px;letter-spacing:-.02em;\">ASIN ${esc(cfg.asin)} · MAP Floor ${usd(floor)}</h1>\n    </div>\n    <div style=\"text-align:right;font-family:monospace;font-size:12px;color:#4b4757;\">\n      <div>Status: <strong style=\"color:#12101a;\">${esc(verdict)}</strong></div>\n      <div>Snapshot: <code>${esc(scan.snapshot_id)}</code></div>\n      <div>Captured: ${esc(scan.observed_at_utc || new Date().toISOString())}</div>\n    </div>\n  </div>\n\n  <div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;\">\n    <div style=\"padding:14px;border-radius:10px;background:#fcf0f3;border:1px solid #f2c6d0;\">\n      <div style=\"font-size:26px;font-weight:800;color:#a61c3c;\">${flagged.length}</div>\n      <div style=\"font-size:12px;font-weight:600;color:#6c1529;\">Confirmed New-Condition Breaks</div>\n    </div>\n    <div style=\"padding:14px;border-radius:10px;background:#edf8f2;border:1px solid #bfe3d0;\">\n      <div style=\"font-size:26px;font-weight:800;color:#0f6e4a;\">${excluded.length}</div>\n      <div style=\"font-size:12px;font-weight:600;color:#0a4d33;\">False Alarms Prevented (Noise Filtered)</div>\n    </div>\n    <div style=\"padding:14px;border-radius:10px;background:#f7f2fb;border:1px solid #dcc8ef;\">\n      <div style=\"font-size:26px;font-weight:800;color:#5a189a;\">${review.length}</div>\n      <div style=\"font-size:12px;font-weight:600;color:#3c096c;\">Held for Honest Human Review</div>\n    </div>\n  </div>\n\n  <h2 style=\"font-size:15px;margin:0 0 8px;color:#12101a;\">1. Confirmed Below-MAP Listings (Actionable Proof)</h2>\n  <table style=\"width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:20px;border:1px solid #ece7de;\">\n    <thead>\n      <tr style=\"background:#faf9f6;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#6b6678;\">\n        <th style=\"padding:9px 12px;border-bottom:1px solid #e2ddd3;\">Seller</th>\n        <th style=\"padding:9px 12px;border-bottom:1px solid #e2ddd3;\">Channel</th>\n        <th style=\"padding:9px 12px;border-bottom:1px solid #e2ddd3;\">Observed</th>\n        <th style=\"padding:9px 12px;border-bottom:1px solid #e2ddd3;\">Below Floor</th>\n        <th style=\"padding:9px 12px;border-bottom:1px solid #e2ddd3;\">Condition</th>\n      </tr>\n    </thead>\n    <tbody>${rowsHtml}</tbody>\n  </table>\n\n  <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;\">\n    <div style=\"padding:14px;border-radius:10px;background:#faf9f6;border:1px solid #e2ddd3;\">\n      <div style=\"font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0f6e4a;margin-bottom:6px;\">2. False Alarms Prevented (Why Your Dealers Stay Safe)</div>\n      <ul style=\"margin:0;padding-left:18px;font-size:12.5px;color:#4b4757;\">${noiseList}</ul>\n    </div>\n    <div style=\"padding:14px;border-radius:10px;background:#faf9f6;border:1px solid #e2ddd3;\">\n      <div style=\"font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5a189a;margin-bottom:6px;\">3. Honest Human-Review Queue (Never Guessed)</div>\n      <ul style=\"margin:0;padding-left:18px;font-size:12.5px;color:#4b4757;\">${reviewList}</ul>\n    </div>\n  </div>\n\n  <div style=\"padding:14px;border-radius:10px;background:#12101a;color:#faf9f6;font-size:12px;\">\n    <div style=\"font-weight:700;color:#c77dff;margin-bottom:4px;\">Tamper-Evident Cryptographic Seal (RFC 8785 JCS SHA-256)</div>\n    <div style=\"font-family:monospace;word-break:break-all;color:#e4def2;margin-bottom:8px;\">${esc(sha)}</div>\n    <div style=\"display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#beb8ce;\">\n      <span>Scope: Evidence Export &amp; Human Review ONLY — zero automated dealer emails sent.</span>\n      <a href=\"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\" target=\"_blank\" style=\"color:#00b4d8;font-weight:700;\">Verify Seal Offline &rarr;</a>\n    </div>\n  </div>\n</div>`;\n\nreturn [{\n  json: {\n    brand_id: cfg.brand_id,\n    asin: cfg.asin,\n    snapshot_id: scan.snapshot_id,\n    verdict,\n    confirmed_count: flagged.length,\n    false_alarms_prevented: excluded.length,\n    needs_review_count: review.length,\n    evidence_sha256: sha,\n    offline_verifier_url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\",\n    report_html: html\n  }\n}];"
+      }
+    },
+    {
+      "id": "c1-done",
+      "name": "Render Printable Brief in Browser",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        220
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "3-Channel MAP Proof Brief Ready",
+        "completionMessage": "={{ $json.report_html }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "c1-err",
+      "name": "Error Audit Safety Net",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        540
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-01-portal\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Agency MAP Audit Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger (Run Free Demo Now)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "Quote 3-Channel Scan ($0 Preview)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote 3-Channel Scan ($0 Preview)": {
+      "main": [
+        [
+          {
+            "node": "Run 3-Channel MAP Scan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 3-Channel MAP Scan": {
+      "main": [
+        [
+          {
+            "node": "Fetch Full Sealed Dossier ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Full Sealed Dossier ($0)": {
+      "main": [
+        [
+          {
+            "node": "Build Boardroom HTML Evidence Brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Boardroom HTML Evidence Brief": {
+      "main": [
+        [
+          {
+            "node": "Render Printable Brief in Browser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

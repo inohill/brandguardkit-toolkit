@@ -1,0 +1,176 @@
+{
+  "name": "BrandGuardKit 04 — Promo-Safe Authorized Dealer Audit (Native Node + Sticky UX)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "native_node",
+    "brandguardkitSpecVersion": "1.3"
+  },
+  "nodes": [
+    {
+      "id": "n4-master",
+      "name": "Overview — Promo-Safe Authorized Dealer Audit",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        40
+      ],
+      "parameters": {
+        "content": "![Off-Amazon MAP Leaks](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## Promo-Safe Authorized Dealer Audit (Native Node)\nRuns brand-wide holiday & Prime Day sales without falsely flagging authorized retail partners.\n\n### How it works\n1. Defines an `authorized_only` temporary promo window inside **00 · Brand & SKU Config**.\n2. BrandGuardKit's deterministic filter excludes compliant authorized promo offers while still catching unauthorized undercutters.\n\n### Setup\n- Click **Test Workflow** to run a **$0.00** promo-safe Breville audit.\n- Claim **$1.00 free starter credit** at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-native-04).",
+        "height": 580,
+        "width": 460,
+        "color": 3
+      }
+    },
+    {
+      "id": "n4-z1",
+      "name": "Phase 1 · Scoped Promo Policy",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Promo Window Config\nSet `promo_floor_cents` and exact UTC dates here.",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "n4-z2",
+      "name": "Phase 2 · Deterministic Filter",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote & Scan\nProtects authorized dealers while catching unauthorized undercuts.",
+        "height": 360,
+        "width": 620,
+        "color": 5
+      }
+    },
+    {
+      "id": "p1",
+      "name": "Manual Trigger (Run Promo-Safe Demo)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "p2",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pk1",
+              "name": "logical_key",
+              "type": "string",
+              "value": "={{ 'breville_us-B00CH9QWOU-' + $now.toFormat('yyyy-WW') + '-promo' }}"
+            },
+            {
+              "id": "pi1",
+              "name": "promo_scan_input",
+              "type": "object",
+              "value": "={{ { brand_id: 'breville_us', asin: 'B00CH9QWOU', map_floor_cents: 69995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['BES870XL'], forbidden_tokens: ['BES870BSXL','black truffle'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER','ASH1H6YCFH4EF'], walmart_seller_ids: [], authorized_domains: ['breville.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [{ id: 'holiday-2026', channels: ['amazon_us'], seller_scope: 'authorized_only', promo_floor_cents: 54995, start_utc: '2026-12-01T00:00:00Z', end_utc: '2026-12-28T00:00:00Z' }], demo_fixture_wave: 1 } }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Quote Promo-Safe Scan",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        620,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "scan",
+        "inputJson": "={{ JSON.stringify($json.promo_scan_input) }}"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Run Promo-Safe Scan (Demo $0)",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        920,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "scan",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').item.json.logical_key }}",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').item.json.promo_scan_input) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run Promo-Safe Demo)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "Quote Promo-Safe Scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Promo-Safe Scan": {
+      "main": [
+        [
+          {
+            "node": "Run Promo-Safe Scan (Demo $0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

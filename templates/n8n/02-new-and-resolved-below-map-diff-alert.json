@@ -1,0 +1,360 @@
+{
+  "name": "BrandGuardKit 02 — New & Resolved Below-MAP Diff Alert (Native Node + Sticky UX)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "native_node",
+    "brandguardkitSpecVersion": "1.3",
+    "alertParity": "Routes BOTH added_violations[] and resolved_violations[] plus omitted_channels[] outage disclosures."
+  },
+  "nodes": [
+    {
+      "id": "n2-master",
+      "name": "Overview — Wave-Over-Wave Diff Alert",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        40
+      ],
+      "parameters": {
+        "content": "![Stop MAP False Positives](https://brandguardkit.knovalabs.com/covers/stop-map-monitoring-false-positives.jpg#full-width)\n\n## Net-New & Resolved Wave Diff Alert (Native Node)\nSeparates newly detected below-MAP sellers from resolved client wins and discloses omitted channels honestly.\n\n### How it works\n1. Captures Wave 1 and Wave 2 snapshots using caller-persisted logical keys.\n2. Runs BrandGuardKit **Diff** to compute `added_violations[]`, `resolved_violations[]`, and `omitted_channels[]`.\n3. Routes urgent alerts and client win proofs cleanly into separate branches.\n\n### Setup\n- Click **Test Workflow** right now for a **$0.00** 2-wave diff demo.\n- Claim **$1.00 free starter credit** at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-native-02).",
+        "height": 580,
+        "width": 460,
+        "color": 3
+      }
+    },
+    {
+      "id": "n2-z1",
+      "name": "Phase 1 · Wave Keys & Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Logical Keys\nWave 1, Wave 2, and Diff keys are explicitly persisted here.",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "n2-z2",
+      "name": "Phase 2 · Two-Wave Capture & Diff",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Deterministic Wave Diff\nQuotes & captures both waves, then runs server-side diffing.",
+        "height": 360,
+        "width": 1460,
+        "color": 5
+      }
+    },
+    {
+      "id": "n2-z3",
+      "name": "Phase 3 · Parity Alert Router",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2060,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. New Breaks vs. Resolved Wins\nSurfaces `added_violations[]`, `resolved_violations[]`, and `omitted_channels[]`.",
+        "height": 360,
+        "width": 460,
+        "color": 6
+      }
+    },
+    {
+      "id": "d1",
+      "name": "Manual Trigger (Run 2-Wave Demo Diff)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "d2",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "k1",
+              "name": "wave1_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w1' }}"
+            },
+            {
+              "id": "k2",
+              "name": "wave2_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w2' }}"
+            },
+            {
+              "id": "k3",
+              "name": "diff_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-diff' }}"
+            },
+            {
+              "id": "w1",
+              "name": "wave1_input",
+              "type": "object",
+              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }}"
+            },
+            {
+              "id": "w2",
+              "name": "wave2_input",
+              "type": "object",
+              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 2 } }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d3",
+      "name": "Quote Wave 1",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        600,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "scan",
+        "inputJson": "={{ JSON.stringify($json.wave1_input) }}"
+      }
+    },
+    {
+      "id": "d4",
+      "name": "Scan Wave 1",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        840,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "scan",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').item.json.wave1_key }}",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').item.json.wave1_input) }}"
+      }
+    },
+    {
+      "id": "d5",
+      "name": "Quote Wave 2",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "scan",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').item.json.wave2_input) }}"
+      }
+    },
+    {
+      "id": "d6",
+      "name": "Scan Wave 2",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "scan",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').item.json.wave2_key }}",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').item.json.wave2_input) }}"
+      }
+    },
+    {
+      "id": "d7",
+      "name": "Quote Wave Diff",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "diff",
+        "inputJson": "={{ JSON.stringify({ brand_id: 'vitamix_us', from_snapshot_id: $('Scan Wave 1').item.json.snapshot_id, to_snapshot_id: $json.snapshot_id }) }}"
+      }
+    },
+    {
+      "id": "d8",
+      "name": "Run Wave Diff",
+      "type": "@brandguardkit/n8n-nodes-brandguardkit.brandGuardKit",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "parameters": {
+        "operation": "diff",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').item.json.diff_key }}",
+        "fromSnapshotId": "={{ $('Scan Wave 1').item.json.snapshot_id }}",
+        "toSnapshotId": "={{ $('Scan Wave 2').item.json.snapshot_id }}"
+      }
+    },
+    {
+      "id": "d9",
+      "name": "Route Added, Resolved & Omitted Channels",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2140,
+        220
+      ],
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nreturn [{ json: { added_violations: d.added_violations ?? [], resolved_violations: d.resolved_violations ?? [], omitted_channels: d.omitted_channels ?? [], summary: `+${(d.added_violations ?? []).length} new / ${(d.resolved_violations ?? []).length} resolved / ${(d.omitted_channels ?? []).length} omitted` } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run 2-Wave Demo Diff)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "Quote Wave 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Wave 1": {
+      "main": [
+        [
+          {
+            "node": "Scan Wave 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan Wave 1": {
+      "main": [
+        [
+          {
+            "node": "Quote Wave 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Wave 2": {
+      "main": [
+        [
+          {
+            "node": "Scan Wave 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan Wave 2": {
+      "main": [
+        [
+          {
+            "node": "Quote Wave Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Wave Diff": {
+      "main": [
+        [
+          {
+            "node": "Run Wave Diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Wave Diff": {
+      "main": [
+        [
+          {
+            "node": "Route Added, Resolved & Omitted Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

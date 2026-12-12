@@ -1,0 +1,460 @@
+{
+  "name": "BrandGuardKit Cloud 09 — ClickUp MAP Escalation & Test-Buy Task Queue",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_connector_variant",
+    "connectorTarget": "ClickUp",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+  },
+  "nodes": [
+    {
+      "id": "clickup-master",
+      "name": "ClickUp MAP Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -380,
+        -240
+      ],
+      "parameters": {
+        "content": "![BrandGuardKit Banner](https://brandguardkit.knovalabs.com/covers/why-automated-map-warning-emails-backfire.jpg#full-width)\n\n## BrandGuardKit Cloud 09 — ClickUp MAP Escalation & Test-Buy Task Queue\n\n### How it works\n1. **00 · Configure Brand & Connector** sets your ASIN, MAP floor, and ClickUp destination fields in one place (pre-wired for `demo: true` at `$0.00`).\n2. **Binding Quote → 3-Channel Scan** checks Amazon US, Walmart US, and Google Shopping US with deterministic 3-lane noise filtering (Used returns, promos, and wrong sizes excluded).\n3. **4-Way Verdict Switch** prevents HTTP 200 CAPTCHA \"fake green\" alerts by routing `INCONCLUSIVE` runs away from client updates.\n4. **Build ClickUp Escalation Task Payloads** maps confirmed New-condition violations, filtered noise counts, and the RFC 8785 SHA-256 verification link directly into **ClickUp** schema.\n- Creates one structured ClickUp task per confirmed violation with human-review checklist items (never triggers automated seller emails) and SHA-256 proof attached.\n\n### Setup\n- Click **Test Workflow** right now — runs keyless in `demo: true` mode (`$0.00`).\n- Connect n8n's built-in **ClickUp (Create a Task)** node after the mapper using your `clickup_list_id`.\n- Ready for live client SKUs? Claim **$1.00 free** (6 live 3-channel checks) at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-clickup).\n\n### Customization\n- Swap the Manual Trigger for a Monday 7:00 AM **Schedule Trigger** — logical key `brand-asin-yyyy-WW` prevents double billing on restarts.\n- Verify any sealed receipt offline at [map-evidence-verifier](https://brandguardkit.knovalabs.com/tools/map-evidence-verifier).",
+        "height": 660,
+        "width": 340,
+        "color": 3
+      }
+    },
+    {
+      "id": "clickup-z1",
+      "name": "Phase 1 · Input & 1-Box Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Trigger & 1-Box Config\nEdit ASIN, MAP floor, and destination fields once.",
+        "height": 340,
+        "width": 520,
+        "color": 4
+      }
+    },
+    {
+      "id": "clickup-z2",
+      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "height": 340,
+        "width": 620,
+        "color": 5
+      }
+    },
+    {
+      "id": "clickup-z3",
+      "name": "Phase 3 · ClickUp Task Queue",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Honest 4-Way Routing -> ClickUp\nMaps verified proof & SHA-256 seal into ClickUp.",
+        "height": 340,
+        "width": 680,
+        "color": 6
+      }
+    },
+    {
+      "id": "clickup-z4",
+      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        420
+      ],
+      "parameters": {
+        "content": "### 4. Zero Silent Failures\n3x retry + continueErrorOutput catches errors at `$0`.",
+        "height": 220,
+        "width": 620,
+        "color": 7
+      }
+    },
+    {
+      "id": "clickup-t1",
+      "name": "Manual Trigger (Test ClickUp Flow)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        190
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "clickup-cfg",
+      "name": "00 · Configure Brand & Connector",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        310,
+        190
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "clickup-c1",
+              "name": "brand_id",
+              "type": "string",
+              "value": "demo_brand"
+            },
+            {
+              "id": "clickup-c2",
+              "name": "asin",
+              "type": "string",
+              "value": "B0758JHZM3"
+            },
+            {
+              "id": "clickup-c3",
+              "name": "map_floor_usd",
+              "type": "number",
+              "value": 349.95
+            },
+            {
+              "id": "clickup-c4",
+              "name": "demo_mode",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "clickup-c5",
+              "name": "logical_idempotency_key",
+              "type": "string",
+              "value": "={{ 'demo_brand-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-clickup' }}"
+            },
+            {
+              "id": "cu-list",
+              "name": "clickup_list_id",
+              "type": "string",
+              "value": "REPLACE_WITH_CLICKUP_LIST_ID"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clickup-quote",
+      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        190
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-09-clickup-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $json.demo_mode, op: 'scan', input: ( { brand_id: $json.brand_id, asin: $json.asin, map_floor_cents: Math.round(Number($json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } ) }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "clickup-scan",
+      "name": "02 · Run 3-Channel MAP Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        190
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-09-clickup-v1"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "clickup-sw",
+      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1280,
+        190
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Violations",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r1",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "VIOLATIONS_FOUND",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "NeedsReview",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r2",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "NEEDS_REVIEW",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Clean",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r3",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "CLEAN",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Inconclusive",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "r4",
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "INCONCLUSIVE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "clickup-map",
+      "name": "Build ClickUp Escalation Task Payloads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        190
+      ],
+      "parameters": {
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nif (!rows.length) {\n  return [{ json: { connector: \"clickup\", skipped: true, reason: \"Zero confirmed New violations\", filtered_noise: scan.counts?.excluded ?? 0 } }];\n}\nreturn rows.map((r) => {\n  const price = ((r.effective_price_cents ?? 0) / 100).toFixed(2);\n  return {\n    json: {\n      connector: \"clickup\",\n      list_id: cfg.clickup_list_id,\n      name: `[MAP Review] ${cfg.asin} · ${r.seller_label ?? \"Unknown\"} at $${price} (${r.marketplace})`,\n      priority: 2,\n      tags: [\"map-evidence\", String(r.marketplace ?? \"us\"), \"human-review\"],\n      markdown_description: [\n        `### Verified MAP Observation (Evidence Export Only)`,\n        `- **Brand / ASIN:** ${cfg.brand_id} / ${cfg.asin}`,\n        `- **Permanent Seller ID:** ${r.seller_id ?? \"unlisted\"}`,\n        `- **Advertised Price:** $${price} vs Floor $${Number(cfg.map_floor_usd).toFixed(2)}`,\n        `- **Filtered Noise Prevented:** ${scan.counts?.excluded ?? 0} non-New/promo/variant listings excluded`,\n        `- **SHA-256 Receipt Seal:** \\`${scan.evidence_sha256}\\``,\n        `- **Verify Offline:** https://brandguardkit.knovalabs.com/tools/map-evidence-verifier`,\n        \"\",\n        \"### Human-Reviewed Next Steps\",\n        \"- [ ] Confirm seller ID against authorized wholesale roster\",\n        \"- [ ] Check cross-channel UTC chronology (instigator vs reactive follower)\",\n        \"- [ ] Hand sealed JSON + Neutral Test-Buy Worksheet to brand leadership / counsel\"\n      ].join(\"\\n\")\n    }\n  };\n});"
+      }
+    },
+    {
+      "id": "clickup-err",
+      "name": "Safety Net · Capture Error ($0)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-09-clickup-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Test ClickUp Flow)": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure Brand & Connector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Configure Brand & Connector": {
+      "main": [
+        [
+          {
+            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 · Binding Pre-Flight Quote ($0)": {
+      "main": [
+        [
+          {
+            "node": "02 · Run 3-Channel MAP Scan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Run 3-Channel MAP Scan": {
+      "main": [
+        [
+          {
+            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · 4-Way Verdict & Coverage Switch": {
+      "main": [
+        [
+          {
+            "node": "Build ClickUp Escalation Task Payloads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build ClickUp Escalation Task Payloads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build ClickUp Escalation Task Payloads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net · Capture Error ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

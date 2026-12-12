@@ -1,0 +1,94 @@
+# BrandGuardKit — n8n AI Workflow Builder & n8n-mcp Specification
+
+> Machine-readable guide for AI agents (n8n-mcp, Claude Code, Cursor, n8n AI Workflow Builder) generating production-grade Amazon, Walmart, and Google Shopping MAP monitoring workflows.
+
+Interactive Studio & Live Canvas Previews: https://brandguardkit.knovalabs.com/templates
+Full API & MCP Spec: https://brandguardkit.knovalabs.com/llms.txt
+Hosted Streamable-HTTP MCP Server: https://brandguardkit.knovalabs.com/mcp
+Claim $1.00 Free Starter Credit (6 live 3-channel checks, no card): https://brandguardkit.knovalabs.com/billing
+
+## 1. Choose the Right Integration Track
+- **Track A (Recommended for n8n Cloud & instant 1-click import):** Use built-in `n8n-nodes-base.httpRequest` (`v4.2`) against `${api}/v1/quote`, `/v1/scans`, `/v1/diffs`, `/v1/evidence/{id}`, OR `@n8n/n8n-nodes-langchain.mcpClientTool` pointed at `${api}/mcp`. Zero community node install required.
+- **Track B (Verified Native Community Node):** Install `@brandguardkit/n8n-nodes-brandguardkit` (MIT, 0 runtime deps, `usableAsTool: true`, `n8n.strict: true`). Automatically handles `202 PENDING` polling, `409` idempotency recovery, and auto-paginated `evidence`.
+
+## 2. Non-Negotiable Workflow Rules (Pass n8n Review + Zero Double-Billing)
+1. **Logical Weekly Idempotency Key:** ALWAYS send header `Idempotency-Key: {{ $json.brand_id }}-{{ $json.asin }}-{{ $now.toFormat('yyyy-WW') }}` on `POST /v1/scans` and `POST /v1/diffs`. NEVER bind a per-run execution ID as the idempotency key.
+2. **Quote Before Scan:** Call `POST /v1/quote` first (`0` credits) and pass `quote_id` + `max_credits: $json.credits_required` to `POST /v1/scans`.
+3. **Zero-Key Instant Testing (`demo: true`):** Set `demo: true` in request bodies and send a shared `X-BG-Demo-Session` header across Quote -> Scan -> Diff -> Evidence to test the full pipeline live at `$0.00` without credentials.
+4. **3-Tier Error Resilience:** Set `retryOnFail: true`, `maxTries: 3`, `waitBetweenTries: 3000`, and `onError: 'continueErrorOutput'` on every HTTP node. Reconcile ambiguous errors via `GET /v1/operations/{idempotency_key}` before retrying.
+5. **Strict Legal Boundary (Evidence Export & Human Review ONLY):** NEVER wire automated dealer warning emails, Colgate/C&D letter generators, or Amazon Brand Registry IP complaint nodes into a BrandGuardKit workflow.
+
+## 3. Ready-to-Import Dual-Track JSON Templates
+### Track A — Zero-Install n8n Cloud Built-In JSONs (100% Core Nodes)
+- **01 · White-Label Agency MAP Audit Portal:** https://brandguardkit.knovalabs.com/templates/cloud-01-whitelabel-map-audit-portal.json — Turns n8n into a shareable 3-channel MAP leak audit portal for prospects or weekly client sweeps — renders a printable HTML brief with SHA-256 seal directly in the browser.
+- **02 · Self-Learning HITL MAP Triage Queue:** https://brandguardkit.knovalabs.com/templates/cloud-02-hitl-self-learning-map-triage.json — Routes confirmed violations straight to client reporting while pausing ambiguous needs_review listings for 1-click Slack dealer approval — zero false alarms on loyal dealers.
+- **03 · 2-Way AI Brand Protection Analyst:** https://brandguardkit.knovalabs.com/templates/cloud-03-two-way-mcp-brand-analyst.json — Connects an n8n AI Agent directly to https://brandguardkit.knovalabs.com/mcp via n8n's built-in MCP Client Tool — zero community node install, hard-locked against guessing prices.
+- **04 · Proof-Locked Wave Strike & Recovery Ledger:** https://brandguardkit.knovalabs.com/templates/cloud-04-wave-diff-strike-recovery-ledger.json — Separates net-new MAP breaks (added_violations[]), repeat offenders (persistent_violations[]), client win proofs (resolved_violations[]), and honest outage disclosures.
+- **05 · Promo-Safe Executive Digest & Counsel Pack:** https://brandguardkit.knovalabs.com/templates/cloud-05-promo-safe-executive-digest-counsel-pack.json — Protects authorized dealers during brand sales via promo_windows[] and exports neutral Test-Buy records preserving matching and contrary evidence plus an offline SHA-256 verifier link.
+
+### Track A (Phase 3) — Zero-Install Destination Connector Variants (Notion, Airtable, MS Teams, ClickUp, Gmail, Google Sheets)
+- **06 · Notion MAP Violation & Strike Database Sync (Notion):** https://brandguardkit.knovalabs.com/templates/cloud-06-notion-map-violation-database-sync.json — Maps confirmed New-condition violations, permanent seller IDs, filtered noise counts, and SHA-256 seals directly into Notion /v1/pages database properties.
+- **07 · Airtable Multi-Brand Agency MAP Ledger (Airtable):** https://brandguardkit.knovalabs.com/templates/cloud-07-airtable-agency-map-ledger.json — Keys every Airtable upsert record by (Snapshot ID, Permanent Seller ID) so storefront display-name rebrands never reset repeat-offender strike counts.
+- **08 · Microsoft Teams Adaptive Card MAP Brief (Microsoft Teams):** https://brandguardkit.knovalabs.com/templates/cloud-08-microsoft-teams-map-brief-card.json — Renders an Adaptive Card v1.5 showing Confirmed Violations, Filtered False Alarms Prevented, and a 1-click Offline SHA-256 Verifier action button.
+- **09 · ClickUp MAP Escalation & Test-Buy Task Queue (ClickUp):** https://brandguardkit.knovalabs.com/templates/cloud-09-clickup-map-escalation-tasks.json — Creates one human-reviewed ClickUp task per confirmed violation with permanent seller ID, UTC chronology checklist, and SHA-256 receipt attached.
+- **10 · Gmail Monday Client Executive MAP Digest (Gmail):** https://brandguardkit.knovalabs.com/templates/cloud-10-gmail-monday-client-map-digest.json — Composes a white-label Monday HTML email draft highlighting Confirmed Breaks beside False Alarms Filtered and an offline SHA-256 verification link.
+- **11 · Google Sheets Multi-SKU Roster Audit Log (Google Sheets):** https://brandguardkit.knovalabs.com/templates/cloud-11-google-sheets-multi-sku-roster-audit.json — Outputs flat spreadsheet rows (Observed_UTC, Verdict, Confirmed/Review/Filtered counts, Lowest USD, SHA256_Seal) ready for Sheets or Looker Studio.
+
+### Track B — Native Community Node JSONs (`@brandguardkit/n8n-nodes-brandguardkit`)
+- **01 · White-Label Agency MAP Audit Portal (Native Node):** https://brandguardkit.knovalabs.com/templates/01-weekly-amazon-map-evidence-report.json
+- **02 · Self-Learning HITL MAP Triage Queue (Native Node):** https://brandguardkit.knovalabs.com/templates/02-new-and-resolved-below-map-diff-alert.json
+- **03 · 2-Way AI Brand Protection Analyst (Native Node):** https://brandguardkit.knovalabs.com/templates/03-ai-brand-protection-analyst-agent.json
+- **04 · Proof-Locked Wave Strike & Recovery Ledger (Native Node):** https://brandguardkit.knovalabs.com/templates/04-promo-safe-map-audit.json
+- **05 · Promo-Safe Executive Digest & Counsel Pack (Native Node):** https://brandguardkit.knovalabs.com/templates/05-neutral-test-buy-intake-queue.json
+
+## 4. Minimal Copy-Ready Built-In HTTP Node (`POST /v1/scans`)
+```json
+{
+  "type": "n8n-nodes-base.httpRequest",
+  "typeVersion": 4.2,
+  "retryOnFail": true,
+  "maxTries": 3,
+  "waitBetweenTries": 3000,
+  "onError": "continueErrorOutput",
+  "parameters": {
+    "method": "POST",
+    "url": "https://brandguardkit.knovalabs.com/v1/scans",
+    "sendHeaders": true,
+    "headerParameters": {
+      "parameters": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Idempotency-Key",
+          "value": "={{ $json.brand_id + '-' + $json.asin + '-' + $now.toFormat('yyyy-WW') }}"
+        },
+        {
+          "name": "X-BG-Demo-Session",
+          "value": "={{ 'n8n-ai-' + $now.toFormat('yyyyMMdd') }}"
+        },
+        {
+          "name": "X-BG-Template",
+          "value": "n8n-ai-builder"
+        }
+      ]
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ demo: true, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 25, input: $('00 · Brand & SKU Config').item.json.scan_input }) }}"
+  }
+}
+```
+
+## 5. Minimal Native MCP Client Tool Node (Zero Install)
+```json
+{
+  "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+  "typeVersion": 1,
+  "parameters": {
+    "sseEndpoint": "https://brandguardkit.knovalabs.com/mcp",
+    "authentication": "none"
+  }
+}
+```

@@ -1,0 +1,574 @@
+{
+  "name": "BrandGuardKit Cloud 04 — Proof-Locked Wave Strike & Client Retention Digest",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_builtin",
+    "brandguardkitSpecVersion": "1.3",
+    "alertParity": "Routes added_violations[], resolved_violations[], persistent_violations[], and omitted_channels[] with Alchemy Win-First client brief."
+  },
+  "nodes": [
+    {
+      "id": "st-master",
+      "name": "Overview — Wave Strike & Client Retention Digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        40
+      ],
+      "parameters": {
+        "content": "![Off-Amazon MAP Leaks & Buy Box Defense](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## Prove Your Agency's Progress Every Monday — Not Just Bad News\nBrand leaders cancel retainers when weekly emails only repeat the same stale violators. This workflow compares two sealed waves and builds a **Win-First Executive Retention Brief**: leading with **sellers who fixed their price**, followed by **net-new leaks caught early**, **repeat-offender strikes**, and **honest channel coverage**.\n\n### How it works\n1. Runs Wave 1 and Wave 2 captures using logical weekly keys so retries replay stored receipts for 0 credits.\n2. Executes `POST /v1/diffs` to compute deterministic wave-over-wave deltas.\n3. Outputs BOTH structured 4-bucket JSON and a ready-to-send **Client Retention Markdown + Slack Block Kit Digest**.\n\n### Setup (60 seconds · Zero API Keys Needed)\n- Click **Test Workflow** right now to run a real 2-wave diff on Vitamix E310 at **$0.00**.\n- Claim **$1.00 free starter credit** at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-cloud-04) for live weekly client runs.",
+        "height": 660,
+        "width": 480,
+        "color": 3
+      }
+    },
+    {
+      "id": "st-z1",
+      "name": "Phase 1 · Config & Logical Keys",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Logical Weekly Keys\nDeterministic `wave1_key`, `wave2_key`, and `diff_key` guarantee zero double-billing on retries.",
+        "height": 380,
+        "width": 540,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-z2",
+      "name": "Phase 2 · Two-Wave Capture & Diff",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        580,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Quote -> Scan W1 -> Scan W2 -> Diff\nRuns both waves and executes deterministic server-side diffing across Amazon, Walmart, and Google Shopping.",
+        "height": 380,
+        "width": 1180,
+        "color": 5
+      }
+    },
+    {
+      "id": "st-z3",
+      "name": "Phase 3 · Win-First Retention Brief & 4-Way Parity",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Alchemy Win-First Client Brief\nLeads with Resolved Wins (retainer proof), highlights Net-New Leaks & Repeat Strikes, and discloses Omitted Channels honestly.",
+        "height": 440,
+        "width": 620,
+        "color": 6
+      }
+    },
+    {
+      "id": "st-z4",
+      "name": "Phase 4 · Error Safety Net",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        580,
+        460
+      ],
+      "parameters": {
+        "content": "### 4. Error Resilience\nEvery HTTP node retries 3x and routes failures here with 0 credits charged.",
+        "height": 220,
+        "width": 1180,
+        "color": 7
+      }
+    },
+    {
+      "id": "c4-manual",
+      "name": "Manual Trigger (Run 2-Wave Diff Demo)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c4-cfg",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1",
+              "name": "demo_mode",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "d2",
+              "name": "demo_session_id",
+              "type": "string",
+              "value": "={{ 'n8n-diff-' + $now.toFormat('yyyyMMdd-HHmm') }}"
+            },
+            {
+              "id": "d3",
+              "name": "wave1_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w1' }}"
+            },
+            {
+              "id": "d4",
+              "name": "wave2_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w2' }}"
+            },
+            {
+              "id": "d5",
+              "name": "diff_key",
+              "type": "string",
+              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-diff' }}"
+            },
+            {
+              "id": "d6",
+              "name": "base_input",
+              "type": "object",
+              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us', 'walmart_us', 'google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [] } }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c4-q1",
+      "name": "Quote Wave 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-04-diff"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $json.demo_mode, op: 'scan', input: { ...$json.base_input, demo_fixture_wave: 1 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c4-s1",
+      "name": "Capture Wave 1 Snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        860,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-04-diff"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.wave1_key }}"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 20, input: { ...$('00 · Brand & SKU Config').item.json.base_input, demo_fixture_wave: 1 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c4-q2",
+      "name": "Quote Wave 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-04-diff"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, op: 'scan', input: { ...$('00 · Brand & SKU Config').item.json.base_input, demo_fixture_wave: 2 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c4-s2",
+      "name": "Capture Wave 2 Snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-04-diff"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.wave2_key }}"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 20, input: { ...$('00 · Brand & SKU Config').item.json.base_input, demo_fixture_wave: 2 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c4-dq",
+      "name": "Quote Wave Diff ($0 Preview)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1580,
+        120
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-04-diff"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, op: 'diff', input: { brand_id: 'vitamix_us', from_snapshot_id: $('Capture Wave 1 Snapshot').item.json.snapshot_id, to_snapshot_id: $json.snapshot_id } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c4-diff",
+      "name": "Compute Wave-Over-Wave Diff",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1580,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://brandguardkit.knovalabs.com/v1/diffs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "n8n-tpl-cloud-04-diff"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.diff_key }}"
+            },
+            {
+              "name": "X-BG-Demo-Session",
+              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, brand_id: 'vitamix_us', from_snapshot_id: $('Capture Wave 1 Snapshot').item.json.snapshot_id, to_snapshot_id: $('Capture Wave 2 Snapshot').item.json.snapshot_id }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c4-route",
+      "name": "Build Win-First Retention & Strike Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1940,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Alchemy Win-First Client Retention Brief + 4-Bucket Strike Router\nconst diff = $input.first().json;\nconst cfg = $('00 · Brand & SKU Config').item.json;\nconst added = diff.added_violations ?? [];\nconst resolved = diff.resolved_violations ?? [];\nconst persistent = diff.persistent_violations ?? [];\nconst omitted = diff.omitted_channels ?? [];\n\nconst fmtItem = (v) => `- ${v.seller_name || v.seller_id || 'Seller'} (${v.channel}) — $${(Number(v.effective_price_cents || 0)/100).toFixed(2)}`;\nconst clientBriefMd = [\n  `## Weekly MAP Momentum Brief — ${cfg.base_input.asin}`,\n  `**Bottom line:** ${resolved.length} seller(s) returned to compliance since last wave, ${added.length} net-new break(s) caught early, and ${persistent.length} repeat offender(s) flagged for Strike 2+ review.`,\n  \"\",\n  `### 1. Wins Since Last Wave (${resolved.length} Resolved)`,\n  ...(resolved.length ? resolved.map(fmtItem) : [\"- No newly resolved listings in this wave.\"]),\n  \"\",\n  `### 2. Net-New MAP Leaks Caught Early (${added.length})`,\n  ...(added.length ? added.map(fmtItem) : [\"- Zero net-new price drops observed.\"]),\n  \"\",\n  `### 3. Repeat Offenders — Strike 2+ Test-Buy Candidates (${persistent.length})`,\n  ...(persistent.length ? persistent.map(fmtItem) : [\"- Zero repeat offenders carrying over.\"]),\n  \"\",\n  `### 4. Honest Coverage Disclosure`,\n  omitted.length ? `- Omitted channels (unavailable during wave): ${omitted.join(', ')}` : \"- All 3 channels (Amazon US, Walmart US, Google Shopping US) verified cleanly.\",\n  \"\",\n  `Diff ID: \\`${diff.diff_id}\\` · Wave 1: \\`${diff.from_snapshot_id}\\` -> Wave 2: \\`${diff.to_snapshot_id}\\``,\n].join('\\n');\n\nreturn [{\n  json: {\n    diff_id: diff.diff_id,\n    from_snapshot_id: diff.from_snapshot_id,\n    to_snapshot_id: diff.to_snapshot_id,\n    resolved_wins_proof: { count: resolved.length, items: resolved },\n    new_breaks_alert: { count: added.length, items: added },\n    repeat_offenders_strike: { count: persistent.length, items: persistent },\n    outage_disclosure: { omitted_channels: omitted, clean_coverage: omitted.length === 0 },\n    executive_summary: `${resolved.length} resolved win(s) · +${added.length} new break(s) · ${persistent.length} repeat strike(s) · ${omitted.length} omitted channel(s)`,\n    client_retention_brief_md: clientBriefMd\n  }\n}];"
+      }
+    },
+    {
+      "id": "c4-err",
+      "name": "Error Audit Safety Net",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        520
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-04-diff\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run 2-Wave Diff Demo)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "Quote Wave 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Wave 1": {
+      "main": [
+        [
+          {
+            "node": "Capture Wave 1 Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture Wave 1 Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Quote Wave 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Wave 2": {
+      "main": [
+        [
+          {
+            "node": "Capture Wave 2 Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture Wave 2 Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Quote Wave Diff ($0 Preview)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Wave Diff ($0 Preview)": {
+      "main": [
+        [
+          {
+            "node": "Compute Wave-Over-Wave Diff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Wave-Over-Wave Diff": {
+      "main": [
+        [
+          {
+            "node": "Build Win-First Retention & Strike Brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Audit Safety Net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
