@@ -20,7 +20,7 @@
         40
       ],
       "parameters": {
-        "content": "![Off-Amazon MAP Leaks](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## Promo-Safe Authorized Dealer Audit (Native Node)\nRuns brand-wide holiday & Prime Day sales without falsely flagging authorized retail partners.\n\n### How it works\n1. Defines an `authorized_only` temporary promo window inside **00 · Brand & SKU Config**.\n2. BrandGuardKit's deterministic filter excludes compliant authorized promo offers while still catching unauthorized undercutters.\n\n### Setup\n- Click **Test Workflow** to run a **$0.00** promo-safe Breville audit.\n- Claim **$1.00 free starter credit** at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-native-04).",
+        "content": "![Off-Amazon MAP Leaks](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## Promo-Safe Authorized Dealer Audit (Native Node)\nRuns brand-wide holiday & Prime Day sales without falsely flagging authorized retail partners.\n\n### How it works\n1. Defines an `authorized_only` temporary promo window inside **00 · Brand & SKU Config**.\n2. BrandGuardKit's deterministic filter excludes compliant authorized promo offers while still catching unauthorized undercutters.\n\n### Setup\n- Click **Test Workflow** to run a **$0.00** promo-safe Espresso System audit.\n- Claim **$1.00 free starter credit** at [brandguardkit.knovalabs.com/billing](https://brandguardkit.knovalabs.com/billing?ref=n8n-native-04).",
         "height": 580,
         "width": 460,
         "color": 3
@@ -85,13 +85,13 @@
               "id": "pk1",
               "name": "logical_key",
               "type": "string",
-              "value": "={{ 'breville_us-B00CH9QWOU-' + $now.toFormat('yyyy-WW') + '-promo' }}"
+              "value": "={{ 'barista_house-B00CH9QWOU-' + $now.toFormat('yyyy-WW') + '-promo' }}"
             },
             {
               "id": "pi1",
               "name": "promo_scan_input",
               "type": "object",
-              "value": "={{ { brand_id: 'breville_us', asin: 'B00CH9QWOU', map_floor_cents: 69995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['BES870XL'], forbidden_tokens: ['BES870BSXL','black truffle'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER','ASH1H6YCFH4EF'], walmart_seller_ids: [], authorized_domains: ['breville.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [{ id: 'holiday-2026', channels: ['amazon_us'], seller_scope: 'authorized_only', promo_floor_cents: 54995, start_utc: '2026-12-01T00:00:00Z', end_utc: '2026-12-28T00:00:00Z' }], demo_fixture_wave: 1 } }}"
+              "value": "={{ { brand_id: 'barista_house', asin: 'B00CH9QWOU', map_floor_cents: 69995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['BES870XL'], forbidden_tokens: ['BES870BSXL','black truffle'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER','ASH1H6YCFH4EF'], walmart_seller_ids: [], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [{ id: 'holiday-2026', channels: ['amazon_us'], seller_scope: 'authorized_only', promo_floor_cents: 54995, start_utc: '2026-12-01T00:00:00Z', end_utc: '2026-12-28T00:00:00Z' }], demo_fixture_wave: 1 } }}"
             }
           ]
         }

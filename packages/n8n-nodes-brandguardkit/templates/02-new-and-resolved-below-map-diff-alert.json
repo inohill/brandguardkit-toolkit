@@ -102,31 +102,31 @@
               "id": "k1",
               "name": "wave1_key",
               "type": "string",
-              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w1' }}"
+              "value": "={{ 'kitchen_studio-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w1' }}"
             },
             {
               "id": "k2",
               "name": "wave2_key",
               "type": "string",
-              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w2' }}"
+              "value": "={{ 'kitchen_studio-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-w2' }}"
             },
             {
               "id": "k3",
               "name": "diff_key",
               "type": "string",
-              "value": "={{ 'vitamix_us-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-diff' }}"
+              "value": "={{ 'kitchen_studio-B0758JHZM3-' + $now.toFormat('yyyy-WW') + '-diff' }}"
             },
             {
               "id": "w1",
               "name": "wave1_input",
               "type": "object",
-              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }}"
+              "value": "={{ { brand_id: 'kitchen_studio', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }}"
             },
             {
               "id": "w2",
               "name": "wave2_input",
               "type": "object",
-              "value": "={{ { brand_id: 'vitamix_us', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['vitamix.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 2 } }}"
+              "value": "={{ { brand_id: 'kitchen_studio', asin: 'B0758JHZM3', map_floor_cents: 34995, currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], required_tokens: ['E310'], forbidden_tokens: [], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 2 } }}"
             }
           ]
         }
@@ -228,7 +228,7 @@
         "operation": "quote",
         "demo": true,
         "quoteOp": "diff",
-        "inputJson": "={{ JSON.stringify({ brand_id: 'vitamix_us', from_snapshot_id: $('Scan Wave 1').item.json.snapshot_id, to_snapshot_id: $json.snapshot_id }) }}"
+        "inputJson": "={{ JSON.stringify({ brand_id: 'kitchen_studio', from_snapshot_id: $('Scan Wave 1').item.json.snapshot_id, to_snapshot_id: $json.snapshot_id }) }}"
       }
     },
     {

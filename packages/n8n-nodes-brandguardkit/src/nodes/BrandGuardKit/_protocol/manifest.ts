@@ -71,21 +71,23 @@ export function getCreditPackByUsd(packUsd: number): CreditPackSpec | undefined 
 
 export const FIGMA_DESIGN_TOKENS = {
   colors: {
-    "--kn-bg": "#F7F5F0",
-    "--kn-bg-deep": "#EFEAE0",
-    "--kn-surface": "#FFFFFF",
+    "--kn-bg": "#F1EDE6",
+    "--kn-bg-deep": "#E8E3DC",
+    "--kn-surface": "#FCFBF8",
+    "--kn-well": "#F5F2EB",
     "--kn-plum": "#241735",
-    "--kn-accent": "#5A189A",
-    "--kn-cyan": "#00B4D8",
-    "--kn-violation-fg": "#A61C3C",
-    "--kn-review-fg": "#9A5B00",
-    "--kn-filtered-fg": "#0F6E4A",
-    "--kn-line": "#D9D2DD",
+    "--kn-accent": "#52218A",
+    "--kn-cyan": "#0D677D",
+    "--kn-violation-fg": "#9E2A2B",
+    "--kn-review-fg": "#8C4F10",
+    "--kn-filtered-fg": "#115E59",
+    "--kn-line": "#DDD6E2",
   },
   fonts: {
-    display: '"Archivo", "Helvetica Neue", system-ui, -apple-system, sans-serif',
-    body: '"Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+    display: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    body: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    mono: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    code: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
   },
 } as const;
 

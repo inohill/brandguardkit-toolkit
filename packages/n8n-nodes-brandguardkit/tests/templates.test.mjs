@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const templatesDir = path.resolve(import.meta.dirname, "../templates");
 const nativeFiles = [
@@ -33,6 +34,9 @@ test("all 16 dual-track & connector n8n templates pass n8n Creator Portal review
     const raw = fs.readFileSync(path.join(templatesDir, file), "utf8");
     assert.ok(!raw.includes("$execution.id"), `${file} must NEVER use $execution.id as an idempotency key`);
     assert.ok(!raw.includes("bg_live_"), `${file} must NEVER contain a hardcoded live API key`);
+    assert.ok(!/\b(vitamix|breville)\b/i.test(raw), `${file} must NEVER contain third-party trademarks (ADR-0020)`);
+    assert.ok(!/\.seller_name\b/.test(raw), `${file} must use live field .seller_label (not .seller_name)`);
+    assert.ok(!/\.channel\b/.test(raw), `${file} must use live field .marketplace (not .channel)`);
 
     const wf = JSON.parse(raw);
     assert.ok(typeof wf.name === "string" && wf.name.length > 0, `${file} missing workflow name`);
@@ -49,12 +53,18 @@ test("all 16 dual-track & connector n8n templates pass n8n Creator Portal review
     assert.ok(masterNote.parameters.content.includes("### Setup"), `${file} master note missing '### Setup'`);
     assert.ok(masterNote.parameters.content.includes("#full-width"), `${file} master note missing '#full-width' branded cover`);
 
-    // Zero generic node names
+    // Zero generic node names & every Code node must compile cleanly via vm.Script
     for (const node of wf.nodes) {
       assert.ok(
         !GENERIC_NODE_NAME_RE.test(node.name),
         `${file}: node "${node.name}" uses a generic default name (Creator Portal rejection rule)`,
       );
+      if (node.type === "n8n-nodes-base.code" && node.parameters?.jsCode) {
+        assert.doesNotThrow(
+          () => new vm.Script(`(function($, $input){\n${node.parameters.jsCode}\n})`),
+          `${file}: Code node "${node.name}" must compile cleanly via vm.Script`,
+        );
+      }
     }
 
     // Mechanical graph check: EVERY connection source & target MUST match an existing node name!
