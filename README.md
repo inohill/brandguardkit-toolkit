@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/brandguardkit"><img src="https://img.shields.io/npm/v/brandguardkit?label=cli&color=6E34D6&style=flat-square" alt="npm brandguardkit CLI version" /></a>
   <a href="https://www.npmjs.com/package/@brandguardkit/n8n-nodes-brandguardkit"><img src="https://img.shields.io/npm/v/@brandguardkit/n8n-nodes-brandguardkit?label=n8n%20node&color=EA4B71&style=flat-square" alt="npm n8n community node version" /></a>
-  <a href="https://www.npmjs.com/package/brandguardkit"><img src="https://img.shields.io/npm/dm/brandguardkit?label=downloads&color=160F21&style=flat-square" alt="npm monthly downloads" /></a>
+  <a href="https://brandguardkit.knovalabs.com/mcp"><img src="https://img.shields.io/badge/MCP-streamable--http-160F21?style=flat-square" alt="Hosted Streamable-HTTP MCP" /></a>
   <a href="https://github.com/inohill/brandguardkit-toolkit/releases"><img src="https://img.shields.io/github/v/release/inohill/brandguardkit-toolkit?color=6E34D6&style=flat-square" alt="Latest GitHub release" /></a>
   <a href="./packages/n8n-nodes-brandguardkit/package.json"><img src="https://img.shields.io/badge/runtime%20deps-0-0F6E4A?style=flat-square" alt="Zero external runtime dependencies" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-160F21?style=flat-square" alt="MIT License" /></a>
@@ -21,16 +21,16 @@
 
 <p align="center">
   <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=brandguardkit&config=eyJ1cmwiOiJodHRwczovL2JyYW5kZ3VhcmRraXQua25vdmFsYWJzLmNvbS9tY3AifQ==">
-    <img src="https://img.shields.io/badge/Cursor-Install%20MCP%20(1--Click)-6E34D6?style=for-the-badge" alt="Install BrandGuardKit MCP in Cursor" />
+    <img src="https://img.shields.io/badge/Cursor-Install%20MCP-6E34D6?style=for-the-badge" alt="Install BrandGuardKit MCP in Cursor" />
   </a>
   <a href="https://insiders.vscode.dev/redirect/mcp/install?name=brandguardkit&config=%7B%22name%22%3A%22brandguardkit%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fbrandguardkit.knovalabs.com%2Fmcp%22%7D">
     <img src="https://img.shields.io/badge/VS%20Code-Install%20MCP-007ACC?style=for-the-badge" alt="Install BrandGuardKit MCP in VS Code" />
   </a>
   <a href="https://brandguardkit.knovalabs.com/templates?ref=github-readme-cta">
-    <img src="https://img.shields.io/badge/n8n%20Studio-16%20Flagship%20Flows-EA4B71?style=for-the-badge" alt="Open Interactive n8n Workflow Studio" />
+    <img src="https://img.shields.io/badge/n8n%20Studio-16%20Flows-EA4B71?style=for-the-badge" alt="Open Interactive n8n Workflow Studio" />
   </a>
   <a href="https://brandguardkit.knovalabs.com/billing?ref=github-readme-cta">
-    <img src="https://img.shields.io/badge/Claim%20%241.00%20Free-6%20Live%20SKUs%20%E2%86%92-0F6E4A?style=for-the-badge" alt="Claim $1.00 Free Starter Credit" />
+    <img src="https://img.shields.io/badge/%241%20Free-6%20Live%20SKUs%20%E2%86%92-0F6E4A?style=for-the-badge" alt="Claim $1.00 Free Starter Credit" />
   </a>
 </p>
 
