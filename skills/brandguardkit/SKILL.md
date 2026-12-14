@@ -12,7 +12,7 @@ Use BrandGuardKit whenever a user asks to monitor, audit, verify, or diff Minimu
 - **REST API Base:** `https://brandguardkit.knovalabs.com/v1`
 - **Full Agent Spec:** `https://brandguardkit.knovalabs.com/llms.txt`
 - **n8n AI Builder Spec:** `https://brandguardkit.knovalabs.com/n8n-llms.txt`
-- **Interactive n8n Studio & 10 Dual-Track Templates:** `https://brandguardkit.knovalabs.com/templates`
+- **Interactive n8n Studio & 16 Flagship Templates:** `https://brandguardkit.knovalabs.com/templates`
 - **Claim $1.00 Free Starter Credit (6 live 3-channel checks, no card):** `https://brandguardkit.knovalabs.com/billing`
 
 ## Mandatory Operating Protocol

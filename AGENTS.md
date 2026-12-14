@@ -3,7 +3,7 @@
 This repository contains the **public MIT client surfaces** for [BrandGuardKit](https://brandguardkit.knovalabs.com) by KnovaLabs:
 - `packages/n8n-nodes-brandguardkit`: Zero-dependency n8n community node (`usableAsTool: true`, `n8n.strict: true`).
 - `packages/cli`: Thin context-safe CLI (`brandguardkit`, runtime deps: `commander`, `proper-lockfile`).
-- `templates/n8n`: 10 Creator-Portal-verified dual-track n8n workflow templates (`cloud-01..05` built-in core nodes + `01..05` native node).
+- `templates/n8n`: 16 Flagship MIT n8n workflow templates (`cloud-01..11` built-in core nodes + `01..05` native node).
 - `verifier/verify-receipt.mjs`: Zero-dependency standalone RFC 8785 (JCS) SHA-256 receipt verifier.
 - `skills/brandguardkit/SKILL.md`: Universal Agent Skill (`npx skills add inohill/brandguardkit-toolkit`).
 - `llms.txt` & `n8n-llms.txt`: Machine-readable API, MCP, and n8n AI Workflow Builder specs.
