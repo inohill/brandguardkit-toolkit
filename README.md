@@ -39,7 +39,8 @@
   <a href="https://brandguardkit.knovalabs.com/?ref=github-readme-nav"><b>Live $0 Sandbox</b></a> ·
   <a href="https://brandguardkit.knovalabs.com/sample-report.html?ref=github-readme-nav">Sample Client Brief</a> ·
   <a href="https://brandguardkit.knovalabs.com/templates?ref=github-readme-nav">16 n8n Workflows</a> ·
-  <a href="https://brandguardkit.knovalabs.com/guides?ref=github-readme-nav">9 Field Guides</a> ·
+  <a href="https://brandguardkit.knovalabs.com/guides?ref=github-readme-nav">10 Field Guides</a> ·
+  <a href="./benchmarks/2026-map-noise-benchmark.json">30-SKU Noise Dataset</a> ·
   <a href="https://brandguardkit.knovalabs.com/tools/map-evidence-verifier?ref=github-readme-nav">Offline SHA-256 Verifier</a> ·
   <a href="./llms.txt"><code>/llms.txt</code></a> ·
   <a href="https://github.com/inohill/brandguardkit-toolkit/discussions">Discussions</a>
@@ -53,6 +54,7 @@ BrandGuardKit checks **Amazon US, Walmart US, and Google Shopping US** in one pa
 
 - **[Claim $1.00 free starter credit](https://brandguardkit.knovalabs.com/billing?ref=github-readme-lead)** (6 live 3-channel checks, no card required)
 - **[Run a live `$0.00` check in the sandbox](https://brandguardkit.knovalabs.com/?ref=github-readme-sandbox)** or open a **[sample white-label Client Brief](https://brandguardkit.knovalabs.com/sample-report.html?ref=github-readme-brief)** without signing up
+- **[Read the 2026 30-SKU MAP Noise Benchmark](https://brandguardkit.knovalabs.com/guides/2026-marketplace-map-noise-benchmark?ref=github-readme-bench):** Across 1,122 live below-floor offers, **78.8%** (`884`) were non-actionable noise before reaching a client brief ([open JSON dataset](./benchmarks/2026-map-noise-benchmark.json))
 
 ---
 

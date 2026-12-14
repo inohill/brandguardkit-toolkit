@@ -1,0 +1,708 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "brandguardkit-2026-us-cpg-map-noise-benchmark",
+  "title": "2026 Marketplace MAP Noise Benchmark (30 US CPG SKUs)",
+  "target_query": "marketplace map monitoring false positive rate benchmark",
+  "published_at_utc": "2026-12-14T06:24:16Z",
+  "methodology": {
+    "channels_requested": [
+      "amazon_us",
+      "walmart_us",
+      "google_shopping_us"
+    ],
+    "advertised_price_basis": "item_price_only",
+    "price_gate_policy": "3-State Noise Gate (Confirmed Comparable vs. Needs Review vs. Excluded)",
+    "trademark_redaction": "All third-party brand names, model strings, seller labels, and raw ASINs are stripped; per-SKU inclusion is auditable via asin_sha256_prefix and snapshot evidence_sha256.",
+    "honest_channel_coverage_note": "Walmart US returned 0/30 active matches on the direct product-ID endpoint during this wave and was recorded as unavailable rather than coerced into a fake-clean status."
+  },
+  "headline_metrics": {
+    "skus_audited": 30,
+    "total_offers_evaluated": 1343,
+    "compliant_at_or_above_floor": 221,
+    "total_below_floor_offers": 1122,
+    "confirmed_actionable_violations": 238,
+    "needs_review_quarantined": 875,
+    "filtered_noise_excluded": 9,
+    "non_actionable_below_floor_total": 884,
+    "non_actionable_noise_share_pct": 78.8,
+    "confirmed_actionable_share_pct": 21.2,
+    "inconclusive_runs": 0,
+    "total_api_credits_used": 450,
+    "total_api_cost_usd": 4.5
+  },
+  "channel_breakdown": {
+    "amazon_us": {
+      "skus_with_live_offers": 15,
+      "below_floor_offers": 169,
+      "confirmed_violations": 51,
+      "non_actionable_noise": 118,
+      "non_actionable_noise_share_pct": 69.8
+    },
+    "google_shopping_us": {
+      "skus_with_live_offers": 30,
+      "below_floor_offers": 953,
+      "confirmed_violations": 187,
+      "non_actionable_noise": 766,
+      "non_actionable_noise_share_pct": 80.4
+    },
+    "walmart_us": {
+      "skus_with_live_offers": 0,
+      "below_floor_offers": 0,
+      "confirmed_violations": 0,
+      "non_actionable_noise": 0,
+      "status_note": "Marked unavailable honestly when direct Walmart item ID did not resolve on storefront."
+    }
+  },
+  "noise_trigger_taxonomy": {
+    "missing_required_sku_or_variant_token": 635,
+    "forbidden_accessory_part_or_bundle_token": 121,
+    "extreme_price_outlier_below_40pct_floor": 108,
+    "non_new_or_refurbished_condition": 19,
+    "missing_condition_metadata": 1
+  },
+  "category_breakdown": {
+    "kitchen_appliances": {
+      "skus_audited": 10,
+      "offers_evaluated": 392,
+      "offers_below_floor": 329,
+      "confirmed_violations": 85,
+      "needs_review_quarantined": 241,
+      "filtered_noise_excluded": 3,
+      "compliant_at_or_above_floor": 63,
+      "non_actionable_noise_share_pct": 74.2
+    },
+    "outdoor_drinkware": {
+      "skus_audited": 10,
+      "offers_evaluated": 436,
+      "offers_below_floor": 345,
+      "confirmed_violations": 34,
+      "needs_review_quarantined": 311,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 91,
+      "non_actionable_noise_share_pct": 90.1
+    },
+    "power_tools": {
+      "skus_audited": 5,
+      "offers_evaluated": 246,
+      "offers_below_floor": 226,
+      "confirmed_violations": 26,
+      "needs_review_quarantined": 198,
+      "filtered_noise_excluded": 2,
+      "compliant_at_or_above_floor": 20,
+      "non_actionable_noise_share_pct": 88.5
+    },
+    "audio_wearables": {
+      "skus_audited": 5,
+      "offers_evaluated": 269,
+      "offers_below_floor": 222,
+      "confirmed_violations": 93,
+      "needs_review_quarantined": 125,
+      "filtered_noise_excluded": 4,
+      "compliant_at_or_above_floor": 47,
+      "non_actionable_noise_share_pct": 58.1
+    }
+  },
+  "skus": [
+    {
+      "sku_id": "SKU-01",
+      "asin_sha256_prefix": "ef7bd8d899da0222",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 9,
+      "confirmed_violations": 4,
+      "needs_review_quarantined": 5,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 3,
+      "non_actionable_noise_pct": 55.6,
+      "snapshot_id": "snap_d374118f2a6835f5",
+      "evidence_sha256": "sha256:6534b6421f16e85528f251c0421132c03f303c1ecdb025ddbc0d6591d7f2c945",
+      "observed_at_utc": "2026-12-14T06:04:40.300Z"
+    },
+    {
+      "sku_id": "SKU-02",
+      "asin_sha256_prefix": "7f8c8937d923b826",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 51,
+      "confirmed_violations": 10,
+      "needs_review_quarantined": 40,
+      "filtered_noise_excluded": 1,
+      "compliant_at_or_above_floor": 2,
+      "non_actionable_noise_pct": 80.4,
+      "snapshot_id": "snap_2c01ee318b483498",
+      "evidence_sha256": "sha256:882d3a2c07d6c67df7dd7fd500dd3ae054c153299587f8ca5ed4fb97da6c41f9",
+      "observed_at_utc": "2026-12-14T06:07:27.762Z"
+    },
+    {
+      "sku_id": "SKU-03",
+      "asin_sha256_prefix": "6fbea18afa3b5297",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 32,
+      "confirmed_violations": 1,
+      "needs_review_quarantined": 30,
+      "filtered_noise_excluded": 1,
+      "compliant_at_or_above_floor": 2,
+      "non_actionable_noise_pct": 96.9,
+      "snapshot_id": "snap_76ddd50bc56b0a09",
+      "evidence_sha256": "sha256:434d153f0f7d93cc0c4aad005a1b75b1db16ff6535dc0cf089a9cfc7f8506632",
+      "observed_at_utc": "2026-12-14T06:17:23.405Z"
+    },
+    {
+      "sku_id": "SKU-04",
+      "asin_sha256_prefix": "e2169a12f0ae7526",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 34,
+      "confirmed_violations": 18,
+      "needs_review_quarantined": 15,
+      "filtered_noise_excluded": 1,
+      "compliant_at_or_above_floor": 15,
+      "non_actionable_noise_pct": 47.1,
+      "snapshot_id": "snap_2a1883cd71300b05",
+      "evidence_sha256": "sha256:c23841009f29be83b6299f899c06673f2fcf36000b390684435a721ae341bdee",
+      "observed_at_utc": "2026-12-14T06:17:33.136Z"
+    },
+    {
+      "sku_id": "SKU-05",
+      "asin_sha256_prefix": "97a91a8e9b45efad",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 38,
+      "confirmed_violations": 15,
+      "needs_review_quarantined": 23,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 2,
+      "non_actionable_noise_pct": 60.5,
+      "snapshot_id": "snap_eea01a080430c321",
+      "evidence_sha256": "sha256:e6283896ab952c865366e400a6bbc3916c9b4e93c4bc913b63df7d0b9458a472",
+      "observed_at_utc": "2026-12-14T06:08:18.374Z"
+    },
+    {
+      "sku_id": "SKU-06",
+      "asin_sha256_prefix": "a9b2e5b2c86ffa70",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 25,
+      "confirmed_violations": 9,
+      "needs_review_quarantined": 16,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 15,
+      "non_actionable_noise_pct": 64.0,
+      "snapshot_id": "snap_7b41377370e371ae",
+      "evidence_sha256": "sha256:c1347b289620e01a72c0a469a29b241c4f032c02a0a88d0a1b62e93c7df2155c",
+      "observed_at_utc": "2026-12-14T06:08:26.903Z"
+    },
+    {
+      "sku_id": "SKU-07",
+      "asin_sha256_prefix": "76785e75eda47086",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 28,
+      "confirmed_violations": 16,
+      "needs_review_quarantined": 12,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 12,
+      "non_actionable_noise_pct": 42.9,
+      "snapshot_id": "snap_eec95f44f09660b5",
+      "evidence_sha256": "sha256:3301ef2b28c9d2d188a1d746d8d857c40e920ad9e427e2a39905baec5b5efeaa",
+      "observed_at_utc": "2026-12-14T06:08:43.334Z"
+    },
+    {
+      "sku_id": "SKU-08",
+      "asin_sha256_prefix": "bb84866e22fa669b",
+      "category": "kitchen_appliances",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 44,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 44,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_52ff75acb778e039",
+      "evidence_sha256": "sha256:016bd3447e37f2116fd8317383aedc545d8ad5a4ce3f9e2933940dd02010a4ca",
+      "observed_at_utc": "2026-12-14T06:17:59.806Z"
+    },
+    {
+      "sku_id": "SKU-09",
+      "asin_sha256_prefix": "417d8a444dd7eae8",
+      "category": "kitchen_appliances",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 31,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 31,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 9,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_3b1bc93de1dcd9a7",
+      "evidence_sha256": "sha256:f0ecc0ac739e98c356924fdf14e8d8c72353b961f131e410fda0ecd2d1c3cb58",
+      "observed_at_utc": "2026-12-14T06:18:06.543Z"
+    },
+    {
+      "sku_id": "SKU-10",
+      "asin_sha256_prefix": "3ff1e0765ed73718",
+      "category": "kitchen_appliances",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 37,
+      "confirmed_violations": 12,
+      "needs_review_quarantined": 25,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 3,
+      "non_actionable_noise_pct": 67.6,
+      "snapshot_id": "snap_88b51ccd0d1a2fe8",
+      "evidence_sha256": "sha256:c59643adef513ef83e358aeb42288f6cfe2b968796b4667824df7ab723fb377d",
+      "observed_at_utc": "2026-12-14T06:18:22.702Z"
+    },
+    {
+      "sku_id": "SKU-11",
+      "asin_sha256_prefix": "e866ab220a0c541d",
+      "category": "outdoor_drinkware",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 35,
+      "confirmed_violations": 7,
+      "needs_review_quarantined": 28,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 8,
+      "non_actionable_noise_pct": 80.0,
+      "snapshot_id": "snap_45711fe6da7b3004",
+      "evidence_sha256": "sha256:9803eef37a5b79c949ee439d99d0e692f670b69acd269d36890c20163f44a1ed",
+      "observed_at_utc": "2026-12-14T06:18:38.295Z"
+    },
+    {
+      "sku_id": "SKU-12",
+      "asin_sha256_prefix": "3b984cff0a4a1e0c",
+      "category": "outdoor_drinkware",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 39,
+      "confirmed_violations": 2,
+      "needs_review_quarantined": 37,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 1,
+      "non_actionable_noise_pct": 94.9,
+      "snapshot_id": "snap_97b5dac866b6662d",
+      "evidence_sha256": "sha256:b6b3410b34319788b01e1cf14c65a1aa1d53135f8fdbdad2c042d1439e9003c7",
+      "observed_at_utc": "2026-12-14T06:18:45.743Z"
+    },
+    {
+      "sku_id": "SKU-13",
+      "asin_sha256_prefix": "e50238b4a4056f05",
+      "category": "outdoor_drinkware",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 54,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 54,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 1,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_fce48293c460f50c",
+      "evidence_sha256": "sha256:8210bd97f9426e177946ed09bc1c364113ec597ef0a252cbe749a350df711a61",
+      "observed_at_utc": "2026-12-14T06:19:08.471Z"
+    },
+    {
+      "sku_id": "SKU-14",
+      "asin_sha256_prefix": "3df4e0573a76376d",
+      "category": "outdoor_drinkware",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 33,
+      "confirmed_violations": 5,
+      "needs_review_quarantined": 28,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 8,
+      "non_actionable_noise_pct": 84.8,
+      "snapshot_id": "snap_7fb9a3a3de68f429",
+      "evidence_sha256": "sha256:564c5216f8a6112c91171ca69e0130e6af5cd2e76efdcc807f212a0e30ab25dd",
+      "observed_at_utc": "2026-12-14T06:19:20.274Z"
+    },
+    {
+      "sku_id": "SKU-15",
+      "asin_sha256_prefix": "85bab3f0aaca4c63",
+      "category": "outdoor_drinkware",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 41,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 41,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_0b6cb7f602925302",
+      "evidence_sha256": "sha256:5fc2e78c33e9fc7f7ff417c5ed70a26eb5c3d44ab5828c9b84207f862b7eeb4c",
+      "observed_at_utc": "2026-12-14T06:19:54.167Z"
+    },
+    {
+      "sku_id": "SKU-16",
+      "asin_sha256_prefix": "8a83b6055847bb03",
+      "category": "outdoor_drinkware",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 56,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 56,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_b163de944a6f239d",
+      "evidence_sha256": "sha256:9508e62e573c31db2daf7ac21c1b4cba8b03dc1a2e9cd7b5e6ab2b3cfb0a588b",
+      "observed_at_utc": "2026-12-14T06:20:29.371Z"
+    },
+    {
+      "sku_id": "SKU-17",
+      "asin_sha256_prefix": "8a67c14501cb00f0",
+      "category": "outdoor_drinkware",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 11,
+      "confirmed_violations": 5,
+      "needs_review_quarantined": 6,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 29,
+      "non_actionable_noise_pct": 54.5,
+      "snapshot_id": "snap_d701589d27ad9d58",
+      "evidence_sha256": "sha256:ccd4a0718fea6daff95ad29c592d48820f1e6e3ca85c73e31a7723f282f49783",
+      "observed_at_utc": "2026-12-14T06:20:39.999Z"
+    },
+    {
+      "sku_id": "SKU-18",
+      "asin_sha256_prefix": "9fe6889a067759ab",
+      "category": "outdoor_drinkware",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 32,
+      "confirmed_violations": 15,
+      "needs_review_quarantined": 17,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 8,
+      "non_actionable_noise_pct": 53.1,
+      "snapshot_id": "snap_e83c24ae2188b5d5",
+      "evidence_sha256": "sha256:23bf847030c62756edd904697775ed8ba7713da4bfd9be680ff2d9bd63ac24a3",
+      "observed_at_utc": "2026-12-14T06:20:51.021Z"
+    },
+    {
+      "sku_id": "SKU-19",
+      "asin_sha256_prefix": "6d9909c8113e935b",
+      "category": "outdoor_drinkware",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 4,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 4,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 36,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_273bd874c4804cc9",
+      "evidence_sha256": "sha256:0c2fa607596530005d86bddac20af60ff356135d61ad7454fb7691a2b245eef0",
+      "observed_at_utc": "2026-12-14T06:21:09.609Z"
+    },
+    {
+      "sku_id": "SKU-20",
+      "asin_sha256_prefix": "c8abfd0be7b0eca7",
+      "category": "outdoor_drinkware",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 40,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 40,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_34cee623682b878f",
+      "evidence_sha256": "sha256:a16f2f189a8264c4aecb0d409791073064eb6fef6546dcc59313b38c21e37c60",
+      "observed_at_utc": "2026-12-14T06:21:16.991Z"
+    },
+    {
+      "sku_id": "SKU-21",
+      "asin_sha256_prefix": "dfe3693ce81c4bc4",
+      "category": "power_tools",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 43,
+      "confirmed_violations": 6,
+      "needs_review_quarantined": 35,
+      "filtered_noise_excluded": 2,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 86.0,
+      "snapshot_id": "snap_43e7c51a4fce37ac",
+      "evidence_sha256": "sha256:bfca56147ad6a491e4edfe478cc93478824c810adca3722f938d21e0fa38a89d",
+      "observed_at_utc": "2026-12-14T06:21:38.023Z"
+    },
+    {
+      "sku_id": "SKU-22",
+      "asin_sha256_prefix": "ddc7f1d3a3d6e711",
+      "category": "power_tools",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 78,
+      "confirmed_violations": 2,
+      "needs_review_quarantined": 76,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 3,
+      "non_actionable_noise_pct": 97.4,
+      "snapshot_id": "snap_1dc27cdf75a8e077",
+      "evidence_sha256": "sha256:f22d7c404de3be27ac7a46ffadc84df052bdb1a82c26130c57d6c3daae453182",
+      "observed_at_utc": "2026-12-14T06:22:11.634Z"
+    },
+    {
+      "sku_id": "SKU-23",
+      "asin_sha256_prefix": "9a2a5005eaa27d42",
+      "category": "power_tools",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 40,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 40,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_f16d0e2752675967",
+      "evidence_sha256": "sha256:24bad8899682cc548c5a0da76377022162ee72da9bf81eac6a4f60b9824c5fda",
+      "observed_at_utc": "2026-12-14T06:22:25.775Z"
+    },
+    {
+      "sku_id": "SKU-24",
+      "asin_sha256_prefix": "2aa8109fae84b7df",
+      "category": "audio_wearables",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 61,
+      "confirmed_violations": 20,
+      "needs_review_quarantined": 41,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 5,
+      "non_actionable_noise_pct": 67.2,
+      "snapshot_id": "snap_7f10396ef4d4e5f8",
+      "evidence_sha256": "sha256:464cf084845442ce1d4d7d2ccace330a763feffc4342faa3ef22e2a964d2ba88",
+      "observed_at_utc": "2026-12-14T06:22:37.112Z"
+    },
+    {
+      "sku_id": "SKU-25",
+      "asin_sha256_prefix": "50603062d0eb2b43",
+      "category": "audio_wearables",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 27,
+      "confirmed_violations": 18,
+      "needs_review_quarantined": 9,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 13,
+      "non_actionable_noise_pct": 33.3,
+      "snapshot_id": "snap_8503967ee8078433",
+      "evidence_sha256": "sha256:dab5c80619b9ebfa6a6767a376e9c2046e3d58579d2e97981105ff1d1efaf442",
+      "observed_at_utc": "2026-12-14T06:22:58.301Z"
+    },
+    {
+      "sku_id": "SKU-26",
+      "asin_sha256_prefix": "8d80e47828efbd85",
+      "category": "audio_wearables",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 70,
+      "confirmed_violations": 50,
+      "needs_review_quarantined": 16,
+      "filtered_noise_excluded": 4,
+      "compliant_at_or_above_floor": 13,
+      "non_actionable_noise_pct": 28.6,
+      "snapshot_id": "snap_0c7930b68d51ab0a",
+      "evidence_sha256": "sha256:516803f377aada5697526be7648aa5d7a6e0297c0e4db8e77ce9649a23a62e17",
+      "observed_at_utc": "2026-12-14T06:23:32.193Z"
+    },
+    {
+      "sku_id": "SKU-27",
+      "asin_sha256_prefix": "d887b8a16ea71e54",
+      "category": "audio_wearables",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 40,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 40,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_e9c531d16c9ea42e",
+      "evidence_sha256": "sha256:b52bca683062dcaf30d703206fdc16df88ad090fa5adaeaa13d5d500d5efdb26",
+      "observed_at_utc": "2026-12-14T06:23:38.982Z"
+    },
+    {
+      "sku_id": "SKU-28",
+      "asin_sha256_prefix": "e8d2415d52171368",
+      "category": "power_tools",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 23,
+      "confirmed_violations": 18,
+      "needs_review_quarantined": 5,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 17,
+      "non_actionable_noise_pct": 21.7,
+      "snapshot_id": "snap_e60a35c74349ce72",
+      "evidence_sha256": "sha256:480864439ca92296c1b1a3b36e79015ce3ac7faca4ce9235a40249fc333ed7ce",
+      "observed_at_utc": "2026-12-14T06:23:43.357Z"
+    },
+    {
+      "sku_id": "SKU-29",
+      "asin_sha256_prefix": "0ebd34cd66aad8c8",
+      "category": "power_tools",
+      "verdict": "NEEDS_REVIEW",
+      "channel_coverage": {
+        "amazon_us": "ok",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 42,
+      "confirmed_violations": 0,
+      "needs_review_quarantined": 42,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 0,
+      "non_actionable_noise_pct": 100.0,
+      "snapshot_id": "snap_f2df55bc1687d212",
+      "evidence_sha256": "sha256:6799d69a27512fe671161a4faedee53af66a485b2d621b16b315a651660e381d",
+      "observed_at_utc": "2026-12-14T06:23:59.120Z"
+    },
+    {
+      "sku_id": "SKU-30",
+      "asin_sha256_prefix": "68609b0f02b542dc",
+      "category": "audio_wearables",
+      "verdict": "VIOLATIONS_FOUND",
+      "channel_coverage": {
+        "amazon_us": "unavailable",
+        "walmart_us": "unavailable",
+        "google_shopping_us": "ok"
+      },
+      "offers_below_floor": 24,
+      "confirmed_violations": 5,
+      "needs_review_quarantined": 19,
+      "filtered_noise_excluded": 0,
+      "compliant_at_or_above_floor": 16,
+      "non_actionable_noise_pct": 79.2,
+      "snapshot_id": "snap_beb3aecc9b2931af",
+      "evidence_sha256": "sha256:9001a8497cb45d5556c2cacab9a510d1fa957aa4b9bfc8968e0a38e2d137ef73",
+      "observed_at_utc": "2026-12-14T06:24:15.293Z"
+    }
+  ],
+  "dataset_sha256": "sha256:e1a49f4607b1acb275f9829f5ea11c120afea7663f5743f3bd35401d893425a1"
+}

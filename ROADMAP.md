@@ -16,13 +16,15 @@ We build this toolkit around what agencies and workflow builders ask for. Vote o
   - [x] Promo-Safe Executive Digest & Neutral Counsel Test-Buy Pack
   - [x] Connectors: **Notion**, **Airtable**, **Microsoft Teams**, **ClickUp**, **Gmail**, **Google Sheets**
 
+- [x] **Official MCP Registry:** Published live as `com.knovalabs/brandguardkit` (`v1.3.2`)
+- [x] **Open 30-SKU US CPG MAP Noise Dataset:** Anonymized live benchmark measuring `78.8%` non-actionable noise across `1,122` below-floor offers ([`benchmarks/2026-map-noise-benchmark.json`](./benchmarks/2026-map-noise-benchmark.json))
+
 ## Up next (vote in Discussions)
 - [ ] **CRM & Issue Trackers:** HubSpot (`#7`), Linear (`#8`), Monday.com, Asana
 - [ ] **Agent SDK Examples:** LangGraph / OpenAI Agents SDK (`#9`)
 - [ ] **Warehouse Sinks:** BigQuery and Snowflake weekly snapshot loaders
 - [ ] **More Marketplaces:** Amazon CA / UK / DE, Target US, Best Buy US
-- [ ] **Ecosystem Listings:** Official MCP Registry (`com.knovalabs/brandguardkit`), n8n Verified Community Node, Glama, Context7
-- [ ] **Open 30-SKU US CPG MAP Noise Dataset:** Anonymized first-party benchmark measuring real false-positive rates across Amazon, Walmart, and Google Shopping
+- [ ] **Remaining Ecosystem Listings:** n8n Verified Creator templates, Glama, Context7
 
 ## Permanent scope boundaries
 BrandGuardKit will never build:
