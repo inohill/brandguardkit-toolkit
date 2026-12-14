@@ -528,6 +528,11 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
         clients,
       });
       writeOut(JSON.stringify(res, null, 2) + "\n");
+      if (process.stderr.isTTY && !process.env.CI && !process.env.BGK_NO_STAR) {
+        process.stderr.write(
+          "\nMIT open source — if BrandGuardKit saved you time, star the toolkit on GitHub:\n  https://github.com/inohill/brandguardkit-toolkit (set BGK_NO_STAR=1 to silence)\n",
+        );
+      }
     });
 
   program

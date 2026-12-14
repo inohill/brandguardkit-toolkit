@@ -83,6 +83,11 @@ if (isMain) {
     console.log(`  Snapshot:  ${res.snapshot_id ?? "n/a"}`);
     console.log(`  SHA-256:   ${res.computed}`);
     console.log(`  Counts:    confirmed=${res.confirmed_violations} needs_review=${res.needs_review} excluded=${res.filtered_noise}`);
+    if (process.stderr.isTTY && !process.env.CI && !process.env.BGK_NO_STAR) {
+      process.stderr.write(
+        "\nMIT open source — star the offline verifier & 16 n8n templates: https://github.com/inohill/brandguardkit-toolkit\n",
+      );
+    }
     process.exit(0);
   } else {
     console.error("SEAL MISMATCH (TAMPERED OR INVALID)");

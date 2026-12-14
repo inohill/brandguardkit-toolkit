@@ -1,0 +1,7 @@
+# Ensure GitHub Linguist classifies the repository by its primary TypeScript source
+# rather than generated n8n JSON workflow exports or build compiler scripts.
+templates/** linguist-vendored
+packages/n8n-nodes-brandguardkit/templates/** linguist-vendored
+packages/n8n-nodes-brandguardkit/scripts/** linguist-vendored
+packages/cli/scripts/** linguist-vendored
+assets/** linguist-generated
