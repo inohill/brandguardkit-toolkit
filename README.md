@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/inohill/brandguardkit-toolkit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inohill/brandguardkit-toolkit/ci.yml?branch=main&label=CI&style=flat-square" alt="CI status" /></a>
   <a href="https://www.npmjs.com/package/brandguardkit"><img src="https://img.shields.io/npm/v/brandguardkit?label=cli&color=6E34D6&style=flat-square" alt="npm brandguardkit CLI version" /></a>
   <a href="https://www.npmjs.com/package/@brandguardkit/n8n-nodes-brandguardkit"><img src="https://img.shields.io/npm/v/@brandguardkit/n8n-nodes-brandguardkit?label=n8n%20node&color=EA4B71&style=flat-square" alt="npm n8n community node version" /></a>
   <a href="https://brandguardkit.knovalabs.com/mcp"><img src="https://img.shields.io/badge/MCP-streamable--http-160F21?style=flat-square" alt="Hosted Streamable-HTTP MCP" /></a>

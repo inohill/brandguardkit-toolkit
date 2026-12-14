@@ -1,0 +1,18 @@
+title = "BrandGuardKit Toolkit Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "brandguardkit-live-api-key"
+description = "BrandGuardKit live API key"
+regex = '''bg_live_[A-Za-z0-9_-]{12,}'''
+tags = ["key", "brandguardkit"]
+
+[allowlist]
+description = "Allow synthetic test fixtures and public demo idempotency keys"
+paths = [
+  '''packages/n8n-nodes-brandguardkit/tests/transport\.test\.mjs''',
+  '''packages/n8n-nodes-brandguardkit/tests/distribution\.test\.mjs''',
+  '''packages/protocol/tests/protocol\.test\.mjs''',
+]

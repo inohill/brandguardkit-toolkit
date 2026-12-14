@@ -3,5 +3,25 @@ dist/
 .DS_Store
 *.tsbuildinfo
 .brandguardkit/
+
+# Environment & Secret Material (NEVER commit)
 .env
 .env.*
+!.env.example
+.npmrc
+.infisical*
+token.json
+*.pem
+*.key
+*.hex
+*.p12
+*.pfx
+*.secret
+*.secret.*
+id_ed25519*
+knovalabs-ed25519*
+
+# Local logs & databases
+*.log
+*.sqlite
+*.sqlite3
