@@ -1,6 +1,7 @@
 {
   "name": "brandguardkit",
-  "version": "1.3.1",
+  "mcpName": "com.knovalabs/brandguardkit",
+  "version": "1.3.2",
   "description": "Agent-first advertised-price (MAP) evidence CLI for BrandGuardKit",
   "type": "module",
   "license": "MIT",

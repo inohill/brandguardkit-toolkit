@@ -3,7 +3,7 @@
   "name": "com.knovalabs/brandguardkit",
   "title": "BrandGuardKit MAP Evidence & Compliance MCP",
   "description": "Amazon, Walmart & Google MAP proof MCP with 3-lane false-alarm filtering and SHA-256 receipts.",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "websiteUrl": "https://brandguardkit.knovalabs.com",
   "repository": {
     "url": "https://github.com/inohill/brandguardkit-toolkit",
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "brandguardkit",
-      "version": "1.3.0",
+      "version": "1.3.2",
       "transport": {
         "type": "stdio"
       }

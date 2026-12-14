@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official BrandGuardKit by KnovaLabs Claude Code plugin marketplace — deterministic 3-channel Amazon, Walmart, and Google Shopping MAP compliance proof via hosted MCP, CLI, and offline SHA-256 verification.",
-    "version": "1.3.1"
+    "version": "1.3.2"
   },
   "plugins": [
     {
       "name": "brandguardkit",
       "source": "./",
       "description": "Amazon US, Walmart US, and Google Shopping US MAP compliance evidence plugin (hosted Streamable-HTTP MCP at brandguardkit.knovalabs.com/mcp, universal Agent Skill, and offline RFC 8785 SHA-256 receipt verifier).",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "category": "e-commerce",
       "keywords": [
         "mcp",
