@@ -7,7 +7,7 @@ body:
     attributes:
       label: Affected Surface
       options:
-        - n8n Community Node (@brandguardkit/n8n-nodes-brandguardkit)
+        - n8n Community Node (n8n-nodes-mapreceipt)
         - n8n Workflow Template (templates/n8n/*.json)
         - CLI (brandguardkit)
         - Offline SHA-256 Verifier (verifier/verify-receipt.mjs)

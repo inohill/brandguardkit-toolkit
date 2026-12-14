@@ -30,7 +30,7 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12))
 
-  packages/n8n-nodes-brandguardkit:
+  packages/n8n-nodes-mapreceipt:
     devDependencies:
       '@types/node':
         specifier: ^26.6.12

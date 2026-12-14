@@ -131,7 +131,7 @@ export function makeDemoScanInput(
     allowlist: {
       amazon_seller_ids: ["ATVPDKIKX0DER"],
       walmart_seller_ids: ["walmart_com"],
-      authorized_domains: ["brandguardkit.com"],
+      authorized_domains: ["mapreceipt.example"],
       allowlist_complete: true,
       effective_at_utc: "2026-12-01T00:00:00Z",
     },
@@ -141,15 +141,15 @@ export function makeDemoScanInput(
 }
 
 export const PRODUCT_MANIFEST = {
-  name: "BrandGuardKit",
+  name: "MAPReceipt",
   organization: "KnovaLabs",
-  mcpServerName: "com.knovalabs/brandguardkit",
-  version: "1.3.0",
-  cliPackage: "brandguardkit",
-  cliInstallCmd: "npx -y brandguardkit@1.3.0 init",
-  n8nPackage: "@brandguardkit/n8n-nodes-brandguardkit",
-  publicToolkitRepoUrl: "https://github.com/inohill/brandguardkit-toolkit",
-  defaultBaseUrl: "https://brandguardkit.knovalabs.com",
+  mcpServerName: "com.knovalabs/mapreceipt",
+  version: "1.0.0",
+  cliPackage: "mapreceipt",
+  cliInstallCmd: "npx -y mapreceipt@latest init",
+  n8nPackage: "n8n-nodes-mapreceipt",
+  publicToolkitRepoUrl: "https://github.com/inohill/mapreceipt-toolkit",
+  defaultBaseUrl: "https://mapreceipt.knovalabs.com",
   apiKeyPrefix: "bgk_live_",
   priceVersion: PRICE_VERSION,
   pricingUnit: "credits (1 credit = $0.01 USD)",

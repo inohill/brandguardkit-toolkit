@@ -1,45 +1,45 @@
-# BrandGuardKit — n8n AI Workflow Builder & n8n-mcp Specification
+# MAPReceipt — n8n AI Workflow Builder & n8n-mcp Specification
 
 > Machine-readable guide for AI agents (n8n-mcp, Claude Code, Cursor, n8n AI Workflow Builder) generating production-grade Amazon, Walmart, and Google Shopping MAP monitoring workflows.
 
-Interactive Studio & Live Canvas Previews: https://brandguardkit.knovalabs.com/templates
-Full API & MCP Spec: https://brandguardkit.knovalabs.com/llms.txt
-Hosted Streamable-HTTP MCP Server: https://brandguardkit.knovalabs.com/mcp
-Claim $1.00 Free Starter Credit (6 live 3-channel checks, no card): https://brandguardkit.knovalabs.com/billing
+Interactive Studio & Live Canvas Previews: https://mapreceipt.knovalabs.com/templates
+Full API & MCP Spec: https://mapreceipt.knovalabs.com/llms.txt
+Hosted Streamable-HTTP MCP Server: https://mapreceipt.knovalabs.com/mcp
+Claim $1.00 Free Starter Credit (6 live 3-channel checks, no card): https://mapreceipt.knovalabs.com/billing
 
 ## 1. Choose the Right Integration Track
 - **Track A (Recommended for n8n Cloud & instant 1-click import):** Use built-in `n8n-nodes-base.httpRequest` (`v4.2`) against `${api}/v1/quote`, `/v1/scans`, `/v1/diffs`, `/v1/evidence/{id}`, OR `@n8n/n8n-nodes-langchain.mcpClientTool` pointed at `${api}/mcp`. Zero community node install required.
-- **Track B (Verified Native Community Node):** Install `@brandguardkit/n8n-nodes-brandguardkit` (MIT, 0 runtime deps, `usableAsTool: true`, `n8n.strict: true`). Automatically handles `202 PENDING` polling, `409` idempotency recovery, and auto-paginated `evidence`.
+- **Track B (Verified Native Community Node):** Install `n8n-nodes-mapreceipt` (MIT, 0 runtime deps, `usableAsTool: true`, `n8n.strict: true`). Automatically handles `202 PENDING` polling, `409` idempotency recovery, and auto-paginated `evidence`.
 
 ## 2. Non-Negotiable Workflow Rules (Pass n8n Review + Zero Double-Billing)
 1. **Logical Weekly Idempotency Key:** ALWAYS send header `Idempotency-Key: {{ $json.brand_id }}-{{ $json.asin }}-{{ $now.toFormat('yyyy-WW') }}` on `POST /v1/scans` and `POST /v1/diffs`. NEVER bind a per-run execution ID as the idempotency key.
 2. **Quote Before Scan:** Call `POST /v1/quote` first (`0` credits) and pass `quote_id` + `max_credits: $json.credits_required` to `POST /v1/scans`.
 3. **Zero-Key Instant Testing (`demo: true`):** Set `demo: true` in request bodies and send a shared `X-BG-Demo-Session` header across Quote -> Scan -> Diff -> Evidence to test the full pipeline live at `$0.00` without credentials.
 4. **3-Tier Error Resilience:** Set `retryOnFail: true`, `maxTries: 3`, `waitBetweenTries: 3000`, and `onError: 'continueErrorOutput'` on every HTTP node. Reconcile ambiguous errors via `GET /v1/operations/{idempotency_key}` before retrying.
-5. **Strict Legal Boundary (Evidence Export & Human Review ONLY):** NEVER wire automated dealer warning emails, Colgate/C&D letter generators, or Amazon Brand Registry IP complaint nodes into a BrandGuardKit workflow.
+5. **Strict Legal Boundary (Evidence Export & Human Review ONLY):** NEVER wire automated dealer warning emails, Colgate/C&D letter generators, or Amazon Brand Registry IP complaint nodes into a MAPReceipt workflow.
 
 ## 3. Ready-to-Import Dual-Track JSON Templates & Dedicated Showcase Pages
 ### Track A — Zero-Install n8n Cloud Built-In JSONs (100% Core Nodes)
-- **01 · White-Label Agency MAP Audit Portal:** Featured Page https://brandguardkit.knovalabs.com/templates/whitelabel-map-audit-portal | JSON https://brandguardkit.knovalabs.com/templates/cloud-01-whitelabel-map-audit-portal.json — Paste any prospect's ASIN and MAP floor into a private browser form and hand them a branded 3-marketplace proof brief in 60 seconds, with zero Seller Central login.
-- **02 · Slack Human-in-the-Loop MAP Triage:** Featured Page https://brandguardkit.knovalabs.com/templates/hitl-slack-map-triage | JSON https://brandguardkit.knovalabs.com/templates/cloud-02-hitl-self-learning-map-triage.json — Sends clear unauthorized undercuts straight to your client brief while holding borderline offers in private Slack for a 5-second click, so a loyal dealer never gets accused by mistake.
-- **03 · AI Brand Protection Analyst (MCP):** Featured Page https://brandguardkit.knovalabs.com/templates/two-way-mcp-brand-analyst | JSON https://brandguardkit.knovalabs.com/templates/cloud-03-two-way-mcp-brand-analyst.json — Ask about any hero ASIN in plain English inside n8n chat and get live Amazon, Walmart, and Google prices backed by verifiable receipts, with zero AI price guesses.
-- **04 · Wave Strike & Recovery Ledger:** Featured Page https://brandguardkit.knovalabs.com/templates/wave-diff-strike-recovery-ledger | JSON https://brandguardkit.knovalabs.com/templates/cloud-04-wave-diff-strike-recovery-ledger.json — Matches last week's scan against this week's by permanent Seller ID so storefront renames never erase strikes and every recovered seller proves your retainer ROI.
-- **05 · Promo-Safe Digest & Counsel Pack:** Featured Page https://brandguardkit.knovalabs.com/templates/promo-safe-executive-digest-counsel-pack | JSON https://brandguardkit.knovalabs.com/templates/cloud-05-promo-safe-executive-digest-counsel-pack.json — Keeps authorized dealers green during Prime Day or holiday sales while catching rogue undercutters and exporting neutral test-buy sheets outside counsel can verify offline.
+- **01 · White-Label Agency MAP Audit Portal:** Featured Page https://mapreceipt.knovalabs.com/templates/whitelabel-map-audit-portal | JSON https://mapreceipt.knovalabs.com/templates/cloud-01-whitelabel-map-audit-portal.json — Paste any prospect's ASIN and MAP floor into a private browser form and hand them a branded 3-marketplace proof brief in 60 seconds, with zero Seller Central login.
+- **02 · Slack Human-in-the-Loop MAP Triage:** Featured Page https://mapreceipt.knovalabs.com/templates/hitl-slack-map-triage | JSON https://mapreceipt.knovalabs.com/templates/cloud-02-hitl-self-learning-map-triage.json — Sends clear unauthorized undercuts straight to your client brief while holding borderline offers in private Slack for a 5-second click, so a loyal dealer never gets accused by mistake.
+- **03 · AI Brand Protection Analyst (MCP):** Featured Page https://mapreceipt.knovalabs.com/templates/two-way-mcp-brand-analyst | JSON https://mapreceipt.knovalabs.com/templates/cloud-03-two-way-mcp-brand-analyst.json — Ask about any hero ASIN in plain English inside n8n chat and get live Amazon, Walmart, and Google prices backed by verifiable receipts, with zero AI price guesses.
+- **04 · Wave Strike & Recovery Ledger:** Featured Page https://mapreceipt.knovalabs.com/templates/wave-diff-strike-recovery-ledger | JSON https://mapreceipt.knovalabs.com/templates/cloud-04-wave-diff-strike-recovery-ledger.json — Matches last week's scan against this week's by permanent Seller ID so storefront renames never erase strikes and every recovered seller proves your retainer ROI.
+- **05 · Promo-Safe Digest & Counsel Pack:** Featured Page https://mapreceipt.knovalabs.com/templates/promo-safe-executive-digest-counsel-pack | JSON https://mapreceipt.knovalabs.com/templates/cloud-05-promo-safe-executive-digest-counsel-pack.json — Keeps authorized dealers green during Prime Day or holiday sales while catching rogue undercutters and exporting neutral test-buy sheets outside counsel can verify offline.
 
 ### Track A (Phase 3) — Zero-Install Destination Connector Variants (Notion, Airtable, MS Teams, ClickUp, Gmail, Google Sheets)
-- **06 · Notion MAP Violations Database (Notion):** Featured Page https://brandguardkit.knovalabs.com/templates/notion-map-violation-database | JSON https://brandguardkit.knovalabs.com/templates/cloud-06-notion-map-violation-database-sync.json — Puts confirmed MAP breaks, permanent Seller IDs, blocked false-alarm counts, and verifiable receipt links straight inside the Notion client hub founders already open.
-- **07 · Airtable Multi-Brand Agency Ledger (Airtable):** Featured Page https://brandguardkit.knovalabs.com/templates/airtable-agency-map-ledger | JSON https://brandguardkit.knovalabs.com/templates/cloud-07-airtable-agency-map-ledger.json — Run 15 to 40 brand retainers out of one Airtable base with zero duplicate rows on retries, permanent Seller ID strike tracking, and $0 paused seasonal brands.
-- **08 · Microsoft Teams Executive MAP Card (Microsoft Teams):** Featured Page https://brandguardkit.knovalabs.com/templates/microsoft-teams-map-brief-card | JSON https://brandguardkit.knovalabs.com/templates/cloud-08-microsoft-teams-map-brief-card.json — Drops a 10-second executive brief into Microsoft Teams every Monday showing confirmed breaks, false alarms blocked, and a 1-click button to verify the receipt.
-- **09 · ClickUp MAP Escalation Queue (ClickUp):** Featured Page https://brandguardkit.knovalabs.com/templates/clickup-map-escalation-tasks | JSON https://brandguardkit.knovalabs.com/templates/cloud-09-clickup-map-escalation-tasks.json — Turns real MAP leaks into assigned ClickUp tasks loaded with Seller ID, price gap, review checklist, and receipt link while keeping Used returns off your board.
-- **10 · Gmail Monday Client MAP Digest (Gmail):** Featured Page https://brandguardkit.knovalabs.com/templates/gmail-monday-client-map-digest | JSON https://brandguardkit.knovalabs.com/templates/cloud-10-gmail-monday-client-map-digest.json — Drafts a calm, white-label Monday MAP email in Gmail showing real breaks beside the false alarms you caught, ready for a 10-second human pass before you hit Send.
-- **11 · Google Sheets Multi-SKU Roster Log (Google Sheets):** Featured Page https://brandguardkit.knovalabs.com/templates/google-sheets-multi-sku-roster-audit | JSON https://brandguardkit.knovalabs.com/templates/cloud-11-google-sheets-multi-sku-roster-audit.json — Reads your existing Hero SKU Google Sheet and logs clean Looker-Studio-ready rows with confirmed breaks, blocked false alarms, lowest price, and receipt seal, with $0 retry protection.
+- **06 · Notion MAP Violations Database (Notion):** Featured Page https://mapreceipt.knovalabs.com/templates/notion-map-violation-database | JSON https://mapreceipt.knovalabs.com/templates/cloud-06-notion-map-violation-database-sync.json — Puts confirmed MAP breaks, permanent Seller IDs, blocked false-alarm counts, and verifiable receipt links straight inside the Notion client hub founders already open.
+- **07 · Airtable Multi-Brand Agency Ledger (Airtable):** Featured Page https://mapreceipt.knovalabs.com/templates/airtable-agency-map-ledger | JSON https://mapreceipt.knovalabs.com/templates/cloud-07-airtable-agency-map-ledger.json — Run 15 to 40 brand retainers out of one Airtable base with zero duplicate rows on retries, permanent Seller ID strike tracking, and $0 paused seasonal brands.
+- **08 · Microsoft Teams Executive MAP Card (Microsoft Teams):** Featured Page https://mapreceipt.knovalabs.com/templates/microsoft-teams-map-brief-card | JSON https://mapreceipt.knovalabs.com/templates/cloud-08-microsoft-teams-map-brief-card.json — Drops a 10-second executive brief into Microsoft Teams every Monday showing confirmed breaks, false alarms blocked, and a 1-click button to verify the receipt.
+- **09 · ClickUp MAP Escalation Queue (ClickUp):** Featured Page https://mapreceipt.knovalabs.com/templates/clickup-map-escalation-tasks | JSON https://mapreceipt.knovalabs.com/templates/cloud-09-clickup-map-escalation-tasks.json — Turns real MAP leaks into assigned ClickUp tasks loaded with Seller ID, price gap, review checklist, and receipt link while keeping Used returns off your board.
+- **10 · Gmail Monday Client MAP Digest (Gmail):** Featured Page https://mapreceipt.knovalabs.com/templates/gmail-monday-client-map-digest | JSON https://mapreceipt.knovalabs.com/templates/cloud-10-gmail-monday-client-map-digest.json — Drafts a calm, white-label Monday MAP email in Gmail showing real breaks beside the false alarms you caught, ready for a 10-second human pass before you hit Send.
+- **11 · Google Sheets Multi-SKU Roster Log (Google Sheets):** Featured Page https://mapreceipt.knovalabs.com/templates/google-sheets-multi-sku-roster-audit | JSON https://mapreceipt.knovalabs.com/templates/cloud-11-google-sheets-multi-sku-roster-audit.json — Reads your existing Hero SKU Google Sheet and logs clean Looker-Studio-ready rows with confirmed breaks, blocked false alarms, lowest price, and receipt seal, with $0 retry protection.
 
-### Track B — Native Community Node JSONs (`@brandguardkit/n8n-nodes-brandguardkit`)
-- **01 · White-Label Agency MAP Audit Portal (Native Node):** https://brandguardkit.knovalabs.com/templates/01-weekly-amazon-map-evidence-report.json
-- **02 · Slack Human-in-the-Loop MAP Triage (Native Node):** https://brandguardkit.knovalabs.com/templates/02-new-and-resolved-below-map-diff-alert.json
-- **03 · AI Brand Protection Analyst (MCP) (Native Node):** https://brandguardkit.knovalabs.com/templates/03-ai-brand-protection-analyst-agent.json
-- **04 · Wave Strike & Recovery Ledger (Native Node):** https://brandguardkit.knovalabs.com/templates/04-promo-safe-map-audit.json
-- **05 · Promo-Safe Digest & Counsel Pack (Native Node):** https://brandguardkit.knovalabs.com/templates/05-neutral-test-buy-intake-queue.json
+### Track B — Native Community Node JSONs (`n8n-nodes-mapreceipt`)
+- **01 · White-Label Agency MAP Audit Portal (Native Node):** https://mapreceipt.knovalabs.com/templates/01-weekly-amazon-map-evidence-report.json
+- **02 · Slack Human-in-the-Loop MAP Triage (Native Node):** https://mapreceipt.knovalabs.com/templates/02-new-and-resolved-below-map-diff-alert.json
+- **03 · AI Brand Protection Analyst (MCP) (Native Node):** https://mapreceipt.knovalabs.com/templates/03-ai-brand-protection-analyst-agent.json
+- **04 · Wave Strike & Recovery Ledger (Native Node):** https://mapreceipt.knovalabs.com/templates/04-promo-safe-map-audit.json
+- **05 · Promo-Safe Digest & Counsel Pack (Native Node):** https://mapreceipt.knovalabs.com/templates/05-neutral-test-buy-intake-queue.json
 
 ## 4. Minimal Copy-Ready Built-In HTTP Node (`POST /v1/scans`)
 ```json
@@ -52,7 +52,7 @@ Claim $1.00 Free Starter Credit (6 live 3-channel checks, no card): https://bran
   "onError": "continueErrorOutput",
   "parameters": {
     "method": "POST",
-    "url": "https://brandguardkit.knovalabs.com/v1/scans",
+    "url": "https://mapreceipt.knovalabs.com/v1/scans",
     "sendHeaders": true,
     "headerParameters": {
       "parameters": [
@@ -87,7 +87,7 @@ Claim $1.00 Free Starter Credit (6 live 3-channel checks, no card): https://bran
   "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
   "typeVersion": 1,
   "parameters": {
-    "sseEndpoint": "https://brandguardkit.knovalabs.com/mcp",
+    "sseEndpoint": "https://mapreceipt.knovalabs.com/mcp",
     "authentication": "none"
   }
 }

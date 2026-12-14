@@ -34,8 +34,8 @@ jobs:
           pnpm install --no-frozen-lockfile
           pnpm run verify
 
-      - name: Publish @brandguardkit/n8n-nodes-brandguardkit (idempotent)
-        working-directory: packages/n8n-nodes-brandguardkit
+      - name: Publish n8n-nodes-mapreceipt (idempotent)
+        working-directory: packages/n8n-nodes-mapreceipt
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -46,7 +46,7 @@ jobs:
             npm publish --access public --provenance
           fi
 
-      - name: Publish brandguardkit CLI (idempotent)
+      - name: Publish mapreceipt CLI (idempotent)
         working-directory: packages/cli
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

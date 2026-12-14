@@ -18,7 +18,7 @@ jobs:
       - name: Run 3-Channel Quote + Scan
         run: |
           WEEK=$(date -u +%G-W%V)
-          echo "Running BrandGuardKit check for week $WEEK (DEMO_MODE=$DEMO_MODE)"
-          npx -y brandguardkit@latest pricing
+          echo "Running MAPReceipt check for week $WEEK (DEMO_MODE=$DEMO_MODE)"
+          npx -y mapreceipt@latest pricing
           # For live ASINs, switch DEMO_MODE to "false" and run:
-          # npx -y brandguardkit@latest scan --asin B0758JHZM3 --map-floor 349.95 --idempotency-key "mybrand-B0758JHZM3-$WEEK"
+          # npx -y mapreceipt@latest scan --asin B0758JHZM3 --map-floor 349.95 --idempotency-key "mybrand-B0758JHZM3-$WEEK"

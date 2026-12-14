@@ -1,0 +1,586 @@
+{
+  "name": "MAPReceipt Cloud 09: ClickUp MAP Escalation & Test-Buy Task Queue (4-Way Router)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_builtin",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence export and human review only. Zero automated seller emails or legal letters."
+  },
+  "nodes": [
+    {
+      "id": "st-master",
+      "name": "Overview: ClickUp MAP Escalation & Test-Buy Task Queue",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        40
+      ],
+      "parameters": {
+        "content": "![ClickUp MAP Escalation & Test-Buy Task Queue](https://mapreceipt.knovalabs.com/covers/how-to-remove-unauthorized-sellers-on-amazon.jpg#full-width)\n\n## ClickUp MAP Escalation & Test-Buy Task Queue\nRoute confirmed unauthorized undercuts straight into a prioritized ClickUp list with seller ID, MAP gap %, SHA-256 receipt proof, and neutral test-buy checklist steps while filtering out noise automatically.\n\n### How it works\n1. **00 · Configure Brand & Connector** accepts raw ASINs or pasted Amazon URLs and creates a stable weekly logical idempotency key.\n2. Quotes exact credits (**$0**), runs a 3-channel MAP check across Amazon US, Walmart US, and Google Shopping US, and fetches the full sealed dossier (**$0**) unlocking all 3 noise-gate lanes and RFC 8785 SHA-256 proof.\n3. **04 · 4-Way Verdict & Coverage Switch** routes Confirmed Breaks into **Build ClickUp Escalation Task Payloads** (plus a 1-toggle optional live ClickUp delivery node), holds ambiguous listings for human review, flags blocked captures honestly at **$0.00**, and logs Verified Clean shield proof.\n\n### Setup (60 seconds · $0.00 Sandbox Ready)\n- Click **Test Workflow** right now to inspect live ClickUp payloads in `demo: true` mode at **$0.00** with zero credentials needed.\n- Enable **Optional: Create ClickUp Escalation Task** and add your ClickUp webhook or token when ready to push live.\n- Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at [mapreceipt.knovalabs.com/billing](https://mapreceipt.knovalabs.com/billing?ref=n8n-cloud-09) and set `demo_mode: false` for live client SKUs.\n\n**Scope boundary:** Evidence-export only. MAPReceipt by KnovaLabs never sends seller warning emails, cease-and-desist letters, or Brand Registry IP complaints.",
+        "height": 740,
+        "width": 480,
+        "color": 3
+      }
+    },
+    {
+      "id": "st-z1",
+      "name": "Zone 1: Triggers & Forgiving Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Intake & ClickUp Target\n1-click demo or Monday 6AM schedule. Parses Amazon URLs or raw ASINs cleanly.",
+        "height": 400,
+        "width": 560,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-z2",
+      "name": "Zone 2: Quote -> 3-Channel Scan -> Full Dossier ($0)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Deterministic Proof Engine\nBinding $0 quote, 3-channel scan, and free full sealed dossier with RFC 8785 SHA-256 and 3-State Noise Gate.",
+        "height": 400,
+        "width": 940,
+        "color": 5
+      }
+    },
+    {
+      "id": "st-z3",
+      "name": "Zone 3: 4-Way Verdict Switch & ClickUp Delivery",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Zero-Dead-End Routing\nConfirmed Breaks -> ClickUp payload + optional live sync | Needs Review -> Triage Queue | Inconclusive -> $0 Ops Alert | Clean -> Shield Proof.",
+        "height": 740,
+        "width": 1020,
+        "color": 6
+      }
+    },
+    {
+      "id": "st-z4",
+      "name": "Zone 4: 3-Tier Error Audit Safety Net ($0)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        500
+      ],
+      "parameters": {
+        "content": "### 4. Error Resilience\nEvery MAPReceipt HTTP call retries 3x and branches here via `continueErrorOutput` with **$0.00** charged.",
+        "height": 240,
+        "width": 940,
+        "color": 7
+      }
+    },
+    {
+      "id": "c9-manual",
+      "name": "Manual Trigger (Test ClickUp Demo)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        140
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c9-cron",
+      "name": "Weekly Monday 6AM ClickUp Run",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c9-cfg",
+      "name": "00 · Configure Brand & Connector",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// 00 · Configure Brand & Connector\n// Accepts raw 10-character ASINs OR full Amazon product URLs and builds a deterministic logical key.\nconst incoming = $input.first()?.json ?? {};\nconst defaults = {\n  \"agency_name\": \"Agency MAP Desk\",\n  \"brand_label\": \"Kitchen Studio\",\n  \"brand_id\": \"kitchen_studio\",\n  \"asin_or_url\": \"B0758JHZM3\",\n  \"map_floor_usd\": 349.95,\n  \"advertised_price_basis\": \"item_price_only\",\n  \"channels\": [\n    \"amazon_us\",\n    \"walmart_us\",\n    \"google_shopping_us\"\n  ],\n  \"required_tokens\": [\n    \"E310\"\n  ],\n  \"forbidden_tokens\": [\n    \"30 oz\",\n    \"Refurbished\"\n  ],\n  \"amazon_seller_ids\": [\n    \"ATVPDKIKX0DER\"\n  ],\n  \"walmart_seller_ids\": [\n    \"walmart_com\"\n  ],\n  \"authorized_domains\": [\n    \"mapreceipt.example\"\n  ],\n  \"demo_mode\": true,\n  \"promo_windows\": [],\n  \"extra\": {\n    \"clickup_list_id\": \"REPLACE_CLICKUP_LIST_ID\"\n  }\n};\n\nfunction extractAsin(raw) {\n  const s = String(raw || '').trim();\n  const urlMatch = s.match(/(?:\\/dp\\/|\\/gp\\/product\\/|\\/ASIN\\/|asin=)([A-Z0-9]{10})(?:[/?&#]|$)/i);\n  if (urlMatch) return urlMatch[1].toUpperCase();\n  const clean = s.toUpperCase().replace(/[^A-Z0-9]/g, '');\n  return /^[A-Z0-9]{10}$/.test(clean) ? clean : 'B0758JHZM3';\n}\n\nconst asin = extractAsin(incoming.asin || incoming.asin_or_url || defaults.asin_or_url);\nconst brand_label = String(incoming.brand_label || defaults.brand_label).trim() || 'Kitchen Studio';\nconst brand_id = String(incoming.brand_id || brand_label.toLowerCase().replace(/[^a-z0-9_-]/g, '_'));\nconst agency_name = String(incoming.agency_name || defaults.agency_name).trim() || 'Agency MAP Desk';\nconst floorUsdRaw = Number(incoming.map_floor_usd ?? defaults.map_floor_usd);\nconst map_floor_usd = Number.isFinite(floorUsdRaw) && floorUsdRaw > 0 ? floorUsdRaw : 349.95;\nconst map_floor_cents = Math.round(map_floor_usd * 100);\nconst demo_mode = incoming.demo_mode !== undefined ? (incoming.demo_mode !== false && incoming.demo_mode !== 'false') : defaults.demo_mode;\nconst channels = Array.isArray(incoming.channels) && incoming.channels.length ? incoming.channels : defaults.channels;\n\n// Deterministic weekly logical key (caller-persisted, never ephemeral per-run IDs)\nconst now = new Date();\nconst jan1 = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));\nconst weekNum = Math.ceil((((now - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);\nconst week_key = brand_id + '-' + asin + '-' + now.getUTCFullYear() + '-W' + String(weekNum).padStart(2, '0');\n\nconst scan_input = {\n  brand_id,\n  asin,\n  map_floor_cents,\n  currency: 'USD',\n  market: 'US',\n  advertised_price_basis: defaults.advertised_price_basis,\n  channels,\n  freshness_max_age_sec: 0,\n  required_tokens: defaults.required_tokens,\n  forbidden_tokens: defaults.forbidden_tokens,\n  allowlist: {\n    amazon_seller_ids: defaults.amazon_seller_ids,\n    walmart_seller_ids: defaults.walmart_seller_ids,\n    authorized_domains: defaults.authorized_domains,\n    allowlist_complete: true,\n    effective_at_utc: '2026-12-01T00:00:00Z',\n  },\n  promo_windows: defaults.promo_windows,\n};\n\nreturn [{\n  json: {\n    ...defaults.extra,\n    ...incoming,\n    agency_name,\n    brand_label,\n    brand_id,\n    asin,\n    map_floor_usd,\n    map_floor_cents,\n    demo_mode,\n    week_key,\n    scan_input,\n    wave1_input: { ...scan_input, demo_fixture_wave: 1 },\n    wave2_input: { ...scan_input, demo_fixture_wave: 2 },\n  },\n}];"
+      }
+    },
+    {
+      "id": "c9-quote",
+      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://mapreceipt.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-09-clickup-map-escalation-tasks"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ operation: 'scan', demo: $('00 · Configure Brand & Connector').first().json.demo_mode, input: $('00 · Configure Brand & Connector').first().json.scan_input }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c9-scan",
+      "name": "02 · Run 3-Channel MAP Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://mapreceipt.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-09-clickup-map-escalation-tasks"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').first().json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, idempotency_key: $('00 · Configure Brand & Connector').first().json.week_key + '-clickup', input: $('00 · Configure Brand & Connector').first().json.scan_input }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c9-dossier",
+      "name": "03 · Fetch Full Sealed Dossier ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://mapreceipt.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?format=json&demo=' + ($('00 · Configure Brand & Connector').first().json.demo_mode ? 'true' : 'false') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-09-clickup-map-escalation-tasks"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c9-sw",
+      "name": "04 · 4-Way Verdict & Coverage Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1640,
+        260
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Confirmed Violations",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c9-sw-r0",
+                    "leftValue": "={{ ($json.dossier?.flagged_comparable?.length ?? $json.flagged_comparable?.length ?? 0) > 0 || $json.verdict === 'VIOLATIONS_FOUND' || $json.verdict === 'NEW_VIOLATIONS' }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Needs Human Review",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c9-sw-r1",
+                    "leftValue": "={{ ($json.dossier?.needs_review_offers?.length ?? $json.needs_review_offers?.length ?? 0) > 0 || $json.verdict === 'NEEDS_REVIEW' }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Inconclusive ($0 Charged)",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c9-sw-r2",
+                    "leftValue": "={{ $json.verdict === 'INCONCLUSIVE' || ($json.dossier?.evidence_capture_issues?.length ?? $json.omitted_channels?.length ?? 0) > 0 }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Verified Clean (All Clear)"
+        }
+      }
+    },
+    {
+      "id": "c9-format",
+      "name": "Build ClickUp Escalation Task Payloads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Branch 0: Build ClickUp API v2 Task Payloads with Neutral Evidence Checklist\nconst cfg = $('00 · Configure Brand & Connector').first().json;\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst breaks = Array.isArray(dossier.flagged_comparable) ? dossier.flagged_comparable : [];\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst sha = ev.evidence_sha256 || dossier.evidence_sha256 || '';\n\nconst tasks = breaks.map((o) => {\n  const obs = Number(o.effective_price_cents ?? o.observed_price_cents ?? 0);\n  const gap = Math.max(0, floorCents - obs);\n  const pct = floorCents > 0 ? Number(((gap / floorCents) * 100).toFixed(1)) : 0;\n  const priority = pct >= 10 ? 1 : 2; // 1 = Urgent, 2 = High in ClickUp\n  return {\n    name: '[MAP Break -' + pct + '%] ' + (o.seller_label || 'Unknown Seller') + ' on ' + (o.marketplace || 'marketplace') + ' (' + cfg.asin + ')',\n    priority,\n    tags: ['map-evidence', cfg.brand_id, o.marketplace || 'marketplace'],\n    markdown_description: [\n      '### Confirmed New-Condition MAP Break',\n      '- **Brand:** ' + cfg.brand_label + ' (' + cfg.asin + ')',\n      '- **Seller:** ' + (o.seller_label || 'Unknown Seller'),\n      '- **Marketplace:** ' + (o.marketplace || 'marketplace'),\n      '- **Observed Price:** $' + (obs / 100).toFixed(2) + ' (-$' + (gap / 100).toFixed(2) + ' / -' + pct + '% below $' + (floorCents / 100).toFixed(2) + ' floor)',\n      '- **False Alarms Shielded This Run:** ' + excluded.length,\n      '- **RFC 8785 SHA-256 Receipt:** `' + sha + '`',\n      '- **Verify Offline:** https://mapreceipt.knovalabs.com/tools/map-evidence-verifier',\n      '',\n      '### Neutral Next Steps (Human & Counsel Only)',\n      '- [ ] Verify storefront listing and seller ID against authorized distributor list',\n      '- [ ] Log neutral test-buy order if seller is unauthorized and persistent',\n      '- [ ] Forward sealed receipt to brand VP or outside counsel (never send automated threats)',\n    ].join('\\n'),\n  };\n});\n\nreturn [{\n  json: {\n    route: 'CLICKUP_TASKS_READY',\n    brand_label: cfg.brand_label,\n    asin: cfg.asin,\n    tasks_count: tasks.length,\n    false_alarms_shielded: excluded.length,\n    evidence_sha256: sha,\n    first_task_payload: tasks[0] || null,\n    clickup_tasks: tasks,\n  },\n}];"
+      }
+    },
+    {
+      "id": "c9-deliver",
+      "name": "Optional: Create ClickUp Escalation Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.clickup.com/api/v2/list/' + $('00 · Configure Brand & Connector').first().json.clickup_list_id + '/task' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-09-clickup-map-escalation-tasks"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.first_task_payload) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "disabled": true,
+      "notes": "Enable this node and add an Authorization header credential with your ClickUp API token."
+    },
+    {
+      "id": "c9-review",
+      "name": "Queue Ambiguous Listings for Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        280
+      ],
+      "parameters": {
+        "jsCode": "// Branch 1: Needs Human Review Queue (holds uncertain condition or pack-size listings out of client alarms)\nconst cfg = $('00 · Configure Brand & Connector').isExecuted ? $('00 · Configure Brand & Connector').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst review = Array.isArray(dossier.needs_review_offers) ? dossier.needs_review_offers : [];\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst sha = ev.evidence_sha256 || dossier.evidence_sha256 || '';\n\nconst items = review.map((o, idx) => ({\n  index: idx + 1,\n  observation_id: o.observation_id || 'obs_' + (idx + 1),\n  seller_label: o.seller_label || 'Unknown Seller',\n  marketplace: o.marketplace || 'unknown',\n  observed_usd: Number(((o.effective_price_cents ?? o.observed_price_cents ?? 0) / 100).toFixed(2)),\n  floor_usd: Number((floorCents / 100).toFixed(2)),\n  reason: o.reason_code || o.review_reason || 'CONDITION_OR_PACK_SIZE_UNCERTAIN',\n  offer_url: o.offer_url || '',\n  recommended_action: 'Inspect storefront listing once. Confirm violation or add seller ID / forbidden token to allowlist.',\n}));\n\nreturn [{\n  json: {\n    route: 'NEEDS_HUMAN_REVIEW',\n    connector: 'ClickUp',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    held_for_review_count: items.length,\n    false_alarms_shielded: excluded.length,\n    evidence_sha256: sha,\n    verify_url: 'https://mapreceipt.knovalabs.com/tools/map-evidence-verifier',\n    summary: items.length + ' listing(s) held for quick human check before notifying client. ' + excluded.length + ' off-scope false alarm(s) already filtered.',\n    review_queue: items,\n    legal_boundary: 'Evidence export only. MAPReceipt never emails sellers or drafts legal notices.',\n  },\n}];"
+      }
+    },
+    {
+      "id": "c9-inc",
+      "name": "Flag Inconclusive Capture ($0 Ops Alert)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// Branch 2: Honest Inconclusive Ops Alert ($0.00 charged, kills the fake-green CAPTCHA trap)\nconst cfg = $('00 · Configure Brand & Connector').isExecuted ? $('00 · Configure Brand & Connector').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst issues = Array.isArray(dossier.evidence_capture_issues) ? dossier.evidence_capture_issues : [];\nconst omitted = Array.isArray(ev.omitted_channels) ? ev.omitted_channels : [];\nconst blockedChannels = issues.map((i) => i.marketplace || i.reason || 'channel_blocked').concat(omitted);\n\nreturn [{\n  json: {\n    route: 'INCONCLUSIVE_OPS_ALERT',\n    template: 'cloud-09-clickup-map-escalation-tasks',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    verdict: 'INCONCLUSIVE',\n    credits_charged: 0,\n    blocked_channels: Array.from(new Set(blockedChannels)),\n    capture_issues: issues,\n    summary: 'Marketplace capture was blocked or incomplete (' + (blockedChannels.join(', ') || 'upstream challenge') + '). $0.00 was charged. Do NOT tell the client everything is clean.',\n    retry_rule: 'Wait 15 minutes and re-run using the same logical week_key (' + (cfg.week_key || 'week_key') + ') after reconciling GET /v1/operations/{idempotency_key}.',\n    sample_brief_url: 'https://mapreceipt.knovalabs.com/sample-report.html',\n  },\n}];"
+      }
+    },
+    {
+      "id": "c9-clean",
+      "name": "Confirm Verified Clean (ClickUp Log)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        620
+      ],
+      "parameters": {
+        "jsCode": "// Branch 3: Verified Clean All-Clear Confirmation (proves value on zero-violation weeks)\nconst cfg = $('00 · Configure Brand & Connector').isExecuted ? $('00 · Configure Brand & Connector').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst sha = ev.evidence_sha256 || dossier.evidence_sha256 || '';\n\nreturn [{\n  json: {\n    route: 'VERIFIED_CLEAN',\n    connector: 'ClickUp',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    verdict: 'CLEAN',\n    confirmed_violations: 0,\n    false_alarms_shielded: excluded.length,\n    map_floor_usd: Number((floorCents / 100).toFixed(2)),\n    evidence_sha256: sha,\n    verify_url: 'https://mapreceipt.knovalabs.com/tools/map-evidence-verifier',\n    client_update: 'All clear for ' + (cfg.brand_label || 'your brand') + ' (' + (dossier.asin || cfg.asin || 'SKU') + '). Every New-condition offer met the $' + (floorCents / 100).toFixed(2) + ' MAP floor across monitored channels, and ' + excluded.length + ' off-scope false alarm(s) were filtered out cleanly.',\n    excluded_preview: excluded.slice(0, 5).map((e) => ({\n      seller_label: e.seller_label || 'Off-scope listing',\n      marketplace: e.marketplace || 'unknown',\n      reason: e.reason_code || 'EXCLUDED_BY_NOISE_GATE',\n    })),\n  },\n}];"
+      }
+    },
+    {
+      "id": "c9-err",
+      "name": "Safety Net: Error Audit ($0 Charged)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        590
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net ($0.00 charged on network or upstream failure)\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: 'ERROR_CAPTURED',\n    template: 'cloud-09-clickup-map-escalation-tasks',\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? 'UPSTREAM_OR_NETWORK_ERROR',\n    message: err.message ?? 'Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.',\n    credits_charged: 0,\n    recovery_rule: 'Never mint a new Idempotency-Key on retry. Reconcile the existing logical week_key first.',\n    docs_url: 'https://mapreceipt.knovalabs.com/docs/pricing.md',\n  },\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Test ClickUp Demo)": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure Brand & Connector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Monday 6AM ClickUp Run": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure Brand & Connector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Configure Brand & Connector": {
+      "main": [
+        [
+          {
+            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 · Binding Pre-Flight Quote ($0)": {
+      "main": [
+        [
+          {
+            "node": "02 · Run 3-Channel MAP Scan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Run 3-Channel MAP Scan": {
+      "main": [
+        [
+          {
+            "node": "03 · Fetch Full Sealed Dossier ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · Fetch Full Sealed Dossier ($0)": {
+      "main": [
+        [
+          {
+            "node": "04 · 4-Way Verdict & Coverage Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 · 4-Way Verdict & Coverage Switch": {
+      "main": [
+        [
+          {
+            "node": "Build ClickUp Escalation Task Payloads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue Ambiguous Listings for Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Inconclusive Capture ($0 Ops Alert)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirm Verified Clean (ClickUp Log)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build ClickUp Escalation Task Payloads": {
+      "main": [
+        [
+          {
+            "node": "Optional: Create ClickUp Escalation Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional: Create ClickUp Escalation Task": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

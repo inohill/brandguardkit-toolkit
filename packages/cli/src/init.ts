@@ -65,11 +65,11 @@ async function upsertJsonMcpConfig(filePath: string, mcpUrl: string): Promise<vo
         : {};
 
     // Never write a literal secret into config files; always reference env placeholder
-    servers["brandguardkit"] = {
+    servers["mapreceipt"] = {
       type: "http",
       url: mcpUrl,
       headers: {
-        Authorization: "Bearer ${BRANDGUARD_API_KEY}",
+        Authorization: "Bearer ${MAPRECEIPT_API_KEY}",
       },
     };
     parsed["mcpServers"] = servers;
@@ -84,9 +84,9 @@ async function upsertCodexTomlConfig(filePath: string, mcpUrl: string): Promise<
   await withSidecarLock(filePath, () => {
     const existing = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
     const blockLines = [
-      "[mcp_servers.brandguardkit]",
+      "[mcp_servers.mapreceipt]",
       `url = ${JSON.stringify(mcpUrl)}`,
-      `bearer_token_env_var = "BRANDGUARD_API_KEY"`,
+      `bearer_token_env_var = "MAPRECEIPT_API_KEY"`,
     ];
 
     const lines = existing.length > 0 ? existing.split(/\r?\n/) : [];
@@ -97,7 +97,7 @@ async function upsertCodexTomlConfig(filePath: string, mcpUrl: string): Promise<
     for (const line of lines) {
       const trimmed = line.trim();
       if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
-        if (trimmed === "[mcp_servers.brandguardkit]") {
+        if (trimmed === "[mcp_servers.mapreceipt]" || trimmed === "[mcp_servers.brandguardkit]") {
           if (!replaced) {
             output.push(...blockLines);
             replaced = true;

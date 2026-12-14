@@ -7,7 +7,7 @@ import path from "node:path";
 
 const execFileAsync = promisify(execFile);
 
-test("brandguardkit CLI executes pricing cleanly against standalone HTTP server", async () => {
+test("mapreceipt CLI executes pricing cleanly against standalone HTTP server", async () => {
   const server = http.createServer((req, res) => {
     if (req.url === "/v1/pricing") {
       res.writeHead(200, { "Content-Type": "application/json" });

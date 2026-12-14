@@ -21,7 +21,7 @@ export type HttpTransportSeam = (req: HttpTransportRequest) => Promise<HttpTrans
 export class MissingCredentialError extends Error {
   constructor(operation: string) {
     super(
-      `Operation "${operation}" requires a BrandGuardKit API credential (apiKey). Configure BrandGuardKit API credentials or enable demo mode where supported.`,
+      `Operation "${operation}" requires a MAPReceipt API credential (apiKey). Configure MAPReceipt API credentials or enable demo mode where supported.`,
     );
     this.name = "MissingCredentialError";
   }
@@ -43,7 +43,7 @@ export class IdempotencyConflictError extends Error {
   }
 }
 
-export class BrandGuardApiError extends Error {
+export class MAPReceiptApiError extends Error {
   readonly status: number;
   readonly body: unknown;
   readonly retryable: boolean;
@@ -56,9 +56,9 @@ export class BrandGuardApiError extends Error {
     const msg =
       obj && typeof obj["message"] === "string"
         ? String(obj["message"])
-        : `BrandGuardKit API request failed with HTTP ${status}`;
+        : `MAPReceipt API request failed with HTTP ${status}`;
     super(msg);
-    this.name = "BrandGuardApiError";
+    this.name = "MAPReceiptApiError";
     this.status = status;
     this.body = body;
     const failureObj = obj && obj["failure"] && typeof obj["failure"] === "object"
@@ -77,7 +77,7 @@ export class BrandGuardApiError extends Error {
   }
 }
 
-export interface BrandGuardClientOptions {
+export interface MapReceiptClientOptions {
   baseUrl?: string;
   apiKey?: string;
   transport: HttpTransportSeam;
@@ -89,14 +89,14 @@ function defaultSleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export class BrandGuardClient {
+export class MapReceiptClient {
   private readonly baseUrl: string;
   private readonly apiKey?: string;
   private readonly transport: HttpTransportSeam;
   private readonly maxPendingWaitMs: number;
   private readonly sleepImpl: (ms: number) => Promise<void>;
 
-  constructor(opts: BrandGuardClientOptions) {
+  constructor(opts: MapReceiptClientOptions) {
     this.baseUrl = (opts.baseUrl ?? PRODUCT_MANIFEST.defaultBaseUrl).replace(/\/+$/, "");
     this.apiKey = opts.apiKey && opts.apiKey.trim().length > 0 ? opts.apiKey.trim() : undefined;
     this.transport = opts.transport;
@@ -173,7 +173,7 @@ export class BrandGuardClient {
               },
             };
           }
-          throw new BrandGuardApiError(202, {
+          throw new MAPReceiptApiError(202, {
             error: "PENDING_TIMEOUT",
             message: `Operation "${key}" remained 202 PENDING past ${this.maxPendingWaitMs}ms.`,
             retryable: true,
@@ -193,7 +193,7 @@ export class BrandGuardClient {
         throw new IdempotencyConflictError(key, res.body, opStatus);
       }
 
-      throw new BrandGuardApiError(res.status, res.body);
+      throw new MAPReceiptApiError(res.status, res.body);
     }
   }
 
@@ -203,7 +203,7 @@ export class BrandGuardClient {
       url: `${this.baseUrl}/v1/pricing`,
       headers: {},
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res.body;
   }
 
@@ -214,7 +214,7 @@ export class BrandGuardClient {
       url: `${this.baseUrl}/v1/balance`,
       headers: this.buildHeaders({ demo: false }),
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res.body;
   }
 
@@ -234,7 +234,7 @@ export class BrandGuardClient {
         input: params.input,
       },
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res.body;
   }
 
@@ -349,7 +349,7 @@ export class BrandGuardClient {
       url: `${this.baseUrl}/v1/snapshots?${qs.toString()}`,
       headers: this.buildHeaders({ demo: params.demo }),
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res.body;
   }
 
@@ -376,7 +376,7 @@ export class BrandGuardClient {
       url: `${this.baseUrl}/v1/evidence/${encodeURIComponent(params.snapshot_id)}?${qs.toString()}`,
       headers: this.buildHeaders({ demo: params.demo }),
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res;
   }
 
@@ -479,7 +479,7 @@ export class BrandGuardClient {
       url: `${this.baseUrl}/v1/operations/${encodeURIComponent(idempotencyKey)}`,
       headers: this.buildHeaders({ demo: false }),
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res.body;
   }
 
@@ -501,7 +501,7 @@ export class BrandGuardClient {
       headers: this.buildHeaders({ demo: false, hasBody: true }),
       body,
     });
-    if (res.status >= 400) throw new BrandGuardApiError(res.status, res.body);
+    if (res.status >= 400) throw new MAPReceiptApiError(res.status, res.body);
     return res.body;
   }
 }

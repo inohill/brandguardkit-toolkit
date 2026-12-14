@@ -1,18 +1,18 @@
 {
-  "name": "brandguardkit-marketplace",
+  "name": "mapreceipt-marketplace",
   "owner": {
     "name": "KnovaLabs",
     "url": "https://knovalabs.com"
   },
   "metadata": {
-    "description": "Official BrandGuardKit by KnovaLabs Claude Code plugin marketplace — deterministic 3-channel Amazon, Walmart, and Google Shopping MAP compliance proof via hosted MCP, CLI, and offline SHA-256 verification.",
+    "description": "Official MAPReceipt by KnovaLabs Claude Code plugin marketplace — deterministic 3-channel Amazon, Walmart, and Google Shopping MAP compliance proof via hosted MCP, CLI, and offline SHA-256 verification.",
     "version": "1.3.2"
   },
   "plugins": [
     {
-      "name": "brandguardkit",
+      "name": "mapreceipt",
       "source": "./",
-      "description": "Amazon US, Walmart US, and Google Shopping US MAP compliance evidence plugin (hosted Streamable-HTTP MCP at brandguardkit.knovalabs.com/mcp, universal Agent Skill, and offline RFC 8785 SHA-256 receipt verifier).",
+      "description": "Amazon US, Walmart US, and Google Shopping US MAP compliance evidence plugin (hosted Streamable-HTTP MCP at mapreceipt.knovalabs.com/mcp, universal Agent Skill, and offline RFC 8785 SHA-256 receipt verifier).",
       "version": "1.3.2",
       "category": "e-commerce",
       "keywords": [

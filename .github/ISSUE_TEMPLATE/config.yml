@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Live $0.00 Keyless Sandbox & Interactive Studio
-    url: https://brandguardkit.knovalabs.com/?ref=github-issues
+    url: https://mapreceipt.knovalabs.com/?ref=github-issues
     about: Test 3-channel MAP checks, 16 n8n templates, and offline SHA-256 verification live without signup.
   - name: GitHub Discussions (Q&A & Connector Voting)
-    url: https://github.com/inohill/brandguardkit-toolkit/discussions
+    url: https://github.com/inohill/mapreceipt-toolkit/discussions
     about: Ask workflow architecture questions or vote on upcoming n8n/MCP integrations.
   - name: Field Guides & Documentation
-    url: https://brandguardkit.knovalabs.com/guides?ref=github-issues
+    url: https://mapreceipt.knovalabs.com/guides?ref=github-issues
     about: Read operational playbooks on Buy Box suppression, false-positive filtering, n8n, and MCP.

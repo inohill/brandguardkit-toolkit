@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "brandguardkit": {
-      "url": "https://brandguardkit.knovalabs.com/mcp"
+    "mapreceipt": {
+      "url": "https://mapreceipt.knovalabs.com/mcp"
     }
   }
 }

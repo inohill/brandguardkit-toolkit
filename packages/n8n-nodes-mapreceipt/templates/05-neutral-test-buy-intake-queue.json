@@ -1,0 +1,375 @@
+{
+  "name": "MAPReceipt 05: Neutral Test-Buy Evidence Intake Queue (Native Auto-Paginate + Router)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "native_community_node",
+    "brandguardkitSpecVersion": "1.3"
+  },
+  "nodes": [
+    {
+      "id": "st-master",
+      "name": "Overview: Neutral Test-Buy Evidence Intake Queue (Native Node)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        40
+      ],
+      "parameters": {
+        "content": "![Neutral Test-Buy Intake Queue](https://mapreceipt.knovalabs.com/covers/map-violation-evidence-pack-for-counsel.jpg#full-width)\n\n## Neutral Test-Buy Evidence Intake Queue (Native Auto-Paginate Node)\nAuto-paginates `prefilled_test_buy_records` at **$0.00** using the native MAPReceipt node and exports a counsel-ready CSV with RFC 8785 SHA-256 provenance.\n\n### How it works\n1. **00 · Brand & SKU Config** parses Amazon URLs or raw ASINs and assigns a deterministic logical key.\n2. **Quote Demo Scan ($0)** -> **Scan Demo SKU** -> **Auto-Paginate Neutral Test-Buy Records ($0)**.\n3. **04 · 4-Way Test-Buy Intake Router** exports a ready-to-forward CSV when records exist, flags blocked channels honestly at **$0.00**, and logs Clean confirmation when zero test-buys are needed.\n\n### Setup (60 seconds · $0.00 Sandbox Ready)\n- Click **Test Workflow** right now in `demo: true` mode (**$0.00**, zero credentials required).",
+        "height": 680,
+        "width": 480,
+        "color": 3
+      }
+    },
+    {
+      "id": "st-z1",
+      "name": "Zone 1: Triggers & SKU Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Intake\nManual demo + weekly schedule.",
+        "height": 400,
+        "width": 560,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-z2",
+      "name": "Zone 2: Native Scan & Auto-Paginate ($0)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Bounded Auto-Pagination\nBuilt-in cursor guard prevents infinite loops on large catalogs.",
+        "height": 400,
+        "width": 920,
+        "color": 5
+      }
+    },
+    {
+      "id": "st-z3",
+      "name": "Zone 3: Counsel CSV, Inconclusive & Clean Router",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Counsel-Ready Export\nZero legal letters drafted; clean neutral evidence only.",
+        "height": 620,
+        "width": 740,
+        "color": 6
+      }
+    },
+    {
+      "id": "tb5-manual",
+      "name": "Manual Trigger (Run Test-Buy Queue Demo)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        140
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "tb5-cron",
+      "name": "Weekly Monday 7AM Counsel Queue",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tb5-cfg",
+      "name": "00 · Brand & SKU Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// 00 · Brand & SKU Config\n// Accepts raw 10-character ASINs OR full Amazon product URLs and builds a deterministic logical key.\nconst incoming = $input.first()?.json ?? {};\nconst defaults = {\n  \"agency_name\": \"Agency MAP Desk\",\n  \"brand_label\": \"Kitchen Studio\",\n  \"brand_id\": \"kitchen_studio\",\n  \"asin_or_url\": \"B0758JHZM3\",\n  \"map_floor_usd\": 349.95,\n  \"advertised_price_basis\": \"item_price_only\",\n  \"channels\": [\n    \"amazon_us\",\n    \"walmart_us\",\n    \"google_shopping_us\"\n  ],\n  \"required_tokens\": [\n    \"E310\"\n  ],\n  \"forbidden_tokens\": [\n    \"30 oz\",\n    \"Refurbished\"\n  ],\n  \"amazon_seller_ids\": [\n    \"ATVPDKIKX0DER\"\n  ],\n  \"walmart_seller_ids\": [\n    \"walmart_com\"\n  ],\n  \"authorized_domains\": [\n    \"mapreceipt.example\"\n  ],\n  \"demo_mode\": true,\n  \"promo_windows\": [],\n  \"extra\": {}\n};\n\nfunction extractAsin(raw) {\n  const s = String(raw || '').trim();\n  const urlMatch = s.match(/(?:\\/dp\\/|\\/gp\\/product\\/|\\/ASIN\\/|asin=)([A-Z0-9]{10})(?:[/?&#]|$)/i);\n  if (urlMatch) return urlMatch[1].toUpperCase();\n  const clean = s.toUpperCase().replace(/[^A-Z0-9]/g, '');\n  return /^[A-Z0-9]{10}$/.test(clean) ? clean : 'B0758JHZM3';\n}\n\nconst asin = extractAsin(incoming.asin || incoming.asin_or_url || defaults.asin_or_url);\nconst brand_label = String(incoming.brand_label || defaults.brand_label).trim() || 'Kitchen Studio';\nconst brand_id = String(incoming.brand_id || brand_label.toLowerCase().replace(/[^a-z0-9_-]/g, '_'));\nconst agency_name = String(incoming.agency_name || defaults.agency_name).trim() || 'Agency MAP Desk';\nconst floorUsdRaw = Number(incoming.map_floor_usd ?? defaults.map_floor_usd);\nconst map_floor_usd = Number.isFinite(floorUsdRaw) && floorUsdRaw > 0 ? floorUsdRaw : 349.95;\nconst map_floor_cents = Math.round(map_floor_usd * 100);\nconst demo_mode = incoming.demo_mode !== undefined ? (incoming.demo_mode !== false && incoming.demo_mode !== 'false') : defaults.demo_mode;\nconst channels = Array.isArray(incoming.channels) && incoming.channels.length ? incoming.channels : defaults.channels;\n\n// Deterministic weekly logical key (caller-persisted, never ephemeral per-run IDs)\nconst now = new Date();\nconst jan1 = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));\nconst weekNum = Math.ceil((((now - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);\nconst week_key = brand_id + '-' + asin + '-' + now.getUTCFullYear() + '-W' + String(weekNum).padStart(2, '0');\n\nconst scan_input = {\n  brand_id,\n  asin,\n  map_floor_cents,\n  currency: 'USD',\n  market: 'US',\n  advertised_price_basis: defaults.advertised_price_basis,\n  channels,\n  freshness_max_age_sec: 0,\n  required_tokens: defaults.required_tokens,\n  forbidden_tokens: defaults.forbidden_tokens,\n  allowlist: {\n    amazon_seller_ids: defaults.amazon_seller_ids,\n    walmart_seller_ids: defaults.walmart_seller_ids,\n    authorized_domains: defaults.authorized_domains,\n    allowlist_complete: true,\n    effective_at_utc: '2026-12-01T00:00:00Z',\n  },\n  promo_windows: defaults.promo_windows,\n};\n\nreturn [{\n  json: {\n    ...defaults.extra,\n    ...incoming,\n    agency_name,\n    brand_label,\n    brand_id,\n    asin,\n    map_floor_usd,\n    map_floor_cents,\n    demo_mode,\n    week_key,\n    scan_input,\n    wave1_input: { ...scan_input, demo_fixture_wave: 1 },\n    wave2_input: { ...scan_input, demo_fixture_wave: 2 },\n  },\n}];"
+      }
+    },
+    {
+      "id": "tb5-quote",
+      "name": "01 · Quote Demo Scan ($0)",
+      "type": "n8n-nodes-mapreceipt.mapReceipt",
+      "typeVersion": 1,
+      "position": [
+        660,
+        220
+      ],
+      "parameters": {
+        "operation": "quote",
+        "demo": true,
+        "quoteOp": "scan",
+        "inputJson": "={{ JSON.stringify($json.scan_input) }}"
+      }
+    },
+    {
+      "id": "tb5-scan",
+      "name": "02 · Scan Demo SKU",
+      "type": "n8n-nodes-mapreceipt.mapReceipt",
+      "typeVersion": 1,
+      "position": [
+        940,
+        220
+      ],
+      "parameters": {
+        "operation": "scan",
+        "demo": true,
+        "quoteId": "={{ $json.quote_id }}",
+        "maxCredits": 0,
+        "idempotencyKey": "={{ $('00 · Brand & SKU Config').first().json.week_key + '-tb5' }}",
+        "inputJson": "={{ JSON.stringify($('00 · Brand & SKU Config').first().json.scan_input) }}"
+      }
+    },
+    {
+      "id": "tb5-ev",
+      "name": "03 · Auto-Paginate Neutral Test-Buy Records ($0)",
+      "type": "n8n-nodes-mapreceipt.mapReceipt",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        220
+      ],
+      "parameters": {
+        "operation": "getEvidence",
+        "demo": true,
+        "snapshotId": "={{ $json.snapshot_id }}",
+        "evidenceBucket": "prefilled_test_buy_records",
+        "autoPaginate": true
+      }
+    },
+    {
+      "id": "tb5-sw",
+      "name": "04 · 4-Way Test-Buy Intake Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1600,
+        260
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Test-Buy Records Ready",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "tb5-r0",
+                    "leftValue": "={{ ($json.items?.length ?? $json.dossier?.prefilled_test_buy_records?.length ?? 0) > 0 }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Inconclusive ($0 Charged)",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "tb5-r1",
+                    "leftValue": "={{ $('02 · Scan Demo SKU').first().json?.verdict === 'INCONCLUSIVE' }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Zero Test-Buys Needed (Clean)"
+        }
+      }
+    },
+    {
+      "id": "tb5-csv",
+      "name": "Build Neutral Counsel Test-Buy CSV",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Branch 0: Format Neutral Counsel Test-Buy Intake CSV & Queue\nconst cfg = $('00 · Brand & SKU Config').first().json;\nconst res = $input.first()?.json ?? {};\nconst items = Array.isArray(res.items) ? res.items : (Array.isArray(res.dossier?.prefilled_test_buy_records) ? res.dossier.prefilled_test_buy_records : []);\nconst sha = res.evidence_sha256 || '';\nconst header = ['observation_id', 'asin', 'marketplace', 'seller_label', 'observed_usd', 'offer_url', 'evidence_sha256'].join(',');\nconst rows = items.map((r) => [\n  r.observation_id || '',\n  cfg.asin,\n  r.marketplace || '',\n  r.seller_label || '',\n  (Number(r.effective_price_cents ?? r.observed_price_cents ?? 0) / 100).toFixed(2),\n  r.offer_url || '',\n  sha,\n].map((v) => JSON.stringify(String(v))).join(','));\n\nreturn [{\n  json: {\n    route: 'NEUTRAL_TEST_BUY_QUEUE_READY',\n    brand_label: cfg.brand_label,\n    asin: cfg.asin,\n    records_count: items.length,\n    evidence_sha256: sha,\n    neutral_test_buy_csv: [header, ...rows].join('\\n'),\n    records: items,\n    legal_boundary: 'Neutral evidence export only. Brand counsel authorizes any test-buy purchase.',\n  },\n}];"
+      }
+    },
+    {
+      "id": "tb5-inc",
+      "name": "Flag Inconclusive Capture ($0 Ops Alert)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        280
+      ],
+      "parameters": {
+        "jsCode": "// Branch 2: Honest Inconclusive Ops Alert ($0.00 charged, kills the fake-green CAPTCHA trap)\nconst cfg = $('00 · Brand & SKU Config').isExecuted ? $('00 · Brand & SKU Config').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst issues = Array.isArray(dossier.evidence_capture_issues) ? dossier.evidence_capture_issues : [];\nconst omitted = Array.isArray(ev.omitted_channels) ? ev.omitted_channels : [];\nconst blockedChannels = issues.map((i) => i.marketplace || i.reason || 'channel_blocked').concat(omitted);\n\nreturn [{\n  json: {\n    route: 'INCONCLUSIVE_OPS_ALERT',\n    template: '05-neutral-test-buy-intake-queue',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    verdict: 'INCONCLUSIVE',\n    credits_charged: 0,\n    blocked_channels: Array.from(new Set(blockedChannels)),\n    capture_issues: issues,\n    summary: 'Marketplace capture was blocked or incomplete (' + (blockedChannels.join(', ') || 'upstream challenge') + '). $0.00 was charged. Do NOT tell the client everything is clean.',\n    retry_rule: 'Wait 15 minutes and re-run using the same logical week_key (' + (cfg.week_key || 'week_key') + ') after reconciling GET /v1/operations/{idempotency_key}.',\n    sample_brief_url: 'https://mapreceipt.knovalabs.com/sample-report.html',\n  },\n}];"
+      }
+    },
+    {
+      "id": "tb5-clean",
+      "name": "Confirm Zero Test-Buys Needed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// Branch 3: Verified Clean All-Clear Confirmation (proves value on zero-violation weeks)\nconst cfg = $('00 · Brand & SKU Config').isExecuted ? $('00 · Brand & SKU Config').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst sha = ev.evidence_sha256 || dossier.evidence_sha256 || '';\n\nreturn [{\n  json: {\n    route: 'VERIFIED_CLEAN',\n    connector: 'Native Test-Buy Queue',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    verdict: 'CLEAN',\n    confirmed_violations: 0,\n    false_alarms_shielded: excluded.length,\n    map_floor_usd: Number((floorCents / 100).toFixed(2)),\n    evidence_sha256: sha,\n    verify_url: 'https://mapreceipt.knovalabs.com/tools/map-evidence-verifier',\n    client_update: 'All clear for ' + (cfg.brand_label || 'your brand') + ' (' + (dossier.asin || cfg.asin || 'SKU') + '). Every New-condition offer met the $' + (floorCents / 100).toFixed(2) + ' MAP floor across monitored channels, and ' + excluded.length + ' off-scope false alarm(s) were filtered out cleanly.',\n    excluded_preview: excluded.slice(0, 5).map((e) => ({\n      seller_label: e.seller_label || 'Off-scope listing',\n      marketplace: e.marketplace || 'unknown',\n      reason: e.reason_code || 'EXCLUDED_BY_NOISE_GATE',\n    })),\n  },\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run Test-Buy Queue Demo)": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Monday 7AM Counsel Queue": {
+      "main": [
+        [
+          {
+            "node": "00 · Brand & SKU Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Brand & SKU Config": {
+      "main": [
+        [
+          {
+            "node": "01 · Quote Demo Scan ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 · Quote Demo Scan ($0)": {
+      "main": [
+        [
+          {
+            "node": "02 · Scan Demo SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Scan Demo SKU": {
+      "main": [
+        [
+          {
+            "node": "03 · Auto-Paginate Neutral Test-Buy Records ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · Auto-Paginate Neutral Test-Buy Records ($0)": {
+      "main": [
+        [
+          {
+            "node": "04 · 4-Way Test-Buy Intake Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 · 4-Way Test-Buy Intake Router": {
+      "main": [
+        [
+          {
+            "node": "Build Neutral Counsel Test-Buy CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Inconclusive Capture ($0 Ops Alert)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirm Zero Test-Buys Needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

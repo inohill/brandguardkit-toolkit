@@ -9,7 +9,7 @@
  */
 import { verifyReceiptObject } from "../verifier/verify-receipt.mjs";
 
-const API = "https://brandguardkit.knovalabs.com";
+const API = "https://mapreceipt.knovalabs.com";
 const SESSION = `node-example-${Date.now()}`;
 const INPUT = {
   brand_id: "demo_kitchen_studio",

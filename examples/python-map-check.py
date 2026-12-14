@@ -9,7 +9,7 @@ import json
 import time
 import urllib.request
 
-API = "https://brandguardkit.knovalabs.com"
+API = "https://mapreceipt.knovalabs.com"
 SESSION = f"py-example-{int(time.time())}"
 INPUT = {
     "brand_id": "demo_kitchen_studio",

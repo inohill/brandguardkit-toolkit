@@ -1,37 +1,41 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.knovalabs/brandguardkit",
-  "title": "BrandGuardKit: Amazon, Walmart & Google MAP Price Monitoring MCP",
+  "name": "com.knovalabs/mapreceipt",
+  "title": "MAPReceipt: Amazon, Walmart & Google MAP Price Monitoring MCP",
   "description": "E-commerce MAP price monitoring for Amazon, Walmart & Google Shopping with 3-lane noise filtering.",
-  "version": "1.3.2",
-  "websiteUrl": "https://brandguardkit.knovalabs.com",
+  "version": "1.0.0",
+  "websiteUrl": "https://mapreceipt.knovalabs.com",
   "icons": [
     {
-      "src": "https://brandguardkit.knovalabs.com/favicon.svg",
+      "src": "https://mapreceipt.knovalabs.com/favicon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     },
     {
-      "src": "https://brandguardkit.knovalabs.com/apple-touch-icon.png",
+      "src": "https://mapreceipt.knovalabs.com/apple-touch-icon.png",
       "mimeType": "image/png",
-      "sizes": ["180x180"]
+      "sizes": [
+        "180x180"
+      ]
     }
   ],
   "repository": {
-    "url": "https://github.com/inohill/brandguardkit-toolkit",
+    "url": "https://github.com/inohill/mapreceipt-toolkit",
     "source": "github"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://brandguardkit.knovalabs.com/mcp"
+      "url": "https://mapreceipt.knovalabs.com/mcp"
     }
   ],
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "brandguardkit",
-      "version": "1.3.2",
+      "identifier": "mapreceipt",
+      "version": "1.0.0",
       "transport": {
         "type": "stdio"
       }

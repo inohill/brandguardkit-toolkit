@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * BrandGuardKit Standalone Offline RFC 8785 (JCS) SHA-256 Receipt Verifier
+ * MAPReceipt Standalone Offline RFC 8785 (JCS) SHA-256 Receipt Verifier
  *
  * Zero dependencies — uses only Node.js built-in `node:crypto` and `node:fs`.
- * Independently verifies that a BrandGuardKit evidence JSON snapshot has not
+ * Independently verifies that a MAPReceipt evidence JSON snapshot has not
  * changed by even a single cent, seller ID, or timestamp since capture.
  *
  * Usage:
@@ -85,7 +85,7 @@ if (isMain) {
     console.log(`  Counts:    confirmed=${res.confirmed_violations} needs_review=${res.needs_review} excluded=${res.filtered_noise}`);
     if (process.stderr.isTTY && !process.env.CI && !process.env.BGK_NO_STAR) {
       process.stderr.write(
-        "\nMIT open source — star the offline verifier & 16 n8n templates: https://github.com/inohill/brandguardkit-toolkit\n",
+        "\nMIT open source — star the offline verifier & 16 n8n templates: https://github.com/inohill/mapreceipt-toolkit\n",
       );
     }
     process.exit(0);

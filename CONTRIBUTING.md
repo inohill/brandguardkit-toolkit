@@ -1,4 +1,4 @@
-# Contributing to BrandGuardKit Toolkit
+# Contributing to MAPReceipt Toolkit
 
 Thank you for helping make MAP compliance proof cleaner, faster, and more reliable for agencies and AI agents.
 
@@ -10,7 +10,7 @@ pnpm run verify
 ```
 
 ## Non-Negotiable Guidelines
-1. **Keep `@brandguardkit/n8n-nodes-brandguardkit` at 0 runtime dependencies** (`"dependencies": {}` in `package.json`). This is mandatory for n8n Cloud verification.
+1. **Keep `n8n-nodes-mapreceipt` at 0 runtime dependencies** (`"dependencies": {}` in `package.json`). This is mandatory for n8n Cloud verification.
 2. **All n8n workflow templates must pass Creator Portal review gates:**
    - Top-left master yellow Sticky Note (`color: 3`) with `### How it works`, `### Setup`, and `#full-width` cover banner.
    - Zero `pinData`, zero hardcoded secrets, zero generic node names (`HTTP Request 1`, `IF 1`), and zero per-run execution IDs as `Idempotency-Key`.

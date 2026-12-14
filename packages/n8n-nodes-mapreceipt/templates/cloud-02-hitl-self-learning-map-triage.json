@@ -1,0 +1,651 @@
+{
+  "name": "MAPReceipt Cloud 02: Self-Learning HITL Slack MAP Triage (4-Way Switch + Allowlist Patch)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "brandguardkitTrack": "cloud_builtin",
+    "brandguardkitSpecVersion": "1.3",
+    "legalBoundary": "Evidence export and human review only. Zero automated seller emails or legal letters."
+  },
+  "nodes": [
+    {
+      "id": "st-master",
+      "name": "Overview: Self-Learning HITL Slack MAP Triage",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -540,
+        40
+      ],
+      "parameters": {
+        "content": "![Self-Learning HITL MAP Triage](https://mapreceipt.knovalabs.com/covers/stop-map-monitoring-false-positives.jpg#full-width)\n\n## Self-Learning Human-in-the-Loop MAP Triage (Slack)\nStop forwarding false alarms to brand VPs on Monday morning. Every check separates **Confirmed Breaks**, **Needs Human Review**, **Inconclusive Captures ($0)**, and **Verified Clean** runs automatically, then learns from your Slack click so suppressed noise never fires twice.\n\n### How it works\n1. **00 · Configure & Validate SKU** accepts a raw ASIN or full Amazon product URL and creates a deterministic weekly logical key.\n2. Quotes exact credits (**$0**), scans Amazon US, Walmart US, and Google Shopping US, and fetches the full sealed dossier (**$0**).\n3. **4-Way Verdict & Coverage Switch** routes Confirmed Breaks to a client-ready Slack Block Kit brief + Editorial HTML brief, holds ambiguous offers for **Slack Send & Wait** approval (generating a permanent allowlist patch on Decline), flags blocked captures honestly at **$0.00**, and confirms All-Clear weeks with false-alarm proof.\n\n### Setup (60 seconds · $0.00 Sandbox Ready)\n- Click **Test Workflow** right now to run a live `demo: true` audit at **$0.00** with zero Slack or MAPReceipt credentials required.\n- Enable the optional Slack nodes and attach your Slack credential when ready to post live.\n- Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at [mapreceipt.knovalabs.com/billing](https://mapreceipt.knovalabs.com/billing?ref=n8n-cloud-02), set `demo_mode: false`, and attach your Bearer header credential.\n\n**Scope boundary:** Evidence-export only. MAPReceipt by KnovaLabs never sends seller warning emails, cease-and-desist letters, or Brand Registry IP complaints.",
+        "height": 740,
+        "width": 480,
+        "color": 3
+      }
+    },
+    {
+      "id": "st-z1",
+      "name": "Zone 1: Triggers & Forgiving Input Guard",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "### 1. Intake & Input Normalization\nManual 1-click demo or Monday 6AM schedule. Parses pasted Amazon URLs or raw ASINs cleanly.",
+        "height": 400,
+        "width": 560,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-z2",
+      "name": "Zone 2: Quote -> 3-Channel Scan -> Full Dossier ($0)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        40
+      ],
+      "parameters": {
+        "content": "### 2. Deterministic Proof Engine\nBinding $0 quote, 3-channel scan, and free full sealed dossier unlocking all 3 noise-gate lanes + RFC 8785 SHA-256.",
+        "height": 400,
+        "width": 940,
+        "color": 5
+      }
+    },
+    {
+      "id": "st-z3",
+      "name": "Zone 3: 4-Way Verdict Switch & Self-Learning Branches",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        40
+      ],
+      "parameters": {
+        "content": "### 3. Zero-Dead-End Operational Routing\nConfirmed Breaks -> Slack Brief | Needs Review -> Slack Send & Wait + Allowlist Patch | Inconclusive -> $0 Ops Alert | Clean -> Shield Proof.",
+        "height": 740,
+        "width": 1280,
+        "color": 6
+      }
+    },
+    {
+      "id": "st-z4",
+      "name": "Zone 4: 3-Tier Error Audit Safety Net ($0)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        500
+      ],
+      "parameters": {
+        "content": "### 4. Error Resilience\nEvery HTTP call retries 3x and branches here via `continueErrorOutput` with **$0.00** charged.",
+        "height": 240,
+        "width": 940,
+        "color": 7
+      }
+    },
+    {
+      "id": "c2-manual",
+      "name": "Manual Trigger (Run Free Demo Now)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        60,
+        140
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c2-cron",
+      "name": "Weekly Monday 6AM Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        60,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c2-cfg",
+      "name": "00 · Configure & Validate SKU",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        340,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// 00 · Configure & Validate SKU\n// Accepts raw 10-character ASINs OR full Amazon product URLs and builds a deterministic logical key.\nconst incoming = $input.first()?.json ?? {};\nconst defaults = {\n  \"agency_name\": \"Agency MAP Desk\",\n  \"brand_label\": \"Kitchen Studio\",\n  \"brand_id\": \"kitchen_studio\",\n  \"asin_or_url\": \"B0758JHZM3\",\n  \"map_floor_usd\": 349.95,\n  \"advertised_price_basis\": \"item_price_only\",\n  \"channels\": [\n    \"amazon_us\",\n    \"walmart_us\",\n    \"google_shopping_us\"\n  ],\n  \"required_tokens\": [\n    \"E310\"\n  ],\n  \"forbidden_tokens\": [\n    \"30 oz\",\n    \"Refurbished\"\n  ],\n  \"amazon_seller_ids\": [\n    \"ATVPDKIKX0DER\"\n  ],\n  \"walmart_seller_ids\": [\n    \"walmart_com\"\n  ],\n  \"authorized_domains\": [\n    \"mapreceipt.example\"\n  ],\n  \"demo_mode\": true,\n  \"promo_windows\": [],\n  \"extra\": {}\n};\n\nfunction extractAsin(raw) {\n  const s = String(raw || '').trim();\n  const urlMatch = s.match(/(?:\\/dp\\/|\\/gp\\/product\\/|\\/ASIN\\/|asin=)([A-Z0-9]{10})(?:[/?&#]|$)/i);\n  if (urlMatch) return urlMatch[1].toUpperCase();\n  const clean = s.toUpperCase().replace(/[^A-Z0-9]/g, '');\n  return /^[A-Z0-9]{10}$/.test(clean) ? clean : 'B0758JHZM3';\n}\n\nconst asin = extractAsin(incoming.asin || incoming.asin_or_url || defaults.asin_or_url);\nconst brand_label = String(incoming.brand_label || defaults.brand_label).trim() || 'Kitchen Studio';\nconst brand_id = String(incoming.brand_id || brand_label.toLowerCase().replace(/[^a-z0-9_-]/g, '_'));\nconst agency_name = String(incoming.agency_name || defaults.agency_name).trim() || 'Agency MAP Desk';\nconst floorUsdRaw = Number(incoming.map_floor_usd ?? defaults.map_floor_usd);\nconst map_floor_usd = Number.isFinite(floorUsdRaw) && floorUsdRaw > 0 ? floorUsdRaw : 349.95;\nconst map_floor_cents = Math.round(map_floor_usd * 100);\nconst demo_mode = incoming.demo_mode !== undefined ? (incoming.demo_mode !== false && incoming.demo_mode !== 'false') : defaults.demo_mode;\nconst channels = Array.isArray(incoming.channels) && incoming.channels.length ? incoming.channels : defaults.channels;\n\n// Deterministic weekly logical key (caller-persisted, never ephemeral per-run IDs)\nconst now = new Date();\nconst jan1 = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));\nconst weekNum = Math.ceil((((now - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);\nconst week_key = brand_id + '-' + asin + '-' + now.getUTCFullYear() + '-W' + String(weekNum).padStart(2, '0');\n\nconst scan_input = {\n  brand_id,\n  asin,\n  map_floor_cents,\n  currency: 'USD',\n  market: 'US',\n  advertised_price_basis: defaults.advertised_price_basis,\n  channels,\n  freshness_max_age_sec: 0,\n  required_tokens: defaults.required_tokens,\n  forbidden_tokens: defaults.forbidden_tokens,\n  allowlist: {\n    amazon_seller_ids: defaults.amazon_seller_ids,\n    walmart_seller_ids: defaults.walmart_seller_ids,\n    authorized_domains: defaults.authorized_domains,\n    allowlist_complete: true,\n    effective_at_utc: '2026-12-01T00:00:00Z',\n  },\n  promo_windows: defaults.promo_windows,\n};\n\nreturn [{\n  json: {\n    ...defaults.extra,\n    ...incoming,\n    agency_name,\n    brand_label,\n    brand_id,\n    asin,\n    map_floor_usd,\n    map_floor_cents,\n    demo_mode,\n    week_key,\n    scan_input,\n    wave1_input: { ...scan_input, demo_fixture_wave: 1 },\n    wave2_input: { ...scan_input, demo_fixture_wave: 2 },\n  },\n}];"
+      }
+    },
+    {
+      "id": "c2-quote",
+      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://mapreceipt.knovalabs.com/v1/quote",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-02-hitl-self-learning-map-triage"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ operation: 'scan', demo: $('00 · Configure & Validate SKU').first().json.demo_mode, input: $('00 · Configure & Validate SKU').first().json.scan_input }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c2-scan",
+      "name": "02 · Run 3-Channel MAP Scan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://mapreceipt.knovalabs.com/v1/scans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-02-hitl-self-learning-map-triage"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure & Validate SKU').first().json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, idempotency_key: $('00 · Configure & Validate SKU').first().json.week_key + '-s1', input: $('00 · Configure & Validate SKU').first().json.scan_input }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c2-dossier",
+      "name": "03 · Fetch Full Sealed Dossier ($0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://mapreceipt.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?format=json&demo=' + ($('00 · Configure & Validate SKU').first().json.demo_mode ? 'true' : 'false') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-02-hitl-self-learning-map-triage"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "c2-sw",
+      "name": "04 · 4-Way Verdict & Coverage Switch",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1640,
+        260
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Confirmed Violations",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c2-sw-r0",
+                    "leftValue": "={{ ($json.dossier?.flagged_comparable?.length ?? $json.flagged_comparable?.length ?? 0) > 0 || $json.verdict === 'VIOLATIONS_FOUND' || $json.verdict === 'NEW_VIOLATIONS' }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Needs Human Review",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c2-sw-r1",
+                    "leftValue": "={{ ($json.dossier?.needs_review_offers?.length ?? $json.needs_review_offers?.length ?? 0) > 0 || $json.verdict === 'NEEDS_REVIEW' }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Inconclusive ($0 Charged)",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c2-sw-r2",
+                    "leftValue": "={{ $json.verdict === 'INCONCLUSIVE' || ($json.dossier?.evidence_capture_issues?.length ?? $json.omitted_channels?.length ?? 0) > 0 }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Verified Clean (All Clear)"
+        }
+      }
+    },
+    {
+      "id": "c2-confirmed",
+      "name": "Build Slack Violation Brief & Editorial HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        100
+      ],
+      "parameters": {
+        "jsCode": "\nfunction escHtml(v) {\n  return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');\n}\nfunction fmtUsd(cents) {\n  return '$' + (Number(cents || 0) / 100).toFixed(2);\n}\nfunction renderEditorialHtml(opts) {\n  const accent = opts.accent || '#52218A';\n  const rowsHtml = (opts.breaks || []).length\n    ? (opts.breaks || []).map((o, idx) => {\n        const obs = Number(o.effective_price_cents ?? o.observed_price_cents ?? 0);\n        const gap = Math.max(0, opts.floorCents - obs);\n        const pct = opts.floorCents > 0 ? ((gap / opts.floorCents) * 100).toFixed(1) : '0.0';\n        const badge = o.strike_label ? '<span style=\"display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#FBF0EE;border:1px solid #EBD0CB;color:#9E2A2B;font-size:11px;font-weight:700;\">' + escHtml(o.strike_label) + '</span>' : '';\n        return '<tr>'\n          + '<td style=\"padding:12px 10px;border-bottom:1px solid #EAE4EE;font-weight:700;color:#241735;\">' + String(idx + 1).padStart(2, '0') + '. ' + escHtml(o.seller_label || 'Unknown Seller') + badge + '<div style=\"font-size:12px;font-weight:400;color:#665C76;margin-top:2px;\">' + escHtml(o.marketplace || 'marketplace') + ' · New condition</div></td>'\n          + '<td style=\"padding:12px 10px;border-bottom:1px solid #EAE4EE;text-align:right;font-weight:800;color:#241735;font-variant-numeric:tabular-nums;\">' + escHtml(fmtUsd(obs)) + '<div style=\"font-size:12px;font-weight:700;color:#9E2A2B;\">-' + escHtml(fmtUsd(gap)) + ' (-' + escHtml(pct) + '%)</div></td>'\n          + '</tr>';\n      }).join('')\n    : '<tr><td colspan=\"2\" style=\"padding:14px 10px;color:#115E59;font-weight:600;\">All New-condition listings met the ' + escHtml(fmtUsd(opts.floorCents)) + ' MAP floor.</td></tr>';\n\n  const winsHtml = (opts.resolved || []).length\n    ? '<div style=\"margin-top:18px;padding:14px 18px;border-radius:10px;background:#ECF5F3;border:1px solid #C8E2DD;color:#115E59;font-size:13px;\"><strong>Resolved wins this wave (' + opts.resolved.length + '):</strong> ' + opts.resolved.map((r) => escHtml(r.seller_label || 'Seller') + ' (' + escHtml(r.marketplace || '') + ')').join(', ') + '</div>'\n    : '';\n\n  return '<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /><title>' + escHtml(opts.title) + '</title></head>'\n    + '<body style=\"margin:0;padding:24px 16px;background:#F1EDE6;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#241735;line-height:1.55;\">'\n    + '<div style=\"max-width:680px;margin:0 auto;background:#FCFBF8;border:1px solid #DDD6E2;border-top:4px solid ' + escHtml(accent) + ';border-radius:14px;padding:32px 30px;\">'\n    + '<div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid ' + escHtml(accent) + ';padding-bottom:14px;margin-bottom:20px;gap:12px;flex-wrap:wrap;\">'\n    + '<div><div style=\"font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#241735;\">' + escHtml(opts.agencyName) + '</div><div style=\"font-size:13px;color:#4E445E;\">Prepared for ' + escHtml(opts.brandLabel) + '</div></div>'\n    + '<div style=\"text-align:right;\"><div style=\"font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:' + escHtml(accent) + ';\">' + escHtml(opts.kicker) + '</div><div style=\"font-size:12px;color:#665C76;\">ASIN ' + escHtml(opts.asin) + ' · Floor ' + escHtml(fmtUsd(opts.floorCents)) + '</div></div>'\n    + '</div>'\n    + '<h1 style=\"margin:0 0 14px;font-size:22px;line-height:1.25;letter-spacing:-0.02em;color:#241735;\">' + escHtml(opts.headline) + '</h1>'\n    + '<div style=\"padding:14px 18px;border-radius:10px;background:#F3ECFA;border:1px solid #D9C7EC;border-left:3px solid ' + escHtml(accent) + ';margin-bottom:20px;font-size:14px;color:#241735;\">' + escHtml(opts.execNote) + '</div>'\n    + '<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;margin-bottom:20px;border-top:1px solid #DDD6E2;border-bottom:1px solid #DDD6E2;\"><tr>'\n    + '<td style=\"padding:12px 8px;width:25%;\"><div style=\"font-size:11px;color:#665C76;\">Confirmed breaks</div><div style=\"font-size:22px;font-weight:800;color:' + ((opts.breaks || []).length ? '#9E2A2B' : '#115E59') + ';\">' + (opts.breaks || []).length + '</div></td>'\n    + '<td style=\"padding:12px 8px;width:25%;border-left:1px solid #EAE4EE;\"><div style=\"font-size:11px;color:#665C76;\">False alarms filtered</div><div style=\"font-size:22px;font-weight:800;color:#115E59;\">' + Number(opts.filteredCount || 0) + '</div></td>'\n    + '<td style=\"padding:12px 8px;width:25%;border-left:1px solid #EAE4EE;\"><div style=\"font-size:11px;color:#665C76;\">Held for review</div><div style=\"font-size:22px;font-weight:800;color:' + (Number(opts.reviewCount || 0) ? '#8C4F10' : '#115E59') + ';\">' + Number(opts.reviewCount || 0) + '</div></td>'\n    + '<td style=\"padding:12px 8px;width:25%;border-left:1px solid #EAE4EE;\"><div style=\"font-size:11px;color:#665C76;\">MAP floor</div><div style=\"font-size:20px;font-weight:800;color:#241735;\">' + escHtml(fmtUsd(opts.floorCents)) + '</div></td>'\n    + '</tr></table>'\n    + '<div style=\"font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:' + escHtml(accent) + ';margin-bottom:8px;\">Confirmed Seller Ledger</div>'\n    + '<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;\">' + rowsHtml + '</table>'\n    + winsHtml\n    + '<div style=\"margin-top:20px;padding:14px 16px;border-radius:10px;background:#EBF4F6;border:1px solid #C3DEE5;font-size:12px;color:#241735;\">'\n    + '<strong style=\"color:#0D677D;\">Tamper-Proof Receipt (RFC 8785 SHA-256):</strong> <code>' + escHtml((opts.sha || 'pending').slice(0, 24)) + '...</code><br/>'\n    + 'Evidence export only. MAPReceipt never sends seller warnings or legal notices. '\n    + '<a href=\"https://mapreceipt.knovalabs.com/tools/map-evidence-verifier\" style=\"color:' + escHtml(accent) + ';font-weight:700;\">Verify hash offline</a> · '\n    + '<a href=\"https://mapreceipt.knovalabs.com/sample-report.html\" style=\"color:' + escHtml(accent) + ';font-weight:700;\">Open interactive sample brief</a>'\n    + '</div>'\n    + '<div style=\"margin-top:16px;font-size:11px;color:#665C76;\">Powered by <strong>MAPReceipt</strong> by <strong>KnovaLabs</strong> · All receipts. Zero theater.</div>'\n    + '</div></body></html>';\n}\n\n// Branch 0: Confirmed Violations -> Slack Block Kit Violation Brief + Editorial HTML Preview\nconst cfg = $('00 · Configure & Validate SKU').first().json;\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst breaks = Array.isArray(dossier.flagged_comparable) ? dossier.flagged_comparable : [];\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst review = Array.isArray(dossier.needs_review_offers) ? dossier.needs_review_offers : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst sha = ev.evidence_sha256 || dossier.evidence_sha256 || '';\nconst sorted = breaks.slice().sort((a, b) => (a.effective_price_cents ?? a.observed_price_cents ?? 0) - (b.effective_price_cents ?? b.observed_price_cents ?? 0));\nconst lowest = sorted[0] || null;\nconst deepestGapCents = lowest ? Math.max(0, floorCents - Number(lowest.effective_price_cents ?? lowest.observed_price_cents ?? floorCents)) : 0;\n\nconst sellerLines = sorted.slice(0, 6).map((o, i) => {\n  const obs = Number(o.effective_price_cents ?? o.observed_price_cents ?? 0);\n  const gap = Math.max(0, floorCents - obs);\n  const pct = floorCents > 0 ? ((gap / floorCents) * 100).toFixed(1) : '0.0';\n  return (i + 1) + '. *' + (o.seller_label || 'Unknown Seller') + '* (' + (o.marketplace || 'marketplace') + '): ' + fmtUsd(obs) + ' (-' + fmtUsd(gap) + ' / -' + pct + '%)';\n});\n\nconst headline = sorted.length + ' confirmed below-MAP ' + (sorted.length === 1 ? 'seller' : 'sellers') + ' on ' + cfg.brand_label + ' (' + cfg.asin + '). ' + excluded.length + ' false ' + (excluded.length === 1 ? 'alarm' : 'alarms') + ' shielded.';\nconst execNote = (lowest ? (lowest.seller_label || 'Lowest seller') + ' is ' + fmtUsd(deepestGapCents) + ' below the ' + fmtUsd(floorCents) + ' floor. ' : '')\n  + excluded.length + ' off-scope listing(s) were filtered out before this reached Slack so no authorized dealers were misflagged.';\n\nconst slackBlocks = [\n  { type: 'header', text: { type: 'plain_text', text: cfg.brand_label + ' MAP Alert (' + cfg.asin + ')' } },\n  { type: 'section', text: { type: 'mrkdwn', text: '*' + headline + '*\\n' + execNote } },\n  {\n    type: 'section',\n    fields: [\n      { type: 'mrkdwn', text: '*Confirmed breaks*\\n' + sorted.length },\n      { type: 'mrkdwn', text: '*False alarms filtered*\\n' + excluded.length },\n      { type: 'mrkdwn', text: '*Held for human check*\\n' + review.length },\n      { type: 'mrkdwn', text: '*MAP floor*\\n' + fmtUsd(floorCents) },\n    ],\n  },\n  { type: 'section', text: { type: 'mrkdwn', text: '*Confirmed New-Condition Sellers:*\\n' + (sellerLines.join('\\n') || 'None') } },\n  {\n    type: 'actions',\n    elements: [\n      { type: 'button', text: { type: 'plain_text', text: 'Verify SHA-256 Offline' }, url: 'https://mapreceipt.knovalabs.com/tools/map-evidence-verifier' },\n      { type: 'button', text: { type: 'plain_text', text: 'Open Sample Client Brief' }, url: 'https://mapreceipt.knovalabs.com/sample-report.html' },\n    ],\n  },\n  { type: 'context', elements: [{ type: 'mrkdwn', text: 'Sealed RFC 8785 SHA-256: `' + sha.slice(0, 20) + '...` | Evidence export only | MAPReceipt by KnovaLabs' }] },\n];\n\nconst editorialHtml = renderEditorialHtml({\n  title: cfg.brand_label + ' MAP Compliance Brief (' + cfg.asin + ')',\n  agencyName: cfg.agency_name,\n  brandLabel: cfg.brand_label,\n  kicker: 'MAP Compliance Brief',\n  asin: cfg.asin,\n  floorCents,\n  headline,\n  execNote,\n  breaks: sorted,\n  filteredCount: excluded.length,\n  reviewCount: review.length,\n  sha,\n});\n\nreturn [{\n  json: {\n    route: 'CONFIRMED_VIOLATIONS',\n    brand_label: cfg.brand_label,\n    asin: cfg.asin,\n    confirmed_violations: sorted.length,\n    false_alarms_shielded: excluded.length,\n    held_for_review: review.length,\n    deepest_undercut_usd: Number((deepestGapCents / 100).toFixed(2)),\n    evidence_sha256: sha,\n    verify_url: 'https://mapreceipt.knovalabs.com/tools/map-evidence-verifier',\n    slack_text: headline,\n    slack_blocks: slackBlocks,\n    editorial_brief_html: editorialHtml,\n    confirmed_sellers: sorted.map((o) => ({\n      observation_id: o.observation_id,\n      seller_label: o.seller_label,\n      marketplace: o.marketplace,\n      observed_usd: Number(((o.effective_price_cents ?? o.observed_price_cents ?? 0) / 100).toFixed(2)),\n      offer_url: o.offer_url || '',\n    })),\n  },\n}];"
+      }
+    },
+    {
+      "id": "c2-slack-post",
+      "name": "Optional: Post Violation Brief to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-BG-Template",
+              "value": "cloud-02-hitl-self-learning-map-triage"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.slack_text, blocks: $json.slack_blocks }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "disabled": true,
+      "notes": "Enable this node and paste your Slack Incoming Webhook URL to post confirmed violation briefs live."
+    },
+    {
+      "id": "c2-hitl-card",
+      "name": "Build Slack Block Kit Triage Card",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        280
+      ],
+      "parameters": {
+        "jsCode": "// Branch 1: Build Interactive Slack Block Kit Triage Card for Ambiguous Listings\nconst cfg = $('00 · Configure & Validate SKU').first().json;\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst review = Array.isArray(dossier.needs_review_offers) ? dossier.needs_review_offers : [];\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst first = review[0] || {\n  observation_id: 'obs_review_preview',\n  seller_label: 'Ambiguous Seller Listing',\n  marketplace: 'walmart_us',\n  effective_price_cents: Math.max(100, floorCents - 1500),\n  reason_code: 'PACK_SIZE_OR_CONDITION_UNCERTAIN',\n  offer_url: '',\n};\n\nconst triageBlocks = [\n  { type: 'header', text: { type: 'plain_text', text: 'Quick Human Check: ' + cfg.brand_label + ' (' + cfg.asin + ')' } },\n  {\n    type: 'section',\n    text: {\n      type: 'mrkdwn',\n      text: 'MAPReceipt held *' + review.length + ' uncertain listing(s)* out of client alarms (and already filtered *' + excluded.length + ' false alarms*).\\n'\n        + '*Seller:* ' + (first.seller_label || 'Unknown Seller') + ' (' + (first.marketplace || 'marketplace') + ')\\n'\n        + '*Price:* $' + (Number(first.effective_price_cents ?? first.observed_price_cents ?? 0) / 100).toFixed(2) + ' vs $' + (floorCents / 100).toFixed(2) + ' MAP floor\\n'\n        + '*Why held:* ' + (first.reason_code || 'CONDITION_OR_PACK_SIZE_UNCERTAIN'),\n    },\n  },\n  { type: 'context', elements: [{ type: 'mrkdwn', text: 'Approve -> Escalate to client brief | Decline -> Generate permanent allowlist / forbidden-token patch so it never fires again.' }] },\n];\n\nreturn [{\n  json: {\n    route: 'NEEDS_HUMAN_REVIEW',\n    brand_label: cfg.brand_label,\n    asin: cfg.asin,\n    review_count: review.length,\n    false_alarms_shielded: excluded.length,\n    candidate_offer: first,\n    slack_triage_blocks: triageBlocks,\n    decision_prompt: 'Is ' + (first.seller_label || 'this listing') + ' a real New-condition MAP violation, or an off-scope false alarm to learn and suppress?',\n    evidence_sha256: ev.evidence_sha256 || dossier.evidence_sha256 || '',\n  },\n}];"
+      }
+    },
+    {
+      "id": "c2-slack-wait",
+      "name": "Optional: Slack Send & Wait Approval",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2300,
+        280
+      ],
+      "disabled": true,
+      "notes": "Enable this node and attach a Slack OAuth credential to pause execution until your operator clicks Approve or Decline in Slack.",
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0000000000",
+          "mode": "id"
+        },
+        "message": "={{ $json.decision_prompt }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Confirm Violation",
+            "disapproveLabel": "False Alarm (Suppress Forever)"
+          }
+        }
+      }
+    },
+    {
+      "id": "c2-patch",
+      "name": "Generate Self-Learning Allowlist Patch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        280
+      ],
+      "parameters": {
+        "jsCode": "// Self-Learning Feedback Loop: Generates a deterministic allowlist or forbidden-token patch from human triage\nconst cfg = $('00 · Configure & Validate SKU').first().json;\nconst prev = $input.first()?.json ?? {};\nconst offer = prev.candidate_offer || {};\nconst approved = prev.data?.approved ?? prev.approved ?? false;\nconst sellerId = offer.seller_id || offer.seller_label || 'AUTHORIZED_DEALER_ID';\nconst marketplace = offer.marketplace || 'amazon_us';\n\nif (approved) {\n  return [{\n    json: {\n      action: 'ESCALATE_CONFIRMED_VIOLATION',\n      brand_label: cfg.brand_label,\n      asin: cfg.asin,\n      seller_label: offer.seller_label || 'Unknown Seller',\n      marketplace,\n      note: 'Human reviewer confirmed this listing is a real New-condition break. Include in next client brief and neutral test-buy queue.',\n    },\n  }];\n}\n\nconst patchField = marketplace === 'walmart_us' ? 'walmart_seller_ids' : 'amazon_seller_ids';\nreturn [{\n  json: {\n    action: 'APPLY_SELF_LEARNING_ALLOWLIST_PATCH',\n    brand_label: cfg.brand_label,\n    asin: cfg.asin,\n    reason: 'Reviewer marked listing as false alarm. Applying this deterministic patch prevents repeat noise on future runs.',\n    allowlist_patch: {\n      [patchField]: [sellerId],\n      suggested_forbidden_token: offer.reason_code === 'PACK_SIZE_MISMATCH' ? '2-Pack' : null,\n    },\n    apply_instructions: 'Paste allowlist_patch into 00 · Configure & Validate SKU so this dealer or pack variant is excluded automatically.',\n  },\n}];"
+      }
+    },
+    {
+      "id": "c2-inc",
+      "name": "Flag Inconclusive Capture ($0 Ops Alert)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        460
+      ],
+      "parameters": {
+        "jsCode": "// Branch 2: Honest Inconclusive Ops Alert ($0.00 charged, kills the fake-green CAPTCHA trap)\nconst cfg = $('00 · Configure & Validate SKU').isExecuted ? $('00 · Configure & Validate SKU').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst issues = Array.isArray(dossier.evidence_capture_issues) ? dossier.evidence_capture_issues : [];\nconst omitted = Array.isArray(ev.omitted_channels) ? ev.omitted_channels : [];\nconst blockedChannels = issues.map((i) => i.marketplace || i.reason || 'channel_blocked').concat(omitted);\n\nreturn [{\n  json: {\n    route: 'INCONCLUSIVE_OPS_ALERT',\n    template: 'cloud-02-hitl-self-learning-map-triage',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    verdict: 'INCONCLUSIVE',\n    credits_charged: 0,\n    blocked_channels: Array.from(new Set(blockedChannels)),\n    capture_issues: issues,\n    summary: 'Marketplace capture was blocked or incomplete (' + (blockedChannels.join(', ') || 'upstream challenge') + '). $0.00 was charged. Do NOT tell the client everything is clean.',\n    retry_rule: 'Wait 15 minutes and re-run using the same logical week_key (' + (cfg.week_key || 'week_key') + ') after reconciling GET /v1/operations/{idempotency_key}.',\n    sample_brief_url: 'https://mapreceipt.knovalabs.com/sample-report.html',\n  },\n}];"
+      }
+    },
+    {
+      "id": "c2-clean",
+      "name": "Confirm Verified Clean & Shielded Noise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        620
+      ],
+      "parameters": {
+        "jsCode": "// Branch 3: Verified Clean All-Clear Confirmation (proves value on zero-violation weeks)\nconst cfg = $('00 · Configure & Validate SKU').isExecuted ? $('00 · Configure & Validate SKU').first().json : {};\nconst ev = $input.first()?.json ?? {};\nconst dossier = ev.dossier ?? ev;\nconst excluded = Array.isArray(dossier.excluded_audit) ? dossier.excluded_audit : [];\nconst floorCents = Number(dossier.map_floor_cents || cfg.map_floor_cents || 34995);\nconst sha = ev.evidence_sha256 || dossier.evidence_sha256 || '';\n\nreturn [{\n  json: {\n    route: 'VERIFIED_CLEAN',\n    connector: 'Slack',\n    brand_label: cfg.brand_label || dossier.brand_id || 'Kitchen Studio',\n    asin: dossier.asin || cfg.asin || 'B0758JHZM3',\n    verdict: 'CLEAN',\n    confirmed_violations: 0,\n    false_alarms_shielded: excluded.length,\n    map_floor_usd: Number((floorCents / 100).toFixed(2)),\n    evidence_sha256: sha,\n    verify_url: 'https://mapreceipt.knovalabs.com/tools/map-evidence-verifier',\n    client_update: 'All clear for ' + (cfg.brand_label || 'your brand') + ' (' + (dossier.asin || cfg.asin || 'SKU') + '). Every New-condition offer met the $' + (floorCents / 100).toFixed(2) + ' MAP floor across monitored channels, and ' + excluded.length + ' off-scope false alarm(s) were filtered out cleanly.',\n    excluded_preview: excluded.slice(0, 5).map((e) => ({\n      seller_label: e.seller_label || 'Off-scope listing',\n      marketplace: e.marketplace || 'unknown',\n      reason: e.reason_code || 'EXCLUDED_BY_NOISE_GATE',\n    })),\n  },\n}];"
+      }
+    },
+    {
+      "id": "c2-err",
+      "name": "Safety Net: Error Audit ($0 Charged)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        590
+      ],
+      "parameters": {
+        "jsCode": "// 3-Tier Error Audit Safety Net ($0.00 charged on network or upstream failure)\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: 'ERROR_CAPTURED',\n    template: 'cloud-02-hitl-self-learning-map-triage',\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? 'UPSTREAM_OR_NETWORK_ERROR',\n    message: err.message ?? 'Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.',\n    credits_charged: 0,\n    recovery_rule: 'Never mint a new Idempotency-Key on retry. Reconcile the existing logical week_key first.',\n    docs_url: 'https://mapreceipt.knovalabs.com/docs/pricing.md',\n  },\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger (Run Free Demo Now)": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure & Validate SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Monday 6AM Schedule": {
+      "main": [
+        [
+          {
+            "node": "00 · Configure & Validate SKU",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "00 · Configure & Validate SKU": {
+      "main": [
+        [
+          {
+            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "01 · Binding Pre-Flight Quote ($0)": {
+      "main": [
+        [
+          {
+            "node": "02 · Run 3-Channel MAP Scan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 · Run 3-Channel MAP Scan": {
+      "main": [
+        [
+          {
+            "node": "03 · Fetch Full Sealed Dossier ($0)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 · Fetch Full Sealed Dossier ($0)": {
+      "main": [
+        [
+          {
+            "node": "04 · 4-Way Verdict & Coverage Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 · 4-Way Verdict & Coverage Switch": {
+      "main": [
+        [
+          {
+            "node": "Build Slack Violation Brief & Editorial HTML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Slack Block Kit Triage Card",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Inconclusive Capture ($0 Ops Alert)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirm Verified Clean & Shielded Noise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Slack Violation Brief & Editorial HTML": {
+      "main": [
+        [
+          {
+            "node": "Optional: Post Violation Brief to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional: Post Violation Brief to Slack": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Safety Net: Error Audit ($0 Charged)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Slack Block Kit Triage Card": {
+      "main": [
+        [
+          {
+            "node": "Optional: Slack Send & Wait Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Optional: Slack Send & Wait Approval": {
+      "main": [
+        [
+          {
+            "node": "Generate Self-Learning Allowlist Patch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

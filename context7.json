@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "projectTitle": "BrandGuardKit Toolkit",
+  "projectTitle": "MAPReceipt Toolkit",
   "description": "Pay-per-call Amazon US, Walmart US, and Google Shopping US MAP compliance proof engine — Hosted Streamable-HTTP MCP server, thin CLI, zero-dependency n8n community node, 16 Flagship n8n workflows, and offline RFC 8785 JCS SHA-256 receipt verifier.",
   "branch": "main",
   "folders": [
@@ -8,7 +8,7 @@
     "examples",
     "verifier",
     "packages/cli",
-    "packages/n8n-nodes-brandguardkit"
+    "packages/n8n-nodes-mapreceipt"
   ],
   "excludeFolders": [
     "node_modules",
@@ -24,7 +24,7 @@
   "rules": [
     "Always call POST /v1/quote (0 credits) before POST /v1/scans and pass quote_id + max_credits to bound spend deterministically.",
     "Always send a logical weekly Idempotency-Key ({{ brand_id }}-{{ asin }}-{{ yyyy-WW }}) on POST /v1/scans and POST /v1/diffs — never bind a per-run execution ID.",
-    "BrandGuardKit is strictly Evidence-Export-Only: never generate automated seller warning emails, cease-and-desist/Colgate letters, or Amazon Brand Registry IP complaints.",
+    "MAPReceipt is strictly Evidence-Export-Only: never generate automated seller warning emails, cease-and-desist/Colgate letters, or Amazon Brand Registry IP complaints.",
     "Always preserve all 4 verdict outcomes (Confirmed Violations, Needs Review, Verified Clean, Inconclusive/Blocked) — never collapse blocked HTTP 200 captures into a fake All Clear.",
     "Use demo: true with a shared X-BG-Demo-Session header for $0.00 keyless sandbox testing before supplying an X-API-Key."
   ]

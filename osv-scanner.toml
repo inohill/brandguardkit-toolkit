@@ -1,7 +1,7 @@
-# OSV-Scanner configuration for BrandGuardKit Toolkit
+# OSV-Scanner configuration for MAPReceipt Toolkit
 # Only dev-only unreachable upstream peer advisories may be listed here, always with an expiry date.
 
 [[IgnoredVulns]]
 id = "GHSA-mrhx-c7xc-m3w5"
 ignoreUntil = 2027-03-15
-reason = "Dev-only peer zod@3.25.76 pinned by n8n-workflow@3.5.3 for TS types/local tests. Published @brandguardkit/n8n-nodes-brandguardkit ships 0 runtime deps ({})."
+reason = "Dev-only peer zod@3.25.76 pinned by n8n-workflow@3.5.3 for TS types/local tests. Published n8n-nodes-mapreceipt ships 0 runtime deps ({})."

@@ -7,15 +7,15 @@ import os from "node:os";
 import path from "node:path";
 import { runInit, type SupportedClient } from "./init.js";
 import {
-  BrandGuardApiError,
-  BrandGuardClient,
+  MAPReceiptApiError,
+  MapReceiptClient,
   IdempotencyConflictError,
   type HttpTransportRequest,
   type HttpTransportResponse,
 } from "./_protocol/index.js";
 
 function credentialsFilePath(homeDir?: string): string {
-  return path.join(homeDir ?? os.homedir(), ".config", "brandguardkit", "credentials.json");
+  return path.join(homeDir ?? os.homedir(), ".config", "mapreceipt", "credentials.json");
 }
 
 function readStoredApiKey(homeDir?: string): string | undefined {
@@ -118,8 +118,8 @@ function makeCliProtocolClient(params: {
   baseUrl: string;
   apiKey?: string;
   fetchImpl: typeof fetch;
-}): BrandGuardClient {
-  return new BrandGuardClient({
+}): MapReceiptClient {
+  return new MapReceiptClient({
     baseUrl: params.baseUrl,
     apiKey: params.apiKey,
     transport: async (req: HttpTransportRequest): Promise<HttpTransportResponse> => {
@@ -175,7 +175,7 @@ function protocolErrorToHttpResult(err: unknown): HttpResult {
       json: body,
     };
   }
-  if (err instanceof BrandGuardApiError) {
+  if (err instanceof MAPReceiptApiError) {
     const isObj = err.body !== null && typeof err.body === "object";
     const body = isObj ? (err.body as Record<string, unknown>) : { error: "API_ERROR", message: err.message };
     return {
@@ -275,12 +275,12 @@ function saveArtifact(params: {
   const realCwd = fs.realpathSync(params.cwd);
   const baseDir = path.resolve(realCwd, ".brandguardkit");
   if (fs.existsSync(baseDir) && fs.lstatSync(baseDir).isSymbolicLink()) {
-    throw new Error(`Refusing to write into symlinked .brandguardkit directory at ${baseDir}.`);
+    throw new Error(`Refusing to write into symlinked .mapreceipt directory at ${baseDir}.`);
   }
   fs.mkdirSync(baseDir, { recursive: true });
   const realBaseDir = fs.realpathSync(baseDir);
   if (realBaseDir !== baseDir) {
-    throw new Error("Refusing to write default artifact outside project .brandguardkit directory.");
+    throw new Error("Refusing to write default artifact outside project .mapreceipt directory.");
   }
   const safeOp = sanitizeArtifactToken(params.op);
   const safeId = sanitizeArtifactToken(params.id);
@@ -288,7 +288,7 @@ function saveArtifact(params: {
   const filename = `${safeOp}-${safeId}${safeSuffix}.${params.ext}`;
   const target = path.resolve(realBaseDir, filename);
   if (!target.startsWith(realBaseDir + path.sep)) {
-    throw new Error("Refusing to write default artifact outside .brandguardkit directory.");
+    throw new Error("Refusing to write default artifact outside .mapreceipt directory.");
   }
   if (fs.existsSync(target) && fs.lstatSync(target).isSymbolicLink()) {
     throw new Error(`Refusing to overwrite symlinked artifact at ${target}.`);
@@ -384,7 +384,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
 
   const program = new Command();
   program
-    .name("brandguardkit")
+    .name("mapreceipt")
     .description("Agent-first advertised-price (MAP) evidence CLI")
     .version("1.3.0")
     .exitOverride()
@@ -394,13 +394,13 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
     });
 
   const getBaseUrl = (optBaseUrl?: string) =>
-    optBaseUrl ?? env["BRANDGUARD_BASE_URL"] ?? "https://brandguardkit.knovalabs.com";
-  const getApiKey = (optKey?: string) => optKey ?? env["BRANDGUARD_API_KEY"] ?? readStoredApiKey(env["HOME"]);
+    optBaseUrl ?? env["BRANDGUARD_BASE_URL"] ?? "https://mapreceipt.knovalabs.com";
+  const getApiKey = (optKey?: string) => optKey ?? env["MAPRECEIPT_API_KEY"] ?? readStoredApiKey(env["HOME"]);
 
   program
     .command("login")
     .description("Browser-handoff login (Google, GitHub, Magic Link, or Guest Checkout) saving key to ~/.config/brandguardkit/credentials.json")
-    .option("--base-url <url>", "BrandGuardKit base URL")
+    .option("--base-url <url>", "MAPReceipt base URL")
     .option("--home <dir>", "Override home directory for credentials storage")
     .option("--no-browser", "Print the login URL without opening a local browser")
     .option("--timeout <sec>", "Seconds to wait for browser handoff", "180")
@@ -482,7 +482,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
       );
 
       if (!received) {
-        writeErr("Timed out waiting for browser authentication. Re-run `brandguardkit login`.\n");
+        writeErr("Timed out waiting for browser authentication. Re-run `mapreceipt login`.\n");
         exitCode = 1;
         return;
       }
@@ -501,7 +501,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
             available_credits: received.available_credits ?? null,
             credentials_path: savedPath,
             key_prefix: received.api_key.slice(0, 16) + "...",
-            next_step: "Run `brandguardkit balance` or `brandguardkit init` to connect Claude/Cursor/Codex.",
+            next_step: "Run `mapreceipt balance` or `mapreceipt init` to connect Claude/Cursor/Codex.",
           },
           null,
           2,
@@ -511,9 +511,9 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
 
   program
     .command("init")
-    .description("Configure BrandGuardKit MCP server in local agent clients using proper-lockfile (never writes secrets)")
+    .description("Configure MAPReceipt MCP server in local agent clients using proper-lockfile (never writes secrets)")
     .option("--home <dir>", "Override home directory for config files")
-    .option("--base-url <url>", "BrandGuardKit API base URL")
+    .option("--base-url <url>", "MAPReceipt API base URL")
     .option("--clients <list>", "Comma-separated clients (claude,codex,cursor,openclaw)", "claude,codex,cursor,openclaw")
     .action(async (opts: { home?: string; baseUrl?: string; clients: string }) => {
       const clients = opts.clients
@@ -530,7 +530,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
       writeOut(JSON.stringify(res, null, 2) + "\n");
       if (process.stderr.isTTY && !process.env.CI && !process.env.BGK_NO_STAR) {
         process.stderr.write(
-          "\nMIT open source — if BrandGuardKit saved you time, star the toolkit on GitHub:\n  https://github.com/inohill/brandguardkit-toolkit (set BGK_NO_STAR=1 to silence)\n",
+          "\nMIT open source — if MAPReceipt saved you time, star the toolkit on GitHub:\n  https://github.com/inohill/mapreceipt-toolkit (set BGK_NO_STAR=1 to silence)\n",
         );
       }
     });
@@ -647,7 +647,7 @@ export async function runCli(argv: string[], runtime: CliRuntime = {}): Promise<
     .option("--summary", "Use compact summary view", false)
     .option("--view <summary|full>", "Response view", "summary")
     .option("--fields <csv>", "Comma-separated field projection")
-    .option("--stdout", "Print raw response to stdout instead of saving to .brandguardkit/", false)
+    .option("--stdout", "Print raw response to stdout instead of saving to .mapreceipt/", false)
     .option("--out <path>", "Custom output file path")
     .action(
       async (opts: {

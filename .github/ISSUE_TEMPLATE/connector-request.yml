@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping shape the BrandGuardKit open-source toolkit! Tell us where your team wants verified MAP receipts delivered.
+        Thanks for helping shape the MAPReceipt open-source toolkit! Tell us where your team wants verified MAP receipts delivered.
   - type: input
     id: target
     attributes:

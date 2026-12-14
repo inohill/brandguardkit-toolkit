@@ -1,8 +1,8 @@
 {
   "servers": {
-    "brandguardkit": {
+    "mapreceipt": {
       "type": "http",
-      "url": "https://brandguardkit.knovalabs.com/mcp"
+      "url": "https://mapreceipt.knovalabs.com/mcp"
     }
   }
 }
