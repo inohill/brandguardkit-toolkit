@@ -1,0 +1,34 @@
+name: Request a New n8n Connector or Marketplace
+description: Propose a new destination connector (e.g., HubSpot, Linear, BigQuery) or marketplace channel
+title: "[Connector] "
+labels: ["enhancement", "connector"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape the BrandGuardKit open-source toolkit! Tell us where your team wants verified MAP receipts delivered.
+  - type: input
+    id: target
+    attributes:
+      label: Destination App or Marketplace
+      placeholder: e.g., HubSpot, Linear, Monday.com, Amazon UK, Target US
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Primary Surface
+      options:
+        - Track A Zero-Install n8n Cloud Workflow (JSON)
+        - Track B Native n8n Community Node
+        - Hosted MCP / CLI / Agent Skill
+        - Python / TypeScript Example
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What should happen when a confirmed break or review item arrives?
+      placeholder: Describe the payload fields, ticket/row structure, or routing logic your team uses.
+    validations:
+      required: true

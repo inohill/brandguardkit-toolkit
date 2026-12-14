@@ -1,0 +1,24 @@
+# Copy this workflow into YOUR OWN repository at .github/workflows/weekly-map-audit.yml
+# Runs every Monday at 11:00 UTC using logical weekly Idempotency-Keys (zero double-billing on retries).
+# Add BRANDGUARDKIT_API_KEY in your repository Settings -> Secrets -> Actions (or keep DEMO_MODE: "true" for $0 testing).
+name: Weekly 3-Channel MAP Compliance Audit
+
+on:
+  schedule:
+    - cron: "0 11 * * 1"
+  workflow_dispatch:
+
+jobs:
+  map-check:
+    runs-on: ubuntu-latest
+    env:
+      BRANDGUARDKIT_API_KEY: ${{ secrets.BRANDGUARDKIT_API_KEY }}
+      DEMO_MODE: "true"
+    steps:
+      - name: Run 3-Channel Quote + Scan
+        run: |
+          WEEK=$(date -u +%G-W%V)
+          echo "Running BrandGuardKit check for week $WEEK (DEMO_MODE=$DEMO_MODE)"
+          npx -y brandguardkit@latest pricing
+          # For live ASINs, switch DEMO_MODE to "false" and run:
+          # npx -y brandguardkit@latest scan --asin B0758JHZM3 --map-floor 349.95 --idempotency-key "mybrand-B0758JHZM3-$WEEK"

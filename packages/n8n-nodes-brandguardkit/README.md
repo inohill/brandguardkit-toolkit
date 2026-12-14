@@ -4,7 +4,7 @@
 
 - **n8n Cloud Verification Ready:** `"dependencies": {}` (strictly zero external runtime dependencies), `MIT` license, `n8n.strict: true`, light + dark SVG icons, programmatic HTTP transport, and npm `--provenance` publishing.
 - **AI Agent Native (`usableAsTool: true`):** Attach BrandGuardKit directly to n8n AI Agent workflows with `$fromAI()`-compatible parameter descriptions.
-- **Keyless 10-Second Demo Mode (`demo: true`):** Test all 5 included workflow templates immediately with **zero credentials and `$0` spend** before connecting your Bearer API key.
+- **Keyless 10-Second Demo Mode (`demo: true`):** Test all **16 included Flagship workflow templates** (`11` zero-install Track A Cloud JSONs + `5` Track B native node JSONs, `18–26` nodes each) immediately with **zero credentials and `$0` spend** before connecting your Bearer API key.
 
 ---
 
@@ -33,21 +33,29 @@
 
 ---
 
-## Included Zero-Credential Demo Workflow Templates (`templates/`)
+## Included Zero-Credential Flagship Workflow Templates (`templates/`)
 
+**Track B — Native Node Flagships (`01`..`05`):**
 1. `01-weekly-amazon-map-evidence-report.json` — Weekly MAP scan + printable HTML evidence export.
 2. `02-new-and-resolved-below-map-diff-alert.json` — Two-wave diff routing `added_violations[]`, `resolved_violations[]`, and `omitted_channels[]` coverage alerts.
 3. `03-ai-brand-protection-analyst-agent.json` — AI Agent analyst template using `usableAsTool: true`.
 4. `04-promo-safe-map-audit.json` — Scoped authorized holiday promo window exclusion audit.
 5. `05-neutral-test-buy-intake-queue.json` — Auto-paginated `prefilled_test_buy_records` intake queue preserving both `observed_differences[]` and `contrary_or_matching_evidence[]`.
 
+**Track A — Zero-Install n8n Cloud Flagships (`cloud-01`..`cloud-11`, 100% Core Nodes):**
+- Core Flows: `cloud-01` White-Label MAP Audit Web App, `cloud-02` Self-Learning Slack HITL Triage, `cloud-03` 2-Way Hosted MCP Analyst, `cloud-04` Wave Strike & Recovery Ledger, `cloud-05` Promo-Safe Executive Digest & Counsel Pack
+- Destination Connectors: `cloud-06` Notion, `cloud-07` Airtable, `cloud-08` Microsoft Teams, `cloud-09` ClickUp, `cloud-10` Gmail, `cloud-11` Google Sheets
+
+Browse interactive live previews for all 16 templates at https://brandguardkit.knovalabs.com/templates.
+
 ---
 
 ## Credentials Setup (Live Mode Only)
 
-1. In n8n, create a **BrandGuardKit API** credential (`brandGuardKitApi`).
-2. Enter your Bearer **API Key** and **Base URL** (`https://brandguardkit-api.fly.dev`).
-3. Click **Test** — n8n verifies against `GET /v1/balance` (`0` credits).
+1. Claim **$1.00 free starter credit** (6 live 3-channel SKU checks, no card required) at https://brandguardkit.knovalabs.com/billing.
+2. In n8n, create a **BrandGuardKit API** credential (`brandGuardKitApi`).
+3. Enter your Bearer **API Key** and **Base URL** (`https://brandguardkit.knovalabs.com`).
+4. Click **Test** — n8n verifies against `GET /v1/balance` (`0` credits).
 
 ---
 

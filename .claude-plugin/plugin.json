@@ -1,6 +1,6 @@
 {
   "name": "brandguardkit",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Deterministic 3-channel Amazon, Walmart, and Google Shopping MAP compliance evidence toolkit (MCP, CLI, n8n workflows, and offline SHA-256 verifier).",
   "author": {
     "name": "KnovaLabs",

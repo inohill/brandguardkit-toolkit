@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug in the CLI, n8n node, workflow JSON template, or offline SHA-256 verifier
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Surface
+      options:
+        - CLI (brandguardkit)
+        - n8n Community Node (@brandguardkit/n8n-nodes-brandguardkit)
+        - n8n Workflow Template (templates/n8n/*.json)
+        - Offline SHA-256 Verifier (verifier/verify-receipt.mjs)
+        - MCP / Agent Skill / Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps
+      placeholder: Include the exact command, n8n template file, or Node/n8n version. Never paste live API keys!
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true

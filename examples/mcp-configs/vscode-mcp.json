@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "brandguardkit": {
+      "type": "http",
+      "url": "https://brandguardkit.knovalabs.com/mcp"
+    }
+  }
+}

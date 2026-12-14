@@ -1,61 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" fill="none">
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="dotgrid-l" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.2" fill="#D9D2C5"/>
+    <pattern id="stipple-l" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#6E34D6" opacity="0.20"/>
     </pattern>
-    <linearGradient id="accent-l" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5A189A"/>
-      <stop offset="55%" stop-color="#9D4EDD"/>
-      <stop offset="100%" stop-color="#00B4D8"/>
-    </linearGradient>
-    <linearGradient id="slab-top-l" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#C77DFF"/>
-      <stop offset="100%" stop-color="#00B4D8"/>
-    </linearGradient>
+    <pattern id="grid-l" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#160F21" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
   </defs>
-  <rect width="1280" height="360" rx="20" fill="#FAF9F6"/>
-  <rect width="1280" height="360" rx="20" fill="url(#dotgrid-l)" opacity="0.65"/>
-  <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="19.25" stroke="#E2DDD3" stroke-width="1.5"/>
-  <rect x="0" y="0" width="1280" height="5" fill="url(#accent-l)"/>
+  <rect width="1280" height="360" rx="16" fill="#FCFBF8"/>
+  <rect width="1280" height="360" rx="16" fill="url(#grid-l)"/>
+  <rect x="1" y="1" width="1278" height="358" rx="15" stroke="#160F21" stroke-opacity="0.10" stroke-width="1"/>
+  <rect x="20" y="20" width="1240" height="320" rx="10" stroke="#160F21" stroke-opacity="0.10" stroke-width="1"/>
 
-  <!-- KnovaLabs Isometric Stack Mark -->
-  <g transform="translate(76, 86) scale(1.45)">
-    <path d="M 35,72 L 65,56 L 65,62 L 35,78 Z" fill="#3C096C"/>
-    <path d="M 35,72 L 5,56 L 5,62 L 35,78 Z" fill="#5A189A"/>
-    <path d="M 5,56 L 35,40 L 65,56 L 35,72 Z" fill="#7B2CBF" opacity="0.35"/>
-    <path d="M 35,56 L 65,40 L 65,46 L 35,62 Z" fill="#5A189A"/>
-    <path d="M 35,56 L 5,40 L 5,46 L 35,62 Z" fill="#7B2CBF"/>
-    <path d="M 5,40 L 35,24 L 65,40 L 35,56 Z" fill="#9D4EDD" opacity="0.45"/>
-    <path d="M 35,40 L 65,24 L 65,30 L 35,46 Z" fill="#7B2CBF"/>
-    <path d="M 35,40 L 5,24 L 5,30 L 35,46 Z" fill="#9D4EDD"/>
-    <path d="M 5,24 L 35,8 L 65,24 L 35,40 Z" fill="#C77DFF" opacity="0.55"/>
-    <path d="M 35,28 L 60,14 L 60,19 L 35,33 Z" fill="#9D4EDD"/>
-    <path d="M 35,28 L 10,14 L 10,19 L 35,33 Z" fill="#C77DFF"/>
-    <path d="M 10,14 L 35,2 L 60,14 L 35,28 Z" fill="url(#slab-top-l)" opacity="0.95"/>
+  <!-- Right Swiss Conceptual Chart Motif -->
+  <circle cx="1055" cy="180" r="118" fill="url(#stipple-l)"/>
+  <circle cx="1055" cy="180" r="92" stroke="#160F21" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 5"/>
+  <line x1="870" y1="180" x2="1200" y2="180" stroke="#160F21" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="942" cy="180" r="24" fill="#160F21"/>
+  <circle cx="1055" cy="180" r="34" fill="#6E34D6"/>
+  <polygon points="1055,158 1077,180 1055,202 1033,180" fill="#FCFBF8"/>
+  <circle cx="1055" cy="180" r="5" fill="#160F21"/>
+  <circle cx="1162" cy="180" r="24" fill="#FCFBF8" stroke="#6E34D6" stroke-width="2"/>
+  <path d="M 1162,156 A 24,24 0 0,1 1162,204 A 14,24 0 0,0 1162,156 Z" fill="#6E34D6"/>
+  <text x="1055" y="286" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#160F21" opacity="0.58">AMAZON · WALMART · GOOGLE → SHA-256</text>
+
+  <!-- Left Stacked-Diamond Key Mark -->
+  <g transform="translate(64, 66)">
+    <polygon points="16,0 32,8.5 16,17 0,8.5" fill="#6E34D6"/>
+    <polyline points="0,18.5 16,27 32,18.5" fill="none" stroke="#160F21" stroke-width="2" stroke-linejoin="round"/>
+    <polyline points="0,28 16,36.5 32,28" fill="none" stroke="#160F21" stroke-width="2" stroke-linejoin="round" opacity="0.5"/>
+  </g>
+  <text x="114" y="88" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="2.8" fill="#6E34D6">KNOVALABS · OPEN-SOURCE TOOLKIT</text>
+
+  <!-- Headline -->
+  <text x="64" y="162" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.4" fill="#160F21">BrandGuardKit</text>
+  <text x="64" y="206" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#160F21" opacity="0.76">3-channel MAP compliance proof for agencies, n8n &amp; AI agents.</text>
+
+  <!-- Crisp Metadata Strip -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12.5" font-weight="600">
+    <rect x="64" y="238" width="212" height="34" rx="6" fill="#160F21" fill-opacity="0.04" stroke="#160F21" stroke-opacity="0.16"/>
+    <text x="170" y="260" text-anchor="middle" fill="#160F21">16 Flagship n8n Flows</text>
+
+    <rect x="288" y="238" width="166" height="34" rx="6" fill="#6E34D6" fill-opacity="0.10" stroke="#6E34D6" stroke-opacity="0.45"/>
+    <text x="371" y="260" text-anchor="middle" fill="#4E1FA6">Hosted MCP + CLI</text>
+
+    <rect x="466" y="238" width="160" height="34" rx="6" fill="#160F21" fill-opacity="0.04" stroke="#160F21" stroke-opacity="0.16"/>
+    <text x="546" y="260" text-anchor="middle" fill="#160F21">0-Dep n8n Node</text>
+
+    <rect x="638" y="238" width="176" height="34" rx="6" fill="#160F21" fill-opacity="0.04" stroke="#160F21" stroke-opacity="0.16"/>
+    <text x="726" y="260" text-anchor="middle" fill="#160F21">Offline SHA-256</text>
   </g>
 
-  <text x="206" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#5A189A">OPEN-SOURCE INTEGRATIONS · BY KNOVALABS</text>
-  <text x="204" y="160" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#12101A">BrandGuardKit Toolkit</text>
-  <text x="206" y="204" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="500" fill="#4B4757">All receipts. Zero theater. Deterministic 3-channel MAP compliance proof for AI agents &amp; n8n.</text>
-
-  <!-- 4 Pill Chips -->
-  <g transform="translate(206, 238)">
-    <rect x="0" y="0" width="234" height="38" rx="9" fill="#FFFFFF" stroke="#D9D2C5"/>
-    <circle cx="18" cy="19" r="4.5" fill="#0F6E4A"/>
-    <text x="32" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#12101A">10 Dual-Track n8n JSONs</text>
-
-    <rect x="248" y="0" width="214" height="38" rx="9" fill="#FFFFFF" stroke="#D9D2C5"/>
-    <circle cx="266" cy="19" r="4.5" fill="#5A189A"/>
-    <text x="280" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#12101A">0-Dep n8n Node (MIT)</text>
-
-    <rect x="476" y="0" width="188" height="38" rx="9" fill="#FFFFFF" stroke="#D9D2C5"/>
-    <circle cx="494" cy="19" r="4.5" fill="#00829C"/>
-    <text x="508" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#12101A">MCP + CLI + Skill</text>
-
-    <rect x="678" y="0" width="244" height="38" rx="9" fill="#FFFFFF" stroke="#D9D2C5"/>
-    <circle cx="696" cy="19" r="4.5" fill="#9D4EDD"/>
-    <text x="710" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#12101A">Offline SHA-256 Verifier</text>
-  </g>
-
-  <text x="206" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#6B6678">Amazon US · Walmart US · Google Shopping US  |  $0.00 Keyless Demo  |  brandguardkit.knovalabs.com</text>
+  <text x="64" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12" letter-spacing="0.4" fill="#160F21" opacity="0.56">$0.00 keyless sandbox · $1.00 free starter credit · MIT License · brandguardkit.knovalabs.com</text>
 </svg>
