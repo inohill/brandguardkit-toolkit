@@ -1,5 +1,5 @@
 {
-  "name": "BrandGuardKit Cloud 10 — Gmail Monday Client Executive MAP Digest",
+  "name": "BrandGuardKit Cloud 10 \u2014 Gmail Monday Client Executive MAP Digest",
   "active": false,
   "settings": {
     "executionOrder": "v1"
@@ -9,7 +9,7 @@
     "brandguardkitTrack": "cloud_connector_variant",
     "connectorTarget": "Gmail",
     "brandguardkitSpecVersion": "1.3",
-    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+    "legalBoundary": "Evidence Export & Human Review ONLY \u2014 zero automated seller messaging or legal notices."
   },
   "nodes": [
     {
@@ -22,7 +22,7 @@
         -240
       ],
       "parameters": {
-        "content": "![Gmail Monday Client MAP Digest](https://brandguardkit.knovalabs.com/covers/map-monitoring-software-pricing-2026.jpg#full-width)\n\n## Walk Into Monday at 8:00 a.m. With Every Client MAP Email Already Drafted\n\n### How it works\nCreates a white-label HTML draft in Gmail showing real breaks beside the false alarms you caught. Take 10 seconds to add one personal note and hit Send. Never emails dealers automatically.\n\n### Setup ($0.00 Sandbox)\n1. Leave `demo: true` on in node **00** and click **Test Workflow** to run live at **$0.00** (no API key needed).\n2. Ready for your own ASINs? Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at https://brandguardkit.knovalabs.com/billing.\n3. **Strict scope:** Evidence-export only. Never emails dealers, drafts legal letters, or fakes an All Clear on blocked captures.\n\n_Built by BrandGuardKit · KnovaLabs · https://brandguardkit.knovalabs.com/templates_",
+        "content": "![Gmail Monday Client MAP Digest](https://brandguardkit.knovalabs.com/covers/map-monitoring-software-pricing-2026.jpg#full-width)\n\n## BrandGuardKit 10: Gmail Monday Client MAP Draft\n\n### How it works\nWalk into Monday at 8:00 a.m. with every client MAP email already drafted in Gmail. Places confirmed breaks right beside blocked false alarms and defaults to Draft mode for a 10-second human pass before you hit Send.\n\n### Setup ($0.00 Sandbox)\n1. Run once in `demo: true` mode ($0.00) to preview the white-label HTML client email.\n2. Connect Gmail OAuth (defaults to Create Draft) and set your agency sign-off in `00 \u00b7 Brand & SKU Config`.\n3. Switch `demo: false` with your BrandGuardKit key and turn on the Monday 7:00 a.m. trigger.\n\n**Scope boundary:** Evidence-export only. Never sends automated dealer warning emails, C&D letters, or IP complaints.",
         "height": 660,
         "width": 340,
         "color": 3
@@ -30,7 +30,7 @@
     },
     {
       "id": "gmail-z1",
-      "name": "Phase 1 · Input & 1-Box Config",
+      "name": "Phase 1 \u00b7 Input & 1-Box Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "gmail-z2",
-      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "name": "Phase 2 \u00b7 Deterministic 3-Channel Engine",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -54,7 +54,7 @@
         40
       ],
       "parameters": {
-        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) \u2014 zero double-billing on restarts.",
         "height": 340,
         "width": 620,
         "color": 5
@@ -62,7 +62,7 @@
     },
     {
       "id": "gmail-z3",
-      "name": "Phase 3 · Gmail Executive Digest",
+      "name": "Phase 3 \u00b7 Gmail Executive Digest",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -78,7 +78,7 @@
     },
     {
       "id": "gmail-z4",
-      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "name": "Phase 4 \u00b7 3-Tier Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -105,7 +105,7 @@
     },
     {
       "id": "gmail-cfg",
-      "name": "00 · Configure Brand & Connector",
+      "name": "00 \u00b7 Configure Brand & Connector",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -163,7 +163,7 @@
     },
     {
       "id": "gmail-quote",
-      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "name": "01 \u00b7 Binding Pre-Flight Quote ($0)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -200,7 +200,7 @@
     },
     {
       "id": "gmail-scan",
-      "name": "02 · Run 3-Channel MAP Scan",
+      "name": "02 \u00b7 Run 3-Channel MAP Scan",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -227,13 +227,13 @@
             },
             {
               "name": "Idempotency-Key",
-              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+              "value": "={{ $('00 \u00b7 Configure Brand & Connector').item.json.logical_idempotency_key }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 \u00b7 Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 \u00b7 Configure Brand & Connector').item.json.brand_id, asin: $('00 \u00b7 Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 \u00b7 Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
         "options": {
           "timeout": 30000
         }
@@ -241,7 +241,7 @@
     },
     {
       "id": "gmail-sw",
-      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "name": "03 \u00b7 4-Way Verdict & Coverage Switch",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
@@ -354,12 +354,12 @@
         190
       ],
       "parameters": {
-        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nconst rowsHtml = rows.length\n  ? rows.map((r) => `<tr><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\">${r.marketplace}</td><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\">${r.seller_label ?? \"Unknown\"} (<code>${r.seller_id ?? \"n/a\"}</code>)</td><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\"><strong>$${((r.effective_price_cents ?? 0) / 100).toFixed(2)}</strong></td></tr>`).join(\"\")\n  : `<tr><td colspan=\"3\" style=\"padding:10px;color:#0f6e4a;\"><strong>All Clear:</strong> Zero confirmed New-condition violations detected across monitored channels.</td></tr>`;\nreturn [{\n  json: {\n    connector: \"gmail\",\n    to: cfg.client_recipient_email,\n    subject: `[${cfg.agency_name}] Weekly 3-Channel MAP Brief · ${cfg.asin} (${rows.length} Confirmed)`,\n    html: `<div style=\"font-family:system-ui,-apple-system,sans-serif;max-width:640px;color:#241735;\">\n      <h2 style=\"margin:0 0 8px;\">Weekly 3-Channel MAP Evidence Brief</h2>\n      <p style=\"margin:0 0 14px;color:#514959;\">ASIN <strong>${cfg.asin}</strong> · Floor <strong>$${Number(cfg.map_floor_usd).toFixed(2)}</strong> · Observed ${scan.observed_at_utc}</p>\n      <p style=\"padding:10px 14px;background:#faf8f5;border-left:3px solid #5a189a;font-size:14px;\"><strong>Verification Summary:</strong> ${scan.counts?.flagged_comparable ?? 0} Confirmed Violations · ${scan.counts?.needs_review ?? 0} Needs Review · <strong>${scan.counts?.excluded ?? 0} False Alarms Filtered</strong> (Used returns, active promos, or wrong sizes excluded before hitting your inbox).</p>\n      <table style=\"width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;\"><thead><tr style=\"background:#f3efe8;text-align:left;\"><th style=\"padding:8px;\">Marketplace</th><th style=\"padding:8px;\">Seller (Permanent ID)</th><th style=\"padding:8px;\">Price</th></tr></thead><tbody>${rowsHtml}</tbody></table>\n      <p style=\"font-size:12px;color:#756b7e;\">Tamper-proof RFC 8785 SHA-256 Seal: <code>${scan.evidence_sha256}</code> · <a href=\"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\">Verify offline</a></p>\n    </div>`\n  }\n}];"
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 \u00b7 Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nconst rowsHtml = rows.length\n  ? rows.map((r) => `<tr><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\">${r.marketplace}</td><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\">${r.seller_label ?? \"Unknown\"} (<code>${r.seller_id ?? \"n/a\"}</code>)</td><td style=\"padding:8px;border-bottom:1px solid #e6e0ea;\"><strong>$${((r.effective_price_cents ?? 0) / 100).toFixed(2)}</strong></td></tr>`).join(\"\")\n  : `<tr><td colspan=\"3\" style=\"padding:10px;color:#0f6e4a;\"><strong>All Clear:</strong> Zero confirmed New-condition violations detected across monitored channels.</td></tr>`;\nreturn [{\n  json: {\n    connector: \"gmail\",\n    to: cfg.client_recipient_email,\n    subject: `[${cfg.agency_name}] Weekly 3-Channel MAP Brief \u00b7 ${cfg.asin} (${rows.length} Confirmed)`,\n    html: `<div style=\"font-family:system-ui,-apple-system,sans-serif;max-width:640px;color:#241735;\">\n      <h2 style=\"margin:0 0 8px;\">Weekly 3-Channel MAP Evidence Brief</h2>\n      <p style=\"margin:0 0 14px;color:#514959;\">ASIN <strong>${cfg.asin}</strong> \u00b7 Floor <strong>$${Number(cfg.map_floor_usd).toFixed(2)}</strong> \u00b7 Observed ${scan.observed_at_utc}</p>\n      <p style=\"padding:10px 14px;background:#faf8f5;border-left:3px solid #5a189a;font-size:14px;\"><strong>Verification Summary:</strong> ${scan.counts?.flagged_comparable ?? 0} Confirmed Violations \u00b7 ${scan.counts?.needs_review ?? 0} Needs Review \u00b7 <strong>${scan.counts?.excluded ?? 0} False Alarms Filtered</strong> (Used returns, active promos, or wrong sizes excluded before hitting your inbox).</p>\n      <table style=\"width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;\"><thead><tr style=\"background:#f3efe8;text-align:left;\"><th style=\"padding:8px;\">Marketplace</th><th style=\"padding:8px;\">Seller (Permanent ID)</th><th style=\"padding:8px;\">Price</th></tr></thead><tbody>${rowsHtml}</tbody></table>\n      <p style=\"font-size:12px;color:#756b7e;\">Tamper-proof RFC 8785 SHA-256 Seal: <code>${scan.evidence_sha256}</code> \u00b7 <a href=\"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\">Verify offline</a></p>\n    </div>`\n  }\n}];"
       }
     },
     {
       "id": "gmail-err",
-      "name": "Safety Net · Capture Error ($0)",
+      "name": "Safety Net \u00b7 Capture Error ($0)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -367,7 +367,7 @@
         480
       ],
       "parameters": {
-        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-10-gmail-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+        "jsCode": "// 3-Tier Error Audit Safety Net \u2014 never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-10-gmail-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
       }
     }
   ],
@@ -376,61 +376,61 @@
       "main": [
         [
           {
-            "node": "00 · Configure Brand & Connector",
+            "node": "00 \u00b7 Configure Brand & Connector",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00 · Configure Brand & Connector": {
+    "00 \u00b7 Configure Brand & Connector": {
       "main": [
         [
           {
-            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "node": "01 \u00b7 Binding Pre-Flight Quote ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "01 · Binding Pre-Flight Quote ($0)": {
+    "01 \u00b7 Binding Pre-Flight Quote ($0)": {
       "main": [
         [
           {
-            "node": "02 · Run 3-Channel MAP Scan",
+            "node": "02 \u00b7 Run 3-Channel MAP Scan",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "02 · Run 3-Channel MAP Scan": {
+    "02 \u00b7 Run 3-Channel MAP Scan": {
       "main": [
         [
           {
-            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "node": "03 \u00b7 4-Way Verdict & Coverage Switch",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "03 · 4-Way Verdict & Coverage Switch": {
+    "03 \u00b7 4-Way Verdict & Coverage Switch": {
       "main": [
         [
           {
@@ -455,7 +455,7 @@
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }

@@ -1,5 +1,5 @@
 {
-  "name": "BrandGuardKit Cloud 07 — Airtable Multi-Brand Agency MAP Ledger",
+  "name": "BrandGuardKit Cloud 07 \u2014 Airtable Multi-Brand Agency MAP Ledger",
   "active": false,
   "settings": {
     "executionOrder": "v1"
@@ -9,7 +9,7 @@
     "brandguardkitTrack": "cloud_connector_variant",
     "connectorTarget": "Airtable",
     "brandguardkitSpecVersion": "1.3",
-    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+    "legalBoundary": "Evidence Export & Human Review ONLY \u2014 zero automated seller messaging or legal notices."
   },
   "nodes": [
     {
@@ -22,7 +22,7 @@
         -240
       ],
       "parameters": {
-        "content": "![Airtable Multi-Brand MAP Ledger](https://brandguardkit.knovalabs.com/covers/stop-map-monitoring-false-positives.jpg#full-width)\n\n## Run Every Brand Retainer Out of One Airtable Base With Zero Duplicate Rows\n\n### How it works\nUpsert confirmed breaks keyed by Snapshot ID and permanent Seller ID so retries never double-count strikes and storefront renames never reset history. Toggle off a seasonal brand row and pay $0 while paused.\n\n### Setup ($0.00 Sandbox)\n1. Leave `demo: true` on in node **00** and click **Test Workflow** to run live at **$0.00** (no API key needed).\n2. Ready for your own ASINs? Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at https://brandguardkit.knovalabs.com/billing.\n3. **Strict scope:** Evidence-export only. Never emails dealers, drafts legal letters, or fakes an All Clear on blocked captures.\n\n_Built by BrandGuardKit · KnovaLabs · https://brandguardkit.knovalabs.com/templates_",
+        "content": "![Airtable Multi-Brand MAP Ledger](https://brandguardkit.knovalabs.com/covers/stop-map-monitoring-false-positives.jpg#full-width)\n\n## BrandGuardKit 07: Airtable Multi-Brand Agency MAP Base\n\n### How it works\nManage 25 brand retainers from one Airtable base with zero duplicate rows on retries and permanent Seller ID strike rollups. Pause any seasonal brand in one row so quiet months cost $0.\n\n### Setup ($0.00 Sandbox)\n1. Run once in `demo: true` mode ($0.00) to inspect the mapped Airtable record fields.\n2. Add your Airtable Personal Access Token, Base ID, and Table Name in `00 \u00b7 Brand & SKU Config`.\n3. Switch `demo: false` with your BrandGuardKit key and turn on your weekly schedule.\n\n**Scope boundary:** Evidence-export only. Never sends automated dealer warning emails, C&D letters, or IP complaints.",
         "height": 660,
         "width": 340,
         "color": 3
@@ -30,7 +30,7 @@
     },
     {
       "id": "airtable-z1",
-      "name": "Phase 1 · Input & 1-Box Config",
+      "name": "Phase 1 \u00b7 Input & 1-Box Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "airtable-z2",
-      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "name": "Phase 2 \u00b7 Deterministic 3-Channel Engine",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -54,7 +54,7 @@
         40
       ],
       "parameters": {
-        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) \u2014 zero double-billing on restarts.",
         "height": 340,
         "width": 620,
         "color": 5
@@ -62,7 +62,7 @@
     },
     {
       "id": "airtable-z3",
-      "name": "Phase 3 · Airtable Upsert Ledger",
+      "name": "Phase 3 \u00b7 Airtable Upsert Ledger",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -78,7 +78,7 @@
     },
     {
       "id": "airtable-z4",
-      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "name": "Phase 4 \u00b7 3-Tier Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -105,7 +105,7 @@
     },
     {
       "id": "airtable-cfg",
-      "name": "00 · Configure Brand & Connector",
+      "name": "00 \u00b7 Configure Brand & Connector",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -163,7 +163,7 @@
     },
     {
       "id": "airtable-quote",
-      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "name": "01 \u00b7 Binding Pre-Flight Quote ($0)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -200,7 +200,7 @@
     },
     {
       "id": "airtable-scan",
-      "name": "02 · Run 3-Channel MAP Scan",
+      "name": "02 \u00b7 Run 3-Channel MAP Scan",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -227,13 +227,13 @@
             },
             {
               "name": "Idempotency-Key",
-              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+              "value": "={{ $('00 \u00b7 Configure Brand & Connector').item.json.logical_idempotency_key }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 \u00b7 Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 \u00b7 Configure Brand & Connector').item.json.brand_id, asin: $('00 \u00b7 Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 \u00b7 Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
         "options": {
           "timeout": 30000
         }
@@ -241,7 +241,7 @@
     },
     {
       "id": "airtable-sw",
-      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "name": "03 \u00b7 4-Way Verdict & Coverage Switch",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
@@ -354,12 +354,12 @@
         190
       ],
       "parameters": {
-        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nreturn (rows.length ? rows : [{ seller_id: \"NONE\", seller_label: \"All Clear\", marketplace: \"all\", effective_price_cents: Math.round(cfg.map_floor_usd * 100) }]).map((r) => ({\n  json: {\n    connector: \"airtable\",\n    base_id: cfg.airtable_base_id,\n    table: cfg.airtable_table_name,\n    fields: {\n      \"Upsert Key\": `${scan.snapshot_id ?? \"demo\"}::${r.seller_id ?? r.seller_label}`,\n      \"Observed UTC\": scan.observed_at_utc,\n      \"Brand ID\": cfg.brand_id,\n      \"ASIN\": cfg.asin,\n      \"Verdict\": scan.verdict,\n      \"Marketplace\": r.marketplace,\n      \"Permanent Seller ID\": r.seller_id ?? \"unlisted\",\n      \"Storefront Label\": r.seller_label ?? \"Unknown\",\n      \"Advertised Price ($)\": Number(((r.effective_price_cents ?? 0) / 100).toFixed(2)),\n      \"MAP Floor ($)\": Number(cfg.map_floor_usd),\n      \"Needs Review Count\": scan.counts?.needs_review ?? 0,\n      \"Filtered False Alarms\": scan.counts?.excluded ?? 0,\n      \"SHA-256 Receipt Seal\": scan.evidence_sha256,\n      \"Verify Offline\": \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\"\n    }\n  }\n}));"
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 \u00b7 Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nreturn (rows.length ? rows : [{ seller_id: \"NONE\", seller_label: \"All Clear\", marketplace: \"all\", effective_price_cents: Math.round(cfg.map_floor_usd * 100) }]).map((r) => ({\n  json: {\n    connector: \"airtable\",\n    base_id: cfg.airtable_base_id,\n    table: cfg.airtable_table_name,\n    fields: {\n      \"Upsert Key\": `${scan.snapshot_id ?? \"demo\"}::${r.seller_id ?? r.seller_label}`,\n      \"Observed UTC\": scan.observed_at_utc,\n      \"Brand ID\": cfg.brand_id,\n      \"ASIN\": cfg.asin,\n      \"Verdict\": scan.verdict,\n      \"Marketplace\": r.marketplace,\n      \"Permanent Seller ID\": r.seller_id ?? \"unlisted\",\n      \"Storefront Label\": r.seller_label ?? \"Unknown\",\n      \"Advertised Price ($)\": Number(((r.effective_price_cents ?? 0) / 100).toFixed(2)),\n      \"MAP Floor ($)\": Number(cfg.map_floor_usd),\n      \"Needs Review Count\": scan.counts?.needs_review ?? 0,\n      \"Filtered False Alarms\": scan.counts?.excluded ?? 0,\n      \"SHA-256 Receipt Seal\": scan.evidence_sha256,\n      \"Verify Offline\": \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\"\n    }\n  }\n}));"
       }
     },
     {
       "id": "airtable-err",
-      "name": "Safety Net · Capture Error ($0)",
+      "name": "Safety Net \u00b7 Capture Error ($0)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -367,7 +367,7 @@
         480
       ],
       "parameters": {
-        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-07-airtable-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+        "jsCode": "// 3-Tier Error Audit Safety Net \u2014 never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-07-airtable-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
       }
     }
   ],
@@ -376,61 +376,61 @@
       "main": [
         [
           {
-            "node": "00 · Configure Brand & Connector",
+            "node": "00 \u00b7 Configure Brand & Connector",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00 · Configure Brand & Connector": {
+    "00 \u00b7 Configure Brand & Connector": {
       "main": [
         [
           {
-            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "node": "01 \u00b7 Binding Pre-Flight Quote ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "01 · Binding Pre-Flight Quote ($0)": {
+    "01 \u00b7 Binding Pre-Flight Quote ($0)": {
       "main": [
         [
           {
-            "node": "02 · Run 3-Channel MAP Scan",
+            "node": "02 \u00b7 Run 3-Channel MAP Scan",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "02 · Run 3-Channel MAP Scan": {
+    "02 \u00b7 Run 3-Channel MAP Scan": {
       "main": [
         [
           {
-            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "node": "03 \u00b7 4-Way Verdict & Coverage Switch",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "03 · 4-Way Verdict & Coverage Switch": {
+    "03 \u00b7 4-Way Verdict & Coverage Switch": {
       "main": [
         [
           {
@@ -455,7 +455,7 @@
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }

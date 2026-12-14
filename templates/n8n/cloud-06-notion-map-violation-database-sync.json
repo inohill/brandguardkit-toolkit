@@ -1,5 +1,5 @@
 {
-  "name": "BrandGuardKit Cloud 06 — Notion MAP Violation & Strike Database Sync",
+  "name": "BrandGuardKit Cloud 06 \u2014 Notion MAP Violation & Strike Database Sync",
   "active": false,
   "settings": {
     "executionOrder": "v1"
@@ -9,7 +9,7 @@
     "brandguardkitTrack": "cloud_connector_variant",
     "connectorTarget": "Notion",
     "brandguardkitSpecVersion": "1.3",
-    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+    "legalBoundary": "Evidence Export & Human Review ONLY \u2014 zero automated seller messaging or legal notices."
   },
   "nodes": [
     {
@@ -22,7 +22,7 @@
         -240
       ],
       "parameters": {
-        "content": "![Notion MAP Violations Database](https://brandguardkit.knovalabs.com/covers/map-violation-evidence-pack-for-counsel.jpg#full-width)\n\n## Keep Verified MAP Proof Inside the Notion Hub Your Client Already Opens\n\n### How it works\nWrite confirmed New-condition breaks straight into Notion with ASIN, permanent Seller ID, price gap, filtered false alarms, and a SHA-256 receipt link. Clean weeks stay quiet so your database stays useful.\n\n### Setup ($0.00 Sandbox)\n1. Leave `demo: true` on in node **00** and click **Test Workflow** to run live at **$0.00** (no API key needed).\n2. Ready for your own ASINs? Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at https://brandguardkit.knovalabs.com/billing.\n3. **Strict scope:** Evidence-export only. Never emails dealers, drafts legal letters, or fakes an All Clear on blocked captures.\n\n_Built by BrandGuardKit · KnovaLabs · https://brandguardkit.knovalabs.com/templates_",
+        "content": "![Notion MAP Violations Database](https://brandguardkit.knovalabs.com/covers/map-violation-evidence-pack-for-counsel.jpg#full-width)\n\n## BrandGuardKit 06: Notion Client Hub MAP Sync\n\n### How it works\nPut clean MAP proof inside the Notion hub your clients already open. Logs only confirmed unauthorized breaks with permanent Seller IDs, blocked false-alarm counts, and offline-verifiable receipt links.\n\n### Setup ($0.00 Sandbox)\n1. Run once in `demo: true` mode ($0.00) to inspect the exact mapped Notion properties.\n2. Share your Notion MAP database with your Notion integration and paste the Database ID into `00 \u00b7 Brand & SKU Config`.\n3. Switch `demo: false` with your BrandGuardKit key to sync weekly checks automatically.\n\n**Scope boundary:** Evidence-export only. Never sends automated dealer warning emails, C&D letters, or IP complaints.",
         "height": 660,
         "width": 340,
         "color": 3
@@ -30,7 +30,7 @@
     },
     {
       "id": "notion-z1",
-      "name": "Phase 1 · Input & 1-Box Config",
+      "name": "Phase 1 \u00b7 Input & 1-Box Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "notion-z2",
-      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "name": "Phase 2 \u00b7 Deterministic 3-Channel Engine",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -54,7 +54,7 @@
         40
       ],
       "parameters": {
-        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) \u2014 zero double-billing on restarts.",
         "height": 340,
         "width": 620,
         "color": 5
@@ -62,7 +62,7 @@
     },
     {
       "id": "notion-z3",
-      "name": "Phase 3 · Notion Database Sync",
+      "name": "Phase 3 \u00b7 Notion Database Sync",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -78,7 +78,7 @@
     },
     {
       "id": "notion-z4",
-      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "name": "Phase 4 \u00b7 3-Tier Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -105,7 +105,7 @@
     },
     {
       "id": "notion-cfg",
-      "name": "00 · Configure Brand & Connector",
+      "name": "00 \u00b7 Configure Brand & Connector",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -157,7 +157,7 @@
     },
     {
       "id": "notion-quote",
-      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "name": "01 \u00b7 Binding Pre-Flight Quote ($0)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -194,7 +194,7 @@
     },
     {
       "id": "notion-scan",
-      "name": "02 · Run 3-Channel MAP Scan",
+      "name": "02 \u00b7 Run 3-Channel MAP Scan",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -221,13 +221,13 @@
             },
             {
               "name": "Idempotency-Key",
-              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+              "value": "={{ $('00 \u00b7 Configure Brand & Connector').item.json.logical_idempotency_key }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 \u00b7 Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 \u00b7 Configure Brand & Connector').item.json.brand_id, asin: $('00 \u00b7 Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 \u00b7 Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
         "options": {
           "timeout": 30000
         }
@@ -235,7 +235,7 @@
     },
     {
       "id": "notion-sw",
-      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "name": "03 \u00b7 4-Way Verdict & Coverage Switch",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
@@ -348,12 +348,12 @@
         190
       ],
       "parameters": {
-        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nconst verifierUrl = \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\";\nif (!rows.length) {\n  return [{ json: { connector: \"notion\", status: scan.verdict, message: \"No confirmed New violations to log.\", filtered_noise: scan.counts?.excluded ?? 0, evidence_sha256: scan.evidence_sha256 } }];\n}\nreturn rows.map((r) => ({\n  json: {\n    connector: \"notion\",\n    parent: { database_id: cfg.notion_database_id },\n    properties: {\n      Name: { title: [{ text: { content: `${cfg.asin} · ${r.seller_label ?? \"Unknown Seller\"} (${r.marketplace})` } }] },\n      \"Permanent Seller ID\": { rich_text: [{ text: { content: String(r.seller_id ?? \"unknown\") } }] },\n      Channel: { select: { name: String(r.marketplace ?? \"unknown\") } },\n      \"Advertised USD\": { number: Number(((r.effective_price_cents ?? 0) / 100).toFixed(2)) },\n      \"MAP Floor USD\": { number: Number(cfg.map_floor_usd) },\n      \"Filtered Noise Count\": { number: Number(scan.counts?.excluded ?? 0) },\n      \"SHA-256 Seal\": { rich_text: [{ text: { content: String(scan.evidence_sha256 ?? \"\") } }] },\n      \"Offline Verifier\": { url: verifierUrl },\n      \"Observed UTC\": { date: { start: String(scan.observed_at_utc ?? new Date().toISOString()) } }\n    }\n  }\n}));"
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 \u00b7 Configure Brand & Connector').item.json;\nconst rows = scan.flagged_comparable ?? [];\nconst verifierUrl = \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\";\nif (!rows.length) {\n  return [{ json: { connector: \"notion\", status: scan.verdict, message: \"No confirmed New violations to log.\", filtered_noise: scan.counts?.excluded ?? 0, evidence_sha256: scan.evidence_sha256 } }];\n}\nreturn rows.map((r) => ({\n  json: {\n    connector: \"notion\",\n    parent: { database_id: cfg.notion_database_id },\n    properties: {\n      Name: { title: [{ text: { content: `${cfg.asin} \u00b7 ${r.seller_label ?? \"Unknown Seller\"} (${r.marketplace})` } }] },\n      \"Permanent Seller ID\": { rich_text: [{ text: { content: String(r.seller_id ?? \"unknown\") } }] },\n      Channel: { select: { name: String(r.marketplace ?? \"unknown\") } },\n      \"Advertised USD\": { number: Number(((r.effective_price_cents ?? 0) / 100).toFixed(2)) },\n      \"MAP Floor USD\": { number: Number(cfg.map_floor_usd) },\n      \"Filtered Noise Count\": { number: Number(scan.counts?.excluded ?? 0) },\n      \"SHA-256 Seal\": { rich_text: [{ text: { content: String(scan.evidence_sha256 ?? \"\") } }] },\n      \"Offline Verifier\": { url: verifierUrl },\n      \"Observed UTC\": { date: { start: String(scan.observed_at_utc ?? new Date().toISOString()) } }\n    }\n  }\n}));"
       }
     },
     {
       "id": "notion-err",
-      "name": "Safety Net · Capture Error ($0)",
+      "name": "Safety Net \u00b7 Capture Error ($0)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -361,7 +361,7 @@
         480
       ],
       "parameters": {
-        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-06-notion-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+        "jsCode": "// 3-Tier Error Audit Safety Net \u2014 never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-06-notion-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
       }
     }
   ],
@@ -370,61 +370,61 @@
       "main": [
         [
           {
-            "node": "00 · Configure Brand & Connector",
+            "node": "00 \u00b7 Configure Brand & Connector",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00 · Configure Brand & Connector": {
+    "00 \u00b7 Configure Brand & Connector": {
       "main": [
         [
           {
-            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "node": "01 \u00b7 Binding Pre-Flight Quote ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "01 · Binding Pre-Flight Quote ($0)": {
+    "01 \u00b7 Binding Pre-Flight Quote ($0)": {
       "main": [
         [
           {
-            "node": "02 · Run 3-Channel MAP Scan",
+            "node": "02 \u00b7 Run 3-Channel MAP Scan",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "02 · Run 3-Channel MAP Scan": {
+    "02 \u00b7 Run 3-Channel MAP Scan": {
       "main": [
         [
           {
-            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "node": "03 \u00b7 4-Way Verdict & Coverage Switch",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "03 · 4-Way Verdict & Coverage Switch": {
+    "03 \u00b7 4-Way Verdict & Coverage Switch": {
       "main": [
         [
           {
@@ -449,7 +449,7 @@
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }

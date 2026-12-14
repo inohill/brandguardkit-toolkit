@@ -1,5 +1,5 @@
 {
-  "name": "BrandGuardKit Cloud 08 — Microsoft Teams Adaptive Card MAP Brief",
+  "name": "BrandGuardKit Cloud 08 \u2014 Microsoft Teams Adaptive Card MAP Brief",
   "active": false,
   "settings": {
     "executionOrder": "v1"
@@ -9,7 +9,7 @@
     "brandguardkitTrack": "cloud_connector_variant",
     "connectorTarget": "Microsoft Teams",
     "brandguardkitSpecVersion": "1.3",
-    "legalBoundary": "Evidence Export & Human Review ONLY — zero automated seller messaging or legal notices."
+    "legalBoundary": "Evidence Export & Human Review ONLY \u2014 zero automated seller messaging or legal notices."
   },
   "nodes": [
     {
@@ -22,7 +22,7 @@
         -240
       ],
       "parameters": {
-        "content": "![Microsoft Teams MAP Brief Card](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## Drop a 10-Second Monday MAP Card Straight Into Microsoft Teams\n\n### How it works\nBuilt for wholesale CPG teams that live in Teams. Posts one scannable Adaptive Card v1.5 showing confirmed breaks, false alarms blocked, and a 1-click button to verify the SHA-256 receipt offline.\n\n### Setup ($0.00 Sandbox)\n1. Leave `demo: true` on in node **00** and click **Test Workflow** to run live at **$0.00** (no API key needed).\n2. Ready for your own ASINs? Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at https://brandguardkit.knovalabs.com/billing.\n3. **Strict scope:** Evidence-export only. Never emails dealers, drafts legal letters, or fakes an All Clear on blocked captures.\n\n_Built by BrandGuardKit · KnovaLabs · https://brandguardkit.knovalabs.com/templates_",
+        "content": "![Microsoft Teams MAP Brief Card](https://brandguardkit.knovalabs.com/covers/off-amazon-map-leaks-amazon-buy-box-suppression.jpg#full-width)\n\n## BrandGuardKit 08: Microsoft Teams Monday MAP Brief\n\n### How it works\nDrop a 10-second Monday MAP brief right into Microsoft Teams. Shows confirmed breaks beside blocked false alarms with 1-click links to the white-label brief and offline receipt verifier.\n\n### Setup ($0.00 Sandbox)\n1. Run once in `demo: true` mode ($0.00) to preview the formatted Teams card payload.\n2. Paste your Teams Channel Workflow Webhook URL into `00 \u00b7 Brand & SKU Config`.\n3. Switch `demo: false` with your BrandGuardKit key to post live Monday cards.\n\n**Scope boundary:** Evidence-export only. Never sends automated dealer warning emails, C&D letters, or IP complaints.",
         "height": 660,
         "width": 340,
         "color": 3
@@ -30,7 +30,7 @@
     },
     {
       "id": "teams-z1",
-      "name": "Phase 1 · Input & 1-Box Config",
+      "name": "Phase 1 \u00b7 Input & 1-Box Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -46,7 +46,7 @@
     },
     {
       "id": "teams-z2",
-      "name": "Phase 2 · Deterministic 3-Channel Engine",
+      "name": "Phase 2 \u00b7 Deterministic 3-Channel Engine",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -54,7 +54,7 @@
         40
       ],
       "parameters": {
-        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) — zero double-billing on restarts.",
+        "content": "### 2. Quote -> Scan (3-Lane Noise Gate)\nLogical weekly key (`yyyy-WW`) \u2014 zero double-billing on restarts.",
         "height": 340,
         "width": 620,
         "color": 5
@@ -62,7 +62,7 @@
     },
     {
       "id": "teams-z3",
-      "name": "Phase 3 · MS Teams Adaptive Card",
+      "name": "Phase 3 \u00b7 MS Teams Adaptive Card",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -78,7 +78,7 @@
     },
     {
       "id": "teams-z4",
-      "name": "Phase 4 · 3-Tier Error Safety Net",
+      "name": "Phase 4 \u00b7 3-Tier Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -105,7 +105,7 @@
     },
     {
       "id": "teams-cfg",
-      "name": "00 · Configure Brand & Connector",
+      "name": "00 \u00b7 Configure Brand & Connector",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -157,7 +157,7 @@
     },
     {
       "id": "teams-quote",
-      "name": "01 · Binding Pre-Flight Quote ($0)",
+      "name": "01 \u00b7 Binding Pre-Flight Quote ($0)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -194,7 +194,7 @@
     },
     {
       "id": "teams-scan",
-      "name": "02 · Run 3-Channel MAP Scan",
+      "name": "02 \u00b7 Run 3-Channel MAP Scan",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -221,13 +221,13 @@
             },
             {
               "name": "Idempotency-Key",
-              "value": "={{ $('00 · Configure Brand & Connector').item.json.logical_idempotency_key }}"
+              "value": "={{ $('00 \u00b7 Configure Brand & Connector').item.json.logical_idempotency_key }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 · Configure Brand & Connector').item.json.brand_id, asin: $('00 · Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 · Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 \u00b7 Configure Brand & Connector').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required ?? 0, format: 'json', view: 'summary', max_items: 20, input: { brand_id: $('00 \u00b7 Configure Brand & Connector').item.json.brand_id, asin: $('00 \u00b7 Configure Brand & Connector').item.json.asin, map_floor_cents: Math.round(Number($('00 \u00b7 Configure Brand & Connector').item.json.map_floor_usd) * 100), currency: 'USD', market: 'US', advertised_price_basis: 'item_price_only', channels: ['amazon_us','walmart_us','google_shopping_us'], freshness_max_age_sec: 0, required_tokens: ['E310'], forbidden_tokens: ['30 oz','Refurbished'], allowlist: { amazon_seller_ids: ['ATVPDKIKX0DER'], walmart_seller_ids: ['walmart_com'], authorized_domains: ['brandguardkit.com'], allowlist_complete: true, effective_at_utc: '2026-12-01T00:00:00Z' }, promo_windows: [], demo_fixture_wave: 1 } }) }}",
         "options": {
           "timeout": 30000
         }
@@ -235,7 +235,7 @@
     },
     {
       "id": "teams-sw",
-      "name": "03 · 4-Way Verdict & Coverage Switch",
+      "name": "03 \u00b7 4-Way Verdict & Coverage Switch",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
@@ -348,12 +348,12 @@
         190
       ],
       "parameters": {
-        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 · Configure Brand & Connector').item.json;\nconst violations = (scan.flagged_comparable ?? []).map((v) => ({\n  title: `${v.marketplace} · ${v.seller_label ?? \"Unknown\"} (${v.seller_id ?? \"id_n/a\"})`,\n  value: `$${((v.effective_price_cents ?? 0) / 100).toFixed(2)} (Floor $${Number(cfg.map_floor_usd).toFixed(2)})`\n}));\nreturn [{\n  json: {\n    connector: \"microsoft_teams\",\n    webhook_url: cfg.teams_workflow_webhook_url,\n    type: \"message\",\n    attachments: [{\n      contentType: \"application/vnd.microsoft.card.adaptive\",\n      content: {\n        $schema: \"http://adaptivecards.io/schemas/adaptive-card.json\",\n        type: \"AdaptiveCard\",\n        version: \"1.5\",\n        body: [\n          { type: \"TextBlock\", size: \"Medium\", weight: \"Bolder\", text: `MAP Audit Brief · ${cfg.asin} (${scan.verdict})` },\n          { type: \"TextBlock\", isSubtle: true, wrap: true, text: `Confirmed: ${scan.counts?.flagged_comparable ?? 0} · Needs Review: ${scan.counts?.needs_review ?? 0} · False Alarms Filtered: ${scan.counts?.excluded ?? 0}` },\n          ...(violations.length ? [{ type: \"FactSet\", facts: violations }] : []),\n          { type: \"TextBlock\", size: \"Small\", fontType: \"Monospace\", wrap: true, text: `SHA-256: ${scan.evidence_sha256 ?? \"\"}` }\n        ],\n        actions: [\n          { type: \"Action.OpenUrl\", title: \"Verify SHA-256 Seal Offline\", url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\" }\n        ]\n      }\n    }]\n  }\n}];"
+        "jsCode": "const scan = $input.first()?.json ?? {};\nconst cfg = $('00 \u00b7 Configure Brand & Connector').item.json;\nconst violations = (scan.flagged_comparable ?? []).map((v) => ({\n  title: `${v.marketplace} \u00b7 ${v.seller_label ?? \"Unknown\"} (${v.seller_id ?? \"id_n/a\"})`,\n  value: `$${((v.effective_price_cents ?? 0) / 100).toFixed(2)} (Floor $${Number(cfg.map_floor_usd).toFixed(2)})`\n}));\nreturn [{\n  json: {\n    connector: \"microsoft_teams\",\n    webhook_url: cfg.teams_workflow_webhook_url,\n    type: \"message\",\n    attachments: [{\n      contentType: \"application/vnd.microsoft.card.adaptive\",\n      content: {\n        $schema: \"http://adaptivecards.io/schemas/adaptive-card.json\",\n        type: \"AdaptiveCard\",\n        version: \"1.5\",\n        body: [\n          { type: \"TextBlock\", size: \"Medium\", weight: \"Bolder\", text: `MAP Audit Brief \u00b7 ${cfg.asin} (${scan.verdict})` },\n          { type: \"TextBlock\", isSubtle: true, wrap: true, text: `Confirmed: ${scan.counts?.flagged_comparable ?? 0} \u00b7 Needs Review: ${scan.counts?.needs_review ?? 0} \u00b7 False Alarms Filtered: ${scan.counts?.excluded ?? 0}` },\n          ...(violations.length ? [{ type: \"FactSet\", facts: violations }] : []),\n          { type: \"TextBlock\", size: \"Small\", fontType: \"Monospace\", wrap: true, text: `SHA-256: ${scan.evidence_sha256 ?? \"\"}` }\n        ],\n        actions: [\n          { type: \"Action.OpenUrl\", title: \"Verify SHA-256 Seal Offline\", url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\" }\n        ]\n      }\n    }]\n  }\n}];"
       }
     },
     {
       "id": "teams-err",
-      "name": "Safety Net · Capture Error ($0)",
+      "name": "Safety Net \u00b7 Capture Error ($0)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -361,7 +361,7 @@
         480
       ],
       "parameters": {
-        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-08-teams-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+        "jsCode": "// 3-Tier Error Audit Safety Net \u2014 never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-08-teams-v1\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
       }
     }
   ],
@@ -370,61 +370,61 @@
       "main": [
         [
           {
-            "node": "00 · Configure Brand & Connector",
+            "node": "00 \u00b7 Configure Brand & Connector",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00 · Configure Brand & Connector": {
+    "00 \u00b7 Configure Brand & Connector": {
       "main": [
         [
           {
-            "node": "01 · Binding Pre-Flight Quote ($0)",
+            "node": "01 \u00b7 Binding Pre-Flight Quote ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "01 · Binding Pre-Flight Quote ($0)": {
+    "01 \u00b7 Binding Pre-Flight Quote ($0)": {
       "main": [
         [
           {
-            "node": "02 · Run 3-Channel MAP Scan",
+            "node": "02 \u00b7 Run 3-Channel MAP Scan",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "02 · Run 3-Channel MAP Scan": {
+    "02 \u00b7 Run 3-Channel MAP Scan": {
       "main": [
         [
           {
-            "node": "03 · 4-Way Verdict & Coverage Switch",
+            "node": "03 \u00b7 4-Way Verdict & Coverage Switch",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "03 · 4-Way Verdict & Coverage Switch": {
+    "03 \u00b7 4-Way Verdict & Coverage Switch": {
       "main": [
         [
           {
@@ -449,7 +449,7 @@
         ],
         [
           {
-            "node": "Safety Net · Capture Error ($0)",
+            "node": "Safety Net \u00b7 Capture Error ($0)",
             "type": "main",
             "index": 0
           }

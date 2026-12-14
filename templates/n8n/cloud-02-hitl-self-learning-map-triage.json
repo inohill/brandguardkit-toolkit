@@ -1,5 +1,5 @@
 {
-  "name": "BrandGuardKit Cloud 02 — Self-Learning HITL MAP Triage (Slack Block Kit + Allowlist Patch)",
+  "name": "BrandGuardKit Cloud 02 \u2014 Self-Learning HITL MAP Triage (Slack Block Kit + Allowlist Patch)",
   "active": false,
   "settings": {
     "executionOrder": "v1"
@@ -8,12 +8,12 @@
     "templateCredsSetupCompleted": true,
     "brandguardkitTrack": "cloud_builtin",
     "brandguardkitSpecVersion": "1.3",
-    "legalBoundary": "Human-in-the-Loop Triage ONLY — never auto-emails sellers or guesses prices."
+    "legalBoundary": "Human-in-the-Loop Triage ONLY \u2014 never auto-emails sellers or guesses prices."
   },
   "nodes": [
     {
       "id": "st-master",
-      "name": "Overview — Self-Learning HITL MAP Triage",
+      "name": "Overview \u2014 Self-Learning HITL MAP Triage",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -21,7 +21,7 @@
         40
       ],
       "parameters": {
-        "content": "![Slack MAP Approval Gate](https://brandguardkit.knovalabs.com/covers/stop-map-monitoring-false-positives.jpg#full-width)\n\n## Slack Approval Gate: Stop Accusing Loyal Dealers by Mistake\n\n### How it works\nClear New-condition MAP breaks move straight into your brief. Anything borderline pauses in private Slack for a 5-second human click (Approve Dealer or Escalate), so a loyal wholesale partner never gets accused over a Used return.\n\n### Setup ($0.00 Sandbox)\n1. Leave `demo: true` on in node **00** and click **Test Workflow** to run live at **$0.00** (no API key needed).\n2. Ready for your own ASINs? Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at https://brandguardkit.knovalabs.com/billing.\n3. **Strict scope:** Evidence-export only. Never emails dealers, drafts legal letters, or fakes an All Clear on blocked captures.\n\n_Built by BrandGuardKit · KnovaLabs · https://brandguardkit.knovalabs.com/templates_",
+        "content": "![Slack MAP Approval Gate](https://brandguardkit.knovalabs.com/covers/stop-map-monitoring-false-positives.jpg#full-width)\n\n## BrandGuardKit 02: 1-Click Slack MAP Triage Gate\n\n### How it works\nStop apologizing to loyal dealers over false MAP alarms. Confirmed unauthorized breaks move straight to your client brief while borderline offers pause privately in `#ops-triage` for a 5-second human click. Blocked checks alert ops instead of faking an All Clear.\n\n### Setup ($0.00 Sandbox)\n1. Click **Test Workflow** in `demo: true` mode ($0.00) to watch confirmed breaks, held items, and filtered noise separate cleanly.\n2. Connect your Slack credential on the Send & Wait node and pick your private `#ops-triage` channel.\n3. Set `demo: false` with your BrandGuardKit key and enable your weekly schedule.\n\n**Scope boundary:** Evidence-export only. Never sends automated dealer warning emails, C&D letters, or IP complaints.",
         "height": 660,
         "width": 480,
         "color": 3
@@ -29,7 +29,7 @@
     },
     {
       "id": "st-z1",
-      "name": "Phase 1 · Schedule & Policy Config",
+      "name": "Phase 1 \u00b7 Schedule & Policy Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -37,7 +37,7 @@
         40
       ],
       "parameters": {
-        "content": "### 1. Trigger & Config\nSwitch `demo_mode` to `false` in **00 · Brand & SKU Config** when moving from $0 sandbox to scheduled Monday runs.",
+        "content": "### 1. Trigger & Config\nSwitch `demo_mode` to `false` in **00 \u00b7 Brand & SKU Config** when moving from $0 sandbox to scheduled Monday runs.",
         "height": 400,
         "width": 560,
         "color": 4
@@ -45,7 +45,7 @@
     },
     {
       "id": "st-z2",
-      "name": "Phase 2 · 3-Lane Engine + Free Dossier",
+      "name": "Phase 2 \u00b7 3-Lane Engine + Free Dossier",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -61,7 +61,7 @@
     },
     {
       "id": "st-z3",
-      "name": "Phase 3 · 3-Lane Split, Slack Block Kit & Self-Learning Patch",
+      "name": "Phase 3 \u00b7 3-Lane Split, Slack Block Kit & Self-Learning Patch",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -77,7 +77,7 @@
     },
     {
       "id": "st-z4",
-      "name": "Phase 4 · Error Safety Net",
+      "name": "Phase 4 \u00b7 Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -128,7 +128,7 @@
     },
     {
       "id": "c2-cfg",
-      "name": "00 · Brand & SKU Config",
+      "name": "00 \u00b7 Brand & SKU Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -236,17 +236,17 @@
             },
             {
               "name": "Idempotency-Key",
-              "value": "={{ $('00 · Brand & SKU Config').item.json.logical_idempotency_key }}"
+              "value": "={{ $('00 \u00b7 Brand & SKU Config').item.json.logical_idempotency_key }}"
             },
             {
               "name": "X-BG-Demo-Session",
-              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+              "value": "={{ $('00 \u00b7 Brand & SKU Config').item.json.demo_session_id }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 25, input: $('00 · Brand & SKU Config').item.json.scan_input }) }}",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 \u00b7 Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 25, input: $('00 \u00b7 Brand & SKU Config').item.json.scan_input }) }}",
         "options": {
           "timeout": 30000
         }
@@ -267,7 +267,7 @@
       "onError": "continueErrorOutput",
       "parameters": {
         "method": "GET",
-        "url": "={{ 'https://brandguardkit.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?format=json&demo=' + ($('00 · Brand & SKU Config').item.json.demo_mode ? 'true' : 'false') }}",
+        "url": "={{ 'https://brandguardkit.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?format=json&demo=' + ($('00 \u00b7 Brand & SKU Config').item.json.demo_mode ? 'true' : 'false') }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -277,7 +277,7 @@
             },
             {
               "name": "X-BG-Demo-Session",
-              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+              "value": "={{ $('00 \u00b7 Brand & SKU Config').item.json.demo_session_id }}"
             }
           ]
         },
@@ -340,7 +340,7 @@
         320
       ],
       "parameters": {
-        "jsCode": "const ev = $input.first().json;\nconst cfg = $(\"00 · Brand & SKU Config\").item.json;\nconst d = ev.dossier ?? {};\nconst review = d.needs_review_offers ?? [];\nconst confirmed = d.flagged_comparable ?? [];\nconst excluded = d.excluded_audit ?? [];\nconst lines = review.map((o, idx) =>\n  (idx + 1) + \". *\" + (o.seller_label || o.seller_id || \"Unknown Seller\") + \"* (`\" + (o.marketplace || \"amazon_us\") + \"`) at *$\" + (Number(o.effective_price_cents || 0) / 100).toFixed(2) + \"* · Hold reason: `\" + (o.review_reason || o.reason || \"ambiguous_match\") + \"`\"\n).join(\"\\n\");\n\nconst slackText = \"MAP triage needed (\" + cfg.scan_input.asin + \"): \" + review.length + \" ambiguous listing(s) held back so zero authorized dealers are flagged by mistake.\\n\\n\" + lines + \"\\n\\nConfirmed breaks: \" + confirmed.length + \" · False alarms filtered: \" + excluded.length + \" · Seal: \" + String(ev.evidence_sha256 || \"\").slice(0, 24) + \"...\";\n\nconst slackBlocks = [\n  { type: \"header\", text: { type: \"plain_text\", text: \"MAP Triage · \" + cfg.scan_input.asin + \" (\" + review.length + \" held for review)\" } },\n  { type: \"section\", fields: [\n    { type: \"mrkdwn\", text: \"*Confirmed breaks:*\\n\" + confirmed.length },\n    { type: \"mrkdwn\", text: \"*False alarms filtered:*\\n\" + excluded.length }\n  ]},\n  { type: \"section\", text: { type: \"mrkdwn\", text: \"*Held for human verification:*\\n\" + (lines || \"None\") } },\n  { type: \"context\", elements: [{ type: \"mrkdwn\", text: \"Snapshot `\" + ev.snapshot_id + \"` · <https://brandguardkit.knovalabs.com/tools/map-evidence-verifier|Verify SHA-256 offline>\" }] }\n];\n\nreturn [{\n  json: {\n    lane: \"NEEDS_HUMAN_REVIEW\",\n    snapshot_id: ev.snapshot_id,\n    needs_review_count: review.length,\n    candidate_sellers: review.map((o) => ({ marketplace: o.marketplace, seller_id: o.seller_id || o.seller_label })),\n    slack_prompt: slackText,\n    slack_blocks: slackBlocks\n  }\n}];"
+        "jsCode": "const ev = $input.first().json;\nconst cfg = $(\"00 \u00b7 Brand & SKU Config\").item.json;\nconst d = ev.dossier ?? {};\nconst review = d.needs_review_offers ?? [];\nconst confirmed = d.flagged_comparable ?? [];\nconst excluded = d.excluded_audit ?? [];\nconst lines = review.map((o, idx) =>\n  (idx + 1) + \". *\" + (o.seller_label || o.seller_id || \"Unknown Seller\") + \"* (`\" + (o.marketplace || \"amazon_us\") + \"`) at *$\" + (Number(o.effective_price_cents || 0) / 100).toFixed(2) + \"* \u00b7 Hold reason: `\" + (o.review_reason || o.reason || \"ambiguous_match\") + \"`\"\n).join(\"\\n\");\n\nconst slackText = \"MAP triage needed (\" + cfg.scan_input.asin + \"): \" + review.length + \" ambiguous listing(s) held back so zero authorized dealers are flagged by mistake.\\n\\n\" + lines + \"\\n\\nConfirmed breaks: \" + confirmed.length + \" \u00b7 False alarms filtered: \" + excluded.length + \" \u00b7 Seal: \" + String(ev.evidence_sha256 || \"\").slice(0, 24) + \"...\";\n\nconst slackBlocks = [\n  { type: \"header\", text: { type: \"plain_text\", text: \"MAP Triage \u00b7 \" + cfg.scan_input.asin + \" (\" + review.length + \" held for review)\" } },\n  { type: \"section\", fields: [\n    { type: \"mrkdwn\", text: \"*Confirmed breaks:*\\n\" + confirmed.length },\n    { type: \"mrkdwn\", text: \"*False alarms filtered:*\\n\" + excluded.length }\n  ]},\n  { type: \"section\", text: { type: \"mrkdwn\", text: \"*Held for human verification:*\\n\" + (lines || \"None\") } },\n  { type: \"context\", elements: [{ type: \"mrkdwn\", text: \"Snapshot `\" + ev.snapshot_id + \"` \u00b7 <https://brandguardkit.knovalabs.com/tools/map-evidence-verifier|Verify SHA-256 offline>\" }] }\n];\n\nreturn [{\n  json: {\n    lane: \"NEEDS_HUMAN_REVIEW\",\n    snapshot_id: ev.snapshot_id,\n    needs_review_count: review.length,\n    candidate_sellers: review.map((o) => ({ marketplace: o.marketplace, seller_id: o.seller_id || o.seller_label })),\n    slack_prompt: slackText,\n    slack_blocks: slackBlocks\n  }\n}];"
       }
     },
     {
@@ -382,7 +382,7 @@
         320
       ],
       "parameters": {
-        "jsCode": "// Converts 1-click Slack approval into a deterministic allowlist patch for Data Tables / Config\nconst prev = $('Build Slack Block Kit Triage Card').item.json;\nconst decision = $input.first()?.json?.data?.approved ?? null;\nconst amazonAdd = (prev.candidate_sellers ?? []).filter((s) => s.marketplace === 'amazon_us' && s.seller_id).map((s) => s.seller_id);\nconst walmartAdd = (prev.candidate_sellers ?? []).filter((s) => s.marketplace === 'walmart_us' && s.seller_id).map((s) => s.seller_id);\nreturn [{\n  json: {\n    decision: decision === true ? \"APPROVED_AUTHORIZED_DEALER\" : decision === false ? \"ESCALATED_TO_COUNSEL_PACK\" : \"DEMO_PREVIEW_READY\",\n    allowlist_patch: {\n      add_amazon_seller_ids: amazonAdd,\n      add_walmart_seller_ids: walmartAdd,\n      applied_from_snapshot: prev.snapshot_id\n    },\n    instruction: \"Upsert allowlist_patch into your n8n Data Table or 00 · Brand & SKU Config so these dealers are never flagged again.\"\n  }\n}];"
+        "jsCode": "// Converts 1-click Slack approval into a deterministic allowlist patch for Data Tables / Config\nconst prev = $('Build Slack Block Kit Triage Card').item.json;\nconst decision = $input.first()?.json?.data?.approved ?? null;\nconst amazonAdd = (prev.candidate_sellers ?? []).filter((s) => s.marketplace === 'amazon_us' && s.seller_id).map((s) => s.seller_id);\nconst walmartAdd = (prev.candidate_sellers ?? []).filter((s) => s.marketplace === 'walmart_us' && s.seller_id).map((s) => s.seller_id);\nreturn [{\n  json: {\n    decision: decision === true ? \"APPROVED_AUTHORIZED_DEALER\" : decision === false ? \"ESCALATED_TO_COUNSEL_PACK\" : \"DEMO_PREVIEW_READY\",\n    allowlist_patch: {\n      add_amazon_seller_ids: amazonAdd,\n      add_walmart_seller_ids: walmartAdd,\n      applied_from_snapshot: prev.snapshot_id\n    },\n    instruction: \"Upsert allowlist_patch into your n8n Data Table or 00 \u00b7 Brand & SKU Config so these dealers are never flagged again.\"\n  }\n}];"
       }
     },
     {
@@ -395,7 +395,7 @@
         540
       ],
       "parameters": {
-        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-02-hitl\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+        "jsCode": "// 3-Tier Error Audit Safety Net \u2014 never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-02-hitl\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
       }
     }
   ],
@@ -404,7 +404,7 @@
       "main": [
         [
           {
-            "node": "00 · Brand & SKU Config",
+            "node": "00 \u00b7 Brand & SKU Config",
             "type": "main",
             "index": 0
           }
@@ -415,14 +415,14 @@
       "main": [
         [
           {
-            "node": "00 · Brand & SKU Config",
+            "node": "00 \u00b7 Brand & SKU Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00 · Brand & SKU Config": {
+    "00 \u00b7 Brand & SKU Config": {
       "main": [
         [
           {

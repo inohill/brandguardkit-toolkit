@@ -1,5 +1,5 @@
 {
-  "name": "BrandGuardKit Cloud 05 — Promo-Safe Executive Digest & Counsel Test-Buy Pack",
+  "name": "BrandGuardKit Cloud 05 \u2014 Promo-Safe Executive Digest & Counsel Test-Buy Pack",
   "active": false,
   "settings": {
     "executionOrder": "v1"
@@ -13,7 +13,7 @@
   "nodes": [
     {
       "id": "st-master",
-      "name": "Overview — Promo-Safe Digest & Counsel Pack",
+      "name": "Overview \u2014 Promo-Safe Digest & Counsel Pack",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -21,7 +21,7 @@
         40
       ],
       "parameters": {
-        "content": "![Promo-Safe Digest and Counsel Pack](https://brandguardkit.knovalabs.com/covers/map-violation-evidence-pack-for-counsel.jpg#full-width)\n\n## Run Prime Day and Holiday Sales Without Flagging Your Own Dealers\n\n### How it works\nSet exact UTC sale dates and promo floors so authorized partners stay green while rogue undercutters still get caught. Exports neutral Test-Buy sheets outside counsel can verify offline with SHA-256.\n\n### Setup ($0.00 Sandbox)\n1. Leave `demo: true` on in node **00** and click **Test Workflow** to run live at **$0.00** (no API key needed).\n2. Ready for your own ASINs? Claim **$1.00 free starter credit** (6 live 3-channel checks, no card) at https://brandguardkit.knovalabs.com/billing.\n3. **Strict scope:** Evidence-export only. Never emails dealers, drafts legal letters, or fakes an All Clear on blocked captures.\n\n_Built by BrandGuardKit · KnovaLabs · https://brandguardkit.knovalabs.com/templates_",
+        "content": "![Promo-Safe Digest and Counsel Pack](https://brandguardkit.knovalabs.com/covers/map-violation-evidence-pack-for-counsel.jpg#full-width)\n\n## BrandGuardKit 05: Promo-Safe Digest & Counsel Pack\n\n### How it works\nRun Prime Day and holiday sales without accusing your best retail partners. Honors exact brand promo dates so loyal dealers stay protected while rogue undercutters land in a neutral, offline-verifiable counsel packet.\n\n### Setup ($0.00 Sandbox)\n1. Add your brand sale dates and approved promo floor inside `00 \u00b7 Brand & SKU Config`.\n2. Click **Test Workflow** in `demo: true` mode ($0.00) to inspect the digest and prefilled Test-Buy records.\n3. Share the offline verifier link (`brandguardkit.knovalabs.com/tools/map-evidence-verifier`) with counsel.\n\n**Scope boundary:** Evidence-export only. Never sends automated dealer warning emails, C&D letters, or IP complaints.",
         "height": 660,
         "width": 480,
         "color": 3
@@ -29,7 +29,7 @@
     },
     {
       "id": "st-z1",
-      "name": "Phase 1 · Scoped Authorized Promo Config",
+      "name": "Phase 1 \u00b7 Scoped Authorized Promo Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -37,7 +37,7 @@
         40
       ],
       "parameters": {
-        "content": "### 1. Authorized Promo Shield\nSet temporary `promo_floor_cents`, `seller_scope: 'authorized_only'`, and exact UTC start/end timestamps in **00 · Brand & SKU Config**.",
+        "content": "### 1. Authorized Promo Shield\nSet temporary `promo_floor_cents`, `seller_scope: 'authorized_only'`, and exact UTC start/end timestamps in **00 \u00b7 Brand & SKU Config**.",
         "height": 380,
         "width": 560,
         "color": 4
@@ -45,7 +45,7 @@
     },
     {
       "id": "st-z2",
-      "name": "Phase 2 · Scan & Free Neutral Records ($0)",
+      "name": "Phase 2 \u00b7 Scan & Free Neutral Records ($0)",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -61,7 +61,7 @@
     },
     {
       "id": "st-z3",
-      "name": "Phase 3 · Counsel Handoff Memo & Offline Verifier",
+      "name": "Phase 3 \u00b7 Counsel Handoff Memo & Offline Verifier",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -77,7 +77,7 @@
     },
     {
       "id": "st-z4",
-      "name": "Phase 4 · Error Safety Net",
+      "name": "Phase 4 \u00b7 Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -104,7 +104,7 @@
     },
     {
       "id": "c5-cfg",
-      "name": "00 · Brand & SKU Config",
+      "name": "00 \u00b7 Brand & SKU Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -212,17 +212,17 @@
             },
             {
               "name": "Idempotency-Key",
-              "value": "={{ $('00 · Brand & SKU Config').item.json.logical_idempotency_key }}"
+              "value": "={{ $('00 \u00b7 Brand & SKU Config').item.json.logical_idempotency_key }}"
             },
             {
               "name": "X-BG-Demo-Session",
-              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+              "value": "={{ $('00 \u00b7 Brand & SKU Config').item.json.demo_session_id }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ demo: $('00 · Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 25, input: $('00 · Brand & SKU Config').item.json.scan_input }) }}",
+        "jsonBody": "={{ JSON.stringify({ demo: $('00 \u00b7 Brand & SKU Config').item.json.demo_mode, quote_id: $json.quote_id, max_credits: $json.credits_required, format: 'json', view: 'summary', max_items: 25, input: $('00 \u00b7 Brand & SKU Config').item.json.scan_input }) }}",
         "options": {
           "timeout": 30000
         }
@@ -243,7 +243,7 @@
       "onError": "continueErrorOutput",
       "parameters": {
         "method": "GET",
-        "url": "={{ 'https://brandguardkit.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?demo=' + ($('00 · Brand & SKU Config').item.json.demo_mode ? 'true' : 'false') + '&bucket=prefilled_test_buy_records&max_items=200&offset=0' }}",
+        "url": "={{ 'https://brandguardkit.knovalabs.com/v1/evidence/' + encodeURIComponent($json.snapshot_id) + '?demo=' + ($('00 \u00b7 Brand & SKU Config').item.json.demo_mode ? 'true' : 'false') + '&bucket=prefilled_test_buy_records&max_items=200&offset=0' }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -253,7 +253,7 @@
             },
             {
               "name": "X-BG-Demo-Session",
-              "value": "={{ $('00 · Brand & SKU Config').item.json.demo_session_id }}"
+              "value": "={{ $('00 \u00b7 Brand & SKU Config').item.json.demo_session_id }}"
             }
           ]
         },
@@ -272,7 +272,7 @@
         220
       ],
       "parameters": {
-        "jsCode": "// Courtroom-Grade Neutral Counsel Handoff Memo + Promo Protection Audit\nconst ev = $input.first().json;\nconst scan = $('Run Promo-Safe 3-Channel Scan').item.json;\nconst cfg = $('00 · Brand & SKU Config').item.json;\nconst records = ev.items ?? [];\nconst promos = cfg.scan_input.promo_windows ?? [];\n\nconst memoMd = [\n  `# Counsel & Brand Ops Neutral Evidence Handoff — ${cfg.scan_input.asin}`,\n  `**Snapshot:** \\`${scan.snapshot_id}\\` | **Standard MAP:** $${(cfg.scan_input.map_floor_cents/100).toFixed(2)} | **Status:** ${scan.verdict ?? scan.status}`,\n  \"\",\n  \"## 1. Authorized Promo Shield Applied (Zero Friendly Fire)\",\n  ...promos.map((p) => `- Window \\`${p.id}\\` (${p.seller_scope}): floor **$${(p.promo_floor_cents/100).toFixed(2)}** on ${p.channels.join(', ')} (${p.start_utc} to ${p.end_utc})`),\n  \"\",\n  `## 2. Neutral Test-Buy Intake Queue (${records.length} Candidate Record(s))`,\n  ...(records.length\n    ? records.map((r, i) => `${i + 1}. **${r.seller_label || r.seller_id || 'Seller'}** (${r.marketplace}) · Observed: $${(Number(r.observed_price_cents || r.effective_price_cents || 0)/100).toFixed(2)} · Differences recorded: ${(r.observed_differences ?? []).length} · Contrary/matching evidence preserved: ${(r.contrary_or_matching_evidence ?? []).length}`)\n    : [\"- No unauthorized below-policy candidates require Test-Buy inspection in this wave.\"]),\n  \"\",\n  \"## 3. Independent Chain-of-Custody Verification\",\n  `- **RFC 8785 JCS SHA-256 Digest:** \\`${scan.evidence_sha256}\\``,\n  `- **Browser Verifier (Local Web Crypto, Zero Upload):** https://brandguardkit.knovalabs.com/tools/map-evidence-verifier`,\n  \"- **Offline CLI Verifier (MIT, 0 Deps):** \\`node verifier/verify-receipt.mjs receipt.json\\`\",\n  \"\",\n  \"> **Scope Notice:** Evidence Export & Human Review ONLY. Both observed differences and contrary/matching evidence are preserved neutrally for independent counsel determination.\",\n].join('\\n');\n\nreturn [{\n  json: {\n    snapshot_id: scan.snapshot_id,\n    status: scan.verdict ?? scan.status,\n    evidence_sha256: scan.evidence_sha256,\n    offline_verifier_url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\",\n    promo_windows_applied: promos,\n    neutral_test_buy_records: records,\n    counsel_handoff_memo_md: memoMd,\n    legal_boundary: \"Evidence Export & Human Review ONLY — preserves both observed_differences[] and contrary_or_matching_evidence[] for counsel review.\"\n  }\n}];"
+        "jsCode": "// Courtroom-Grade Neutral Counsel Handoff Memo + Promo Protection Audit\nconst ev = $input.first().json;\nconst scan = $('Run Promo-Safe 3-Channel Scan').item.json;\nconst cfg = $('00 \u00b7 Brand & SKU Config').item.json;\nconst records = ev.items ?? [];\nconst promos = cfg.scan_input.promo_windows ?? [];\n\nconst memoMd = [\n  `# Counsel & Brand Ops Neutral Evidence Handoff \u2014 ${cfg.scan_input.asin}`,\n  `**Snapshot:** \\`${scan.snapshot_id}\\` | **Standard MAP:** $${(cfg.scan_input.map_floor_cents/100).toFixed(2)} | **Status:** ${scan.verdict ?? scan.status}`,\n  \"\",\n  \"## 1. Authorized Promo Shield Applied (Zero Friendly Fire)\",\n  ...promos.map((p) => `- Window \\`${p.id}\\` (${p.seller_scope}): floor **$${(p.promo_floor_cents/100).toFixed(2)}** on ${p.channels.join(', ')} (${p.start_utc} to ${p.end_utc})`),\n  \"\",\n  `## 2. Neutral Test-Buy Intake Queue (${records.length} Candidate Record(s))`,\n  ...(records.length\n    ? records.map((r, i) => `${i + 1}. **${r.seller_label || r.seller_id || 'Seller'}** (${r.marketplace}) \u00b7 Observed: $${(Number(r.observed_price_cents || r.effective_price_cents || 0)/100).toFixed(2)} \u00b7 Differences recorded: ${(r.observed_differences ?? []).length} \u00b7 Contrary/matching evidence preserved: ${(r.contrary_or_matching_evidence ?? []).length}`)\n    : [\"- No unauthorized below-policy candidates require Test-Buy inspection in this wave.\"]),\n  \"\",\n  \"## 3. Independent Chain-of-Custody Verification\",\n  `- **RFC 8785 JCS SHA-256 Digest:** \\`${scan.evidence_sha256}\\``,\n  `- **Browser Verifier (Local Web Crypto, Zero Upload):** https://brandguardkit.knovalabs.com/tools/map-evidence-verifier`,\n  \"- **Offline CLI Verifier (MIT, 0 Deps):** \\`node verifier/verify-receipt.mjs receipt.json\\`\",\n  \"\",\n  \"> **Scope Notice:** Evidence Export & Human Review ONLY. Both observed differences and contrary/matching evidence are preserved neutrally for independent counsel determination.\",\n].join('\\n');\n\nreturn [{\n  json: {\n    snapshot_id: scan.snapshot_id,\n    status: scan.verdict ?? scan.status,\n    evidence_sha256: scan.evidence_sha256,\n    offline_verifier_url: \"https://brandguardkit.knovalabs.com/tools/map-evidence-verifier\",\n    promo_windows_applied: promos,\n    neutral_test_buy_records: records,\n    counsel_handoff_memo_md: memoMd,\n    legal_boundary: \"Evidence Export & Human Review ONLY \u2014 preserves both observed_differences[] and contrary_or_matching_evidence[] for counsel review.\"\n  }\n}];"
       }
     },
     {
@@ -285,7 +285,7 @@
         520
       ],
       "parameters": {
-        "jsCode": "// 3-Tier Error Audit Safety Net — never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-05-counsel\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
+        "jsCode": "// 3-Tier Error Audit Safety Net \u2014 never fail silently at 6:00 AM\nconst err = $input.first()?.json ?? {};\nreturn [{\n  json: {\n    status: \"ERROR_CAPTURED\",\n    template: \"n8n-tpl-cloud-05-counsel\",\n    timestamp_utc: new Date().toISOString(),\n    error_code: err.error ?? err.code ?? \"UPSTREAM_OR_NETWORK_ERROR\",\n    message: err.message ?? \"Check execution log and reconcile via GET /v1/operations/{idempotency_key} before retrying.\",\n    credits_charged: 0,\n    recovery_rule: \"NEVER mint a new Idempotency-Key on retry. Reconcile the existing key first.\"\n  }\n}];"
       }
     }
   ],
@@ -294,14 +294,14 @@
       "main": [
         [
           {
-            "node": "00 · Brand & SKU Config",
+            "node": "00 \u00b7 Brand & SKU Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "00 · Brand & SKU Config": {
+    "00 \u00b7 Brand & SKU Config": {
       "main": [
         [
           {
