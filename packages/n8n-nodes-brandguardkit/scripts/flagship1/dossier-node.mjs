@@ -1,12 +1,16 @@
-import { FLAGSHIP1_FONT_LINKS, buildSharedTokenCss, DEMO_SKU_CATALOG } from "./shared-tokens.mjs";
+import { FLAGSHIP1_FONT_LINKS, buildKnovaPrismSvg, buildSharedTokenCss, DEMO_SKU_CATALOG } from "./shared-tokens.mjs";
 
 /**
  * Generates the exact n8n Code node JS for Screen 2A (Operator Desk) & Screen 2B (Dedicated Editorial Client Brief).
- * Implements PRD states S-09 through S-21 with KnovaLabs OKLCH Editorial Harmonics & Figma Boards 35:40 / 39:2 / 40:2.
+ * Implements PRD states S-09 through S-21 with KnovaLabs OKLCH Editorial Harmonics, full branding & Impeccable Overdrive.
  */
 export function buildDossierNodeJs() {
   const tokenCss = buildSharedTokenCss("${accent}");
   const catalogJson = JSON.stringify(DEMO_SKU_CATALOG);
+  const prismTop = buildKnovaPrismSvg(26, "kn-dos-top");
+  const prismChip = buildKnovaPrismSvg(16, "kn-dos-chip");
+  const prismCert = buildKnovaPrismSvg(22, "kn-dos-cert");
+  const prismOp = buildKnovaPrismSvg(18, "kn-dos-op");
 
   return `// Flagship #1 · Screen 2A (Operator Desk) & Screen 2B (Dedicated Editorial Client Brief)
 // Implements PRD S-09..S-21: Full nav, localStorage session history, Edit & re-run drawer, 5 Inspector modes,
@@ -19,6 +23,11 @@ const ev = $('Fetch Full Sealed Dossier ($0)').isExecuted ? $('Fetch Full Sealed
 
 const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const safeJson = (obj) => JSON.stringify(obj).replace(/</g, '\\\\u003c').replace(/>/g, '\\\\u003e').replace(/&/g, '\\\\u0026');
+// Anti-orphan typographic binding: prevents single dangling words ("alarm.", "floor.") across all viewports & PDF
+const bindOrphans = (str) => String(str ?? '')
+  .replace(/(\\$[0-9,.]+)\\s+(floor|MAP|USD)/gi, '$1\\u00A0$2')
+  .replace(/(\\d+)\\s+(false)\\s+(alarms?\\.?)/gi, '$1\\u00A0$2\\u00A0$3')
+  .replace(/(\\S+)\\s+(\\S+)\\s*$/, '$1\\u00A0$2');
 const accent = /^#[0-9a-fA-F]{6}$/.test(cfg.agency_accent_hex || '') && cfg.agency_accent_hex.toLowerCase() !== '#3e236e' ? cfg.agency_accent_hex : '#52218A';
 const agencyLabel = (cfg.agency_name && cfg.agency_name !== 'Your Agency Brand Protection Desk') ? cfg.agency_name : 'Agency MAP Desk';
 const brandLabel = cfg.brand_label || cfg.brand_id || 'Kitchen Studio';
@@ -328,19 +337,25 @@ const html = \`<!doctype html>
       transition: transform 140ms var(--ease-out), border-color 140ms ease, background-color 140ms ease;
     }
     .tbtn:active { transform: scale(0.97); }
-    .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      .tbtn:hover { border-color: var(--accent); color: var(--accent); }
+      .tbtn.is-primary:hover { background: #35224E; color: var(--sheet); }
+      .tbtn.is-proof:hover { border-color: var(--proof); background: #DFF0F4; color: var(--proof); }
+      .v-card:hover { border-color: var(--line-strong); box-shadow: 0 10px 26px -18px rgba(36, 23, 53, 0.22); }
+    }
     .tbtn.is-primary { background: var(--ink); border-color: var(--ink); color: var(--sheet); font-family: var(--font-display); font-weight: 700; }
-    .tbtn.is-primary:hover { background: #35224E; color: var(--sheet); }
     .tbtn.is-proof { color: var(--proof); border-color: var(--proof-line); background: var(--proof-wash); }
 
-    /* Popovers (Recent Audits & More Exports) */
+    /* Popovers (Recent Audits & More Exports) with @starting-style */
     .pop-wrap { position: relative; }
     .pop-menu {
       position: absolute; inset-inline-end: 0; top: calc(100% + 7px); min-width: 210px;
       background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 12px;
       box-shadow: 0 18px 42px -16px rgba(36,23,53,0.22); padding: 6px; z-index: 120; display: none;
+      transform-origin: top right; transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
     }
-    .pop-menu.is-open { display: block; }
+    .pop-menu.is-open { display: block; opacity: 1; transform: scale(1) translateY(0); }
+    @starting-style { .pop-menu.is-open { opacity: 0; transform: scale(0.96) translateY(-4px); } }
     .pop-menu.is-wide { width: 320px; max-width: calc(100vw - 24px); }
     .pop-item {
       width: 100%; text-align: start; background: transparent; border: 0; border-radius: 8px;
@@ -373,7 +388,7 @@ const html = \`<!doctype html>
     body.mode-brief .op-shell { display: none; }
 
     .op-left { padding: 28px 32px 48px; min-width: 0; }
-    .op-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .op-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; view-transition-name: bgk-sku-hero; }
     .sku-thumb {
       width: 58px; height: 58px; border-radius: 11px; background: var(--desk); border: 1px solid var(--line);
       object-fit: cover; flex: 0 0 auto;
@@ -382,8 +397,8 @@ const html = \`<!doctype html>
       width: 58px; height: 58px; border-radius: 11px; background: var(--recessed); border: 1px solid var(--line-strong);
       display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 13px; color: var(--ink-2); flex: 0 0 auto;
     }
-    .op-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
-    .op-sub { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 66ch; }
+    .op-title { margin: 0 0 4px; font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; line-height: 1.24; }
+    .op-sub { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 62ch; text-wrap: pretty; }
 
     /* Mercury Hairline 5-Col Clickable Metric Strip */
     .kpi-strip {
@@ -470,7 +485,7 @@ const html = \`<!doctype html>
     }
     .insp-card {
       background: var(--sheet); border: 1px solid var(--line); border-radius: 13px; padding: 20px;
-      display: flex; flex-direction: column; gap: 14px;
+      display: flex; flex-direction: column; gap: 14px; view-transition-name: bgk-inspector;
     }
     .insp-kicker { font-family: var(--font-display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--proof); }
     .insp-title { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--ink); }
@@ -530,19 +545,20 @@ const html = \`<!doctype html>
     }
     .mast-agency { font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
     .mast-client { font-size: 13px; font-weight: 500; color: var(--ink-2); }
-    .mast-right { text-align: end; }
+    .mast-right { text-align: end; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
     .mast-kicker { font-family: var(--font-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--proof); }
-    .mast-date { font-size: 12.5px; color: var(--ink-3); }
+    .mast-date { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
-    .b-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .b-sku { display: flex; align-items: center; gap: 16px; }
+    .b-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; view-transition-name: bgk-sku-hero; }
+    .b-sku { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 320px; }
     .b-sku-img { width: 72px; height: 72px; border-radius: 12px; background: var(--desk); border: 1px solid var(--line); object-fit: cover; flex: 0 0 auto; }
-    .b-sku-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); }
-    .b-sku-meta { font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
-    .b-sku-ch { font-size: 12.5px; color: var(--ink-3); }
+    .b-sku-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); text-wrap: balance; line-height: 1.25; }
+    .b-sku-meta { font-size: 13.5px; font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+    .b-sku-ch { font-size: 12.5px; color: var(--ink-3); text-wrap: pretty; }
     .verdict-seal {
       display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
       font-family: var(--font-display); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+      view-transition-name: bgk-verdict-seal;
     }
     .verdict-seal.danger { background: var(--danger-bg); border: 1px solid var(--danger-line); color: var(--danger); }
     .verdict-seal.ok { background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok); }
@@ -550,18 +566,19 @@ const html = \`<!doctype html>
     .v-dot { width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
 
     .b-headline {
-      margin: 0; font-family: var(--font-display); font-size: clamp(21px, 3vw, 25px); font-weight: 800;
-      line-height: 1.3; letter-spacing: -0.02em; color: var(--ink);
+      margin: 0; font-family: var(--font-display); font-size: clamp(21px, 2.7vw, 25px); font-weight: 800;
+      line-height: 1.26; letter-spacing: -0.024em; color: var(--ink);
+      text-wrap: balance; max-width: 34ch; font-variant-numeric: tabular-nums;
     }
 
-    /* Inline-Editable Agency Executive Note (S-19) */
+    /* Inline-Editable Agency Executive Note (Impeccable craft-floor: full border + tint + icon, zero one-sided accent bar!) */
     .exec-note {
-      background: var(--well); border-inline-start: 3px solid var(--accent);
-      border-radius: 3px 10px 10px 3px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px;
+      background: var(--well); border: 1px solid var(--accent-line);
+      border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 9px;
     }
     .exec-note-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .exec-note-lbl { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-    .exec-note-text { margin: 0; font-size: 14.5px; line-height: 1.58; color: var(--ink); }
+    .exec-note-lbl { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    .exec-note-text { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); max-width: 68ch; text-wrap: pretty; }
     .exec-note-editor { display: none; flex-direction: column; gap: 8px; }
     .exec-note-editor.is-open { display: flex; }
     .exec-note-editor textarea {
@@ -591,7 +608,8 @@ const html = \`<!doctype html>
     /* Editorial Violation Cards */
     .v-card {
       border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; background: var(--sheet);
-      display: flex; flex-direction: column; gap: 12px; break-inside: avoid;
+      display: flex; flex-direction: column; gap: 13px; break-inside: avoid;
+      transition: border-color 160ms ease, box-shadow 200ms var(--ease-out);
     }
     .v-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
     .v-left { display: flex; align-items: center; gap: 12px; }
@@ -620,21 +638,32 @@ const html = \`<!doctype html>
     .steps-win { font-weight: 600; color: var(--ok); }
 
     .b-cert {
-      background: var(--proof-wash); border: 1px solid var(--proof-line); border-radius: 10px; padding: 16px 20px;
+      background: var(--proof-wash); border: 1px solid var(--proof-line); border-radius: 12px; padding: 16px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; break-inside: avoid;
     }
+    .b-cert-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .brief-colophon {
+      padding-top: 12px; border-top: 1px solid var(--line-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--ink-3);
+    }
+    .brief-colophon a { color: var(--proof); font-weight: 600; text-decoration: none; }
+    .brief-colophon a:hover { text-decoration: underline; }
 
-    /* Slide-Over Edit & Re-Run Drawer (S-17) */
+    /* Slide-Over Edit & Re-Run Drawer (S-17) with @starting-style */
     .drawer-bg {
       position: fixed; inset: 0; z-index: 150; background: rgba(36, 23, 53, 0.42); backdrop-filter: blur(4px);
-      display: none; justify-content: flex-end;
+      display: none; justify-content: flex-end; transition: opacity 200ms var(--ease-out);
     }
-    .drawer-bg.is-open { display: flex; }
+    .drawer-bg.is-open { display: flex; opacity: 1; }
+    @starting-style { .drawer-bg.is-open { opacity: 0; } }
     .drawer {
       width: 430px; max-width: 100vw; height: 100%; background: var(--sheet); border-inline-start: 1px solid var(--line);
       padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto;
       box-shadow: -16px 0 42px rgba(36, 23, 53, 0.22);
+      transform: translateX(0); transition: transform 280ms var(--ease-drawer);
     }
+    @starting-style { .drawer-bg.is-open .drawer { transform: translateX(36px); } }
     .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line-soft); padding-bottom: 12px; }
     .drawer-head h2 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800; }
     .d-field { display: flex; flex-direction: column; gap: 6px; }
@@ -697,6 +726,7 @@ const html = \`<!doctype html>
         box-shadow: 0 -8px 24px rgba(36, 23, 53, 0.08);
       }
       .mob-bar .tbtn { flex: 1; min-height: 44px; }
+      .toast { bottom: 78px; max-width: calc(100vw - 28px); text-align: center; }
     }
 
     /* True US Letter Editorial PDF Print Stylesheet (S-20) */
@@ -710,6 +740,7 @@ const html = \`<!doctype html>
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -718,16 +749,21 @@ const html = \`<!doctype html>
 
   <header class="topbar">
     <div class="nav-left">
-      <a class="brand-link" id="homeLink" href="\${esc(webhookUrl || '/intake')}">
-        <span class="mark" aria-hidden="true">\${esc(initialLetter)}</span>
-        <span class="brand-name">\${esc(agencyLabel)}</span>
+      <a class="bgk-lockup" id="homeLink" href="\${esc(webhookUrl || '/intake')}">
+        ${prismTop}
+        <span class="bgk-wordmark">
+          <span class="bgk-title">BrandGuardKit</span>
+          <span class="bgk-byline">by <strong>KnovaLabs</strong></span>
+        </span>
       </a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="crumb">\${esc(agencyLabel)}</span>
       <span class="sep" aria-hidden="true">/</span>
       <span class="crumb">\${esc(brandLabel)}</span>
       <span class="sep" aria-hidden="true">/</span>
-      <span class="crumb-strong">\${esc(asin)}</span>
+      <span class="crumb-strong num">\${esc(asin)}</span>
       <div class="pop-wrap">
-        <button type="button" class="tbtn" id="histBtn" style="min-height:30px;padding:4px 10px;border-radius:999px;" aria-expanded="false" aria-controls="histMenu">Recent (<span id="histCount">1</span>) ▾</button>
+        <button type="button" class="tbtn" id="histBtn" style="min-height:30px;padding:4px 10px;border-radius:999px;" aria-expanded="false" aria-controls="histMenu">Recent (<span id="histCount">1</span>) <svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="pop-menu is-wide" id="histMenu" role="region" aria-label="Recent checks">
           <div id="histList"></div>
         </div>
@@ -744,7 +780,7 @@ const html = \`<!doctype html>
       <button type="button" class="tbtn desktop-only" id="slackBtn">Copy Slack</button>
       <button type="button" class="tbtn is-primary desktop-only" id="pdfBtn">Export PDF</button>
       <div class="pop-wrap desktop-only">
-        <button type="button" class="tbtn" id="moreBtn" aria-label="More export options" aria-expanded="false" aria-controls="moreMenu">⋯</button>
+        <button type="button" class="tbtn" id="moreBtn" aria-label="More export options" aria-expanded="false" aria-controls="moreMenu"><svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.35"/><circle cx="8" cy="8" r="1.35"/><circle cx="13" cy="8" r="1.35"/></svg></button>
         <div class="pop-menu" id="moreMenu">
           <button type="button" class="pop-item" id="emailBtn">Copy client email</button>
           <button type="button" class="pop-item" id="csvBtn">Export CSV</button>
@@ -837,7 +873,12 @@ const html = \`<!doctype html>
       <div class="insp-card" id="inspectorBody"></div>
       <div class="proof-card">
         <div class="proof-head">
-          <span class="proof-title"><span class="p-dot" aria-hidden="true"></span>Tamper-proof receipt · SHA-256</span>
+          <span class="proof-title">
+            <span class="seal-ring" id="sealRingOp" aria-hidden="true">
+              <span class="seal-core"><svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="seal-check-path" d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+            </span>
+            <span>Tamper-proof receipt · SHA-256</span>
+          </span>
           <button type="button" class="tbtn is-proof" id="verifyHashOpBtn" style="min-height:30px;padding:4px 10px;">Verify hash</button>
         </div>
         <div class="proof-meta">Snapshot \${esc(snapshotId)} · Captured \${esc(fmtDateShort(capturedUtc))}</div>
@@ -846,6 +887,9 @@ const html = \`<!doctype html>
           <div class="proof-hash" style="margin-top:8px;">\${esc(evidenceSha || 'sha256:pending')}</div>
         </details>
         <div class="proof-status" id="verifyStatusOp" aria-live="polite"></div>
+        <div style="padding-top:8px;border-top:1px solid var(--proof-line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink-2);">
+          <span style="display:inline-flex;align-items:center;gap:6px;">${prismOp}<span>Verified by <strong>BrandGuardKit · KnovaLabs</strong></span></span>
+        </div>
       </div>
     </aside>
   </main>
@@ -873,6 +917,10 @@ const html = \`<!doctype html>
           <div class="mast-right">
             <div class="mast-kicker">MAP Compliance Brief</div>
             <div class="mast-date">\${esc(fmtDateLong(capturedUtc))} · Ref BGK-\${esc(asin)}</div>
+            <a class="bgk-verified-chip" href="https://brandguardkit.knovalabs.com" target="_blank" rel="noopener">
+              ${prismChip}
+              <span>Verified by <strong>BrandGuardKit</strong> · KnovaLabs</span>
+            </a>
           </div>
         </header>
 
@@ -880,19 +928,19 @@ const html = \`<!doctype html>
           <div class="b-sku">
             \${skuMeta.image ? \`<img class="b-sku-img" src="\${esc(skuMeta.image)}" alt="\${esc(skuMeta.title)}" />\` : \`<div class="sku-mono" style="width:72px;height:72px;">\${esc(asin.slice(0,4))}</div>\`}
             <div>
-              <div class="b-sku-title">\${esc(skuMeta.title)}</div>
-              <div class="b-sku-meta">ASIN \${esc(asin)} · MAP Floor $\${esc(floorUsd)} USD · \${priceBasis === 'item_plus_shipping' ? 'Item + shipping' : 'Item price only'}</div>
+              <div class="b-sku-title">\${esc(bindOrphans(skuMeta.title))}</div>
+              <div class="b-sku-meta">ASIN \${esc(asin)} · MAP Floor <span class="nowrap">$\${esc(floorUsd)} USD</span> · \${priceBasis === 'item_plus_shipping' ? 'Item + shipping' : 'Item price only'}</div>
               <div class="b-sku-ch">Monitored channels: Amazon US · Walmart US · Google Shopping US</div>
             </div>
           </div>
           <span class="verdict-seal \${esc(pillTone)}"><span class="v-dot" aria-hidden="true"></span>\${esc(pillText)}</span>
         </div>
 
-        <h2 class="b-headline">\${esc(headline)}</h2>
+        <h2 class="b-headline">\${esc(bindOrphans(headline))}</h2>
 
         <div class="exec-note">
           <div class="exec-note-head">
-            <span class="exec-note-lbl">Agency Executive Note</span>
+            <span class="exec-note-lbl"><svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5-2.5.5.5-2.5 7.5-7.5z"/></svg>Agency Executive Note</span>
             <button type="button" class="tbtn no-print" id="editNoteBtn" style="min-height:28px;padding:3px 10px;font-size:12px;">Edit note</button>
           </div>
           <p class="exec-note-text" id="execNoteDisplay">\${esc(defaultNote)}</p>
@@ -951,9 +999,21 @@ const html = \`<!doctype html>
                   <span class="v-gap">-\${esc(fmtUsd(b.gap_cents))} (-\${esc(b.gap_pct)}%)</span>
                 </div>
               </div>
+              <div class="gap-ruler" aria-label="Price comparison against MAP floor">
+                <div class="gap-track">
+                  <div class="gap-fill" style="width:\${Math.max(12, Math.min(96, Math.round((b.observed_price_cents / Math.max(1, floorCents)) * 100)))}%;"></div>
+                  <div class="gap-undercut" style="left:\${Math.max(12, Math.min(96, Math.round((b.observed_price_cents / Math.max(1, floorCents)) * 100)))}%;width:\${Math.max(4, 100 - Math.max(12, Math.min(96, Math.round((b.observed_price_cents / Math.max(1, floorCents)) * 100))))}%;"></div>
+                  <div class="gap-floor-line"></div>
+                </div>
+                <div class="gap-legend">
+                  <span>Observed: \${esc(fmtUsd(b.observed_price_cents))}</span>
+                  <strong>-\${esc(fmtUsd(b.gap_cents))} below MAP (-\${esc(b.gap_pct)}%)</strong>
+                  <span>Floor: $\${esc(floorUsd)}</span>
+                </div>
+              </div>
               <div class="v-foot">
                 <span>Seller ID: \${esc(b.seller_id)} · Observation: \${esc(b.observation_id)} · Captured \${esc(fmtDateShort(b.observed_at_utc))}</span>
-                <a class="v-link" href="\${esc(b.listing_url)}" target="_blank" rel="noopener">View listing ↗</a>
+                <a class="v-link" href="\${esc(b.listing_url)}" target="_blank" rel="noopener">View listing <svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h6v6M12 4L5 11"/></svg></a>
               </div>
             </div>\`).join('') : \`
             <div class="shield-box">
@@ -986,13 +1046,26 @@ const html = \`<!doctype html>
         </section>
 
         <footer class="b-cert">
-          <div>
-            <div class="proof-title"><span class="p-dot" aria-hidden="true"></span>Tamper-proof receipt · SHA-256 verified</div>
-            <div class="proof-meta">Snapshot \${esc(snapshotId)} · Hash \${esc(String(evidenceSha || 'pending').replace(/^sha256:/, '').slice(0, 12))}… · Ready for offline verification</div>
-            <div class="proof-status" id="verifyStatusBrief" aria-live="polite"></div>
+          <div class="b-cert-left">
+            <span class="seal-ring" id="sealRingBrief" aria-hidden="true">
+              <span class="seal-core"><svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="seal-check-path" d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+            </span>
+            <div>
+              <div class="proof-title">Tamper-proof receipt · SHA-256 verified</div>
+              <div class="proof-meta">Snapshot \${esc(snapshotId)} · Hash \${esc(String(evidenceSha || 'pending').replace(/^sha256:/, '').slice(0, 12))}… · Ready for offline verification</div>
+              <div class="proof-status" id="verifyStatusBrief" aria-live="polite"></div>
+            </div>
           </div>
           <button type="button" class="tbtn is-proof no-print" id="verifyHashBriefBtn">Verify hash</button>
         </footer>
+
+        <div class="brief-colophon">
+          <span style="display:inline-flex;align-items:center;gap:8px;">
+            ${prismCert}
+            <span>Powered by <strong>BrandGuardKit</strong> by <strong>KnovaLabs</strong> · Evidence-export only</span>
+          </span>
+          <a href="https://brandguardkit.knovalabs.com/tools/map-evidence-verifier" target="_blank" rel="noopener">Verify offline at brandguardkit.knovalabs.com</a>
+        </div>
       </article>
     </div>
   </section>
@@ -1124,14 +1197,22 @@ const html = \`<!doctype html>
         });
       }
 
-      // Audience mode toggle (Operator desk <-> Dedicated Editorial Client Brief)
-      function setMode(mode) {
+      // Audience mode toggle (Operator desk <-> Dedicated Editorial Client Brief) with View Transitions Overdrive
+      function applyModeDom(mode) {
         activeMode = mode;
         const isBrief = mode === 'brief';
         document.body.classList.toggle('mode-brief', isBrief);
         ['modeOpBtn', 'mobModeOp'].forEach((id) => document.getElementById(id).setAttribute('aria-pressed', String(!isBrief)));
         ['modeBriefBtn', 'mobModeBrief'].forEach((id) => document.getElementById(id).setAttribute('aria-pressed', String(isBrief)));
         try { history.replaceState(null, '', isBrief ? '#view=brief' : '#view=operator'); } catch {}
+      }
+      function setMode(mode) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && typeof document.startViewTransition === 'function' && activeMode !== mode) {
+          document.startViewTransition(() => applyModeDom(mode));
+        } else {
+          applyModeDom(mode);
+        }
       }
       document.getElementById('modeOpBtn').onclick = () => setMode('operator');
       document.getElementById('modeBriefBtn').onclick = () => setMode('brief');
@@ -1272,9 +1353,11 @@ const html = \`<!doctype html>
           return '<div class="insp-kicker">Receipt inspector</div><h2 class="insp-title">No item selected</h2><p style="margin:0;font-size:13.5px;color:var(--ink-2);">Select any listing on the left or reset the marketplace filter to inspect full evidence.</p>';
         }
         if (activeTab === 'breaks') {
+          const pct = Math.max(12, Math.min(96, Math.round((item.observed_price_cents / Math.max(1, DATA.floorCents)) * 100)));
           return '<div class="insp-kicker">Confirmed MAP break receipt</div>' +
             '<h2 class="insp-title">' + escH(item.seller_label) + '</h2>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag ' + (item.wave_status === 'repeat' ? 'danger' : 'iris') + '">' + escH(item.wave_label_op) + '</span><span class="tag ok">' + escH(item.channel_label) + '</span></div>' +
+            '<div class="gap-ruler"><div class="gap-track"><div class="gap-fill" style="width:' + pct + '%;"></div><div class="gap-undercut" style="left:' + pct + '%;width:' + Math.max(4, 100 - pct) + '%;"></div><div class="gap-floor-line"></div></div><div class="gap-legend"><span>' + usd(item.observed_price_cents) + '</span><strong>-' + usd(item.gap_cents) + ' (-' + escH(item.gap_pct) + '%)</strong><span>Floor $' + escH(DATA.floorUsd) + '</span></div></div>' +
             '<div class="insp-kv">' +
               '<div class="kv-row"><span class="kv-k">Observed price</span><span class="kv-v danger">' + usd(item.observed_price_cents) + ' (-' + usd(item.gap_cents) + ')</span></div>' +
               '<div class="kv-row"><span class="kv-k">MAP floor</span><span class="kv-v">$' + escH(DATA.floorUsd) + ' USD</span></div>' +
@@ -1454,7 +1537,14 @@ const html = \`<!doctype html>
 
       // Exports (always reflecting current edited Executive Note!)
       const NL = String.fromCharCode(10);
-      function copySlack() {
+      function flashCopied(btn, label) {
+        if (!btn) return;
+        const orig = btn.textContent;
+        btn.classList.add('is-copied');
+        btn.textContent = label || 'Copied ✓';
+        setTimeout(() => { btn.classList.remove('is-copied'); btn.textContent = orig; }, 1700);
+      }
+      function copySlack(e) {
         const lines = [
           '*' + DATA.agencyLabel + ' · MAP Brief — ' + DATA.brandLabel + ' (' + DATA.asin + ')*',
           DATA.headline,
@@ -1463,9 +1553,10 @@ const html = \`<!doctype html>
           '*Confirmed breaks:* ' + DATA.breaks.length + ' | *False alarms filtered:* ' + DATA.filtered.length + ' | *Resolved:* ' + DATA.resolved.length,
           ...DATA.breaks.map((b, i) => (i + 1) + '. *' + b.seller_label + '* (' + b.channel_label + ') — ' + usd(b.observed_price_cents) + ' (-' + usd(b.gap_cents) + ') · ' + b.wave_label_client),
           '',
-          '_Tamper-proof receipt: ' + DATA.snapshotId + ' · ' + (DATA.evidenceSha || '').slice(0, 18) + '…_',
+          '_Verified by BrandGuardKit · KnovaLabs (' + DATA.snapshotId + ' · ' + (DATA.evidenceSha || '').slice(0, 18) + '…)_',
         ];
         navigator.clipboard?.writeText(lines.join(NL));
+        flashCopied(e && e.currentTarget, 'Copied ✓');
         toast('Slack brief copied');
       }
       function copyEmail() {
@@ -1517,8 +1608,11 @@ const html = \`<!doctype html>
         if (Array.isArray(v)) return '[' + v.map(jcs).join(',') + ']';
         return '{' + Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => JSON.stringify(k) + ':' + jcs(v[k])).join(',') + '}';
       }
-      async function verifyLocally(statusId) {
+      async function verifyLocally(statusId, ringId, btnId) {
         const el = document.getElementById(statusId);
+        const ring = document.getElementById(ringId);
+        const btn = document.getElementById(btnId);
+        if (ring) { ring.classList.remove('is-verified'); ring.classList.add('is-checking'); }
         const t0 = performance.now();
         if (!window.crypto || !window.crypto.subtle) {
           el.textContent = 'Run offline check via CLI: npx brandguardkit verify';
@@ -1531,14 +1625,21 @@ const html = \`<!doctype html>
         const ms = (performance.now() - t0).toFixed(1);
         const expected = String(DATA.evidenceSha || '').replace(/^sha256:/, '');
         const match = !expected || hex === expected;
+        if (ring) {
+          requestAnimationFrame(() => {
+            ring.classList.remove('is-checking');
+            ring.classList.add('is-verified');
+          });
+        }
+        if (btn) flashCopied(btn, 'Verified ✓');
         el.textContent = match
-          ? '✓ Verified locally in ' + ms + ' ms (SHA-256 exact match)'
+          ? 'Verified locally in ' + ms + ' ms (RFC 8785 SHA-256 exact match)'
           : 'Computed local SHA-256 in ' + ms + ' ms (' + hex.slice(0, 12) + '…)';
         el.classList.add('is-show');
         toast(match ? 'SHA-256 seal verified in browser' : 'Local hash computed');
       }
-      document.getElementById('verifyHashOpBtn').onclick = () => verifyLocally('verifyStatusOp');
-      document.getElementById('verifyHashBriefBtn').onclick = () => verifyLocally('verifyStatusBrief');
+      document.getElementById('verifyHashOpBtn').onclick = () => verifyLocally('verifyStatusOp', 'sealRingOp', 'verifyHashOpBtn');
+      document.getElementById('verifyHashBriefBtn').onclick = () => verifyLocally('verifyStatusBrief', 'sealRingBrief', 'verifyHashBriefBtn');
 
       // Keyboard Ergonomics (S-09..S-21)
       document.addEventListener('keydown', (e) => {

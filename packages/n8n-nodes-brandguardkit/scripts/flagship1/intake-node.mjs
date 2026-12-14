@@ -1,12 +1,14 @@
-import { FLAGSHIP1_FONT_LINKS, buildSharedTokenCss, DEMO_SKU_CATALOG } from "./shared-tokens.mjs";
+import { FLAGSHIP1_FONT_LINKS, buildKnovaPrismSvg, buildSharedTokenCss, DEMO_SKU_CATALOG } from "./shared-tokens.mjs";
 
 /**
  * Generates the exact n8n Code node JS for Screen 1: Audit Workbench (/intake).
- * Implements PRD states S-01 through S-08 with KnovaLabs OKLCH Editorial Harmonics.
+ * Implements PRD states S-01 through S-08 with KnovaLabs OKLCH Editorial Harmonics & Impeccable craft.
  */
 export function buildIntakeNodeJs() {
   const tokenCss = buildSharedTokenCss("${accent}");
   const catalogJson = JSON.stringify(DEMO_SKU_CATALOG);
+  const prismTop = buildKnovaPrismSvg(28, "kn-in-top");
+  const prismFoot = buildKnovaPrismSvg(20, "kn-in-foot");
 
   return `// Flagship #1 · Screen 1: Agency MAP Audit Workbench (KnovaLabs OKLCH Editorial Harmonics)
 // Implements PRD S-01..S-08: Smart URL->ASIN parser, Zero-JSON Allowlist/Promo chips, Recent Audits switcher, 4-stage overlay & error recovery.
@@ -73,8 +75,10 @@ const html = \`<!doctype html>
       position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: 320px; max-width: calc(100vw - 24px);
       background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 12px;
       box-shadow: 0 18px 42px -16px rgba(36,23,53,0.22); padding: 8px; z-index: 120; display: none;
+      transform-origin: top right; transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
     }
-    .hist-menu.is-open { display: block; }
+    .hist-menu.is-open { display: block; opacity: 1; transform: scale(1) translateY(0); }
+    @starting-style { .hist-menu.is-open { opacity: 0; transform: scale(0.96) translateY(-4px); } }
     .hist-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 8px; border-bottom: 1px solid var(--line-soft); font-size: 11.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
     .hist-clear { background: none; border: 0; color: var(--proof); font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px; }
     .hist-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
@@ -125,6 +129,11 @@ const html = \`<!doctype html>
     .preset-btn:active { transform: scale(0.97); }
     .preset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .preset-btn.is-active { background: var(--accent-wash); border-color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      .preset-btn:hover { border-color: var(--accent-line); background: var(--well); transform: translateY(-1px); }
+      .preset-btn.is-active:hover { background: var(--accent-wash); border-color: var(--accent); }
+      .btn-run:hover { background: #35224E; transform: translateY(-1px); }
+    }
     .p-thumb {
       width: 38px; height: 38px; border-radius: 8px; background: var(--desk); border: 1px solid var(--line);
       object-fit: cover; flex: 0 0 auto;
@@ -232,7 +241,6 @@ const html = \`<!doctype html>
     }
     .btn-run:active { transform: scale(0.97); }
     .btn-run:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .btn-run:hover { background: #35224E; }
     .btn-run:disabled { opacity: 0.7; cursor: wait; }
     .kbd { font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: #3B2B52; color: var(--sheet); }
 
@@ -307,16 +315,19 @@ const html = \`<!doctype html>
 
   <header class="topbar">
     <div class="nav-left">
-      <a class="brand-link" href="\${esc(webhookUrl || '/intake')}">
-        <span class="mark" aria-hidden="true">\${esc(initialLetter)}</span>
-        <span class="brand-name">\${esc(agencyLabel)}</span>
+      <a class="bgk-lockup" href="\${esc(webhookUrl || '/intake')}">
+        ${prismTop}
+        <span class="bgk-wordmark">
+          <span class="bgk-title">BrandGuardKit</span>
+          <span class="bgk-byline">by <strong>KnovaLabs</strong></span>
+        </span>
       </a>
       <span class="sep" aria-hidden="true">/</span>
-      <span class="crumb-sub">New MAP check</span>
+      <span class="crumb-sub">\${esc(agencyLabel)}</span>
     </div>
     <div class="nav-right">
       <div class="hist-wrap">
-        <button type="button" class="hist-btn" id="histBtn" hidden aria-expanded="false" aria-controls="histMenu">Recent (<span id="histCount">0</span>) ▾</button>
+        <button type="button" class="hist-btn" id="histBtn" hidden aria-expanded="false" aria-controls="histMenu">Recent (<span id="histCount">0</span>) <svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="hist-menu" id="histMenu" role="region" aria-label="Recent client checks">
           <div class="hist-head">
             <span>Recent checks (this browser)</span>
@@ -487,7 +498,7 @@ const html = \`<!doctype html>
           <div class="preview-meta">
             <div class="preview-kicker">Live listing preview</div>
             <div class="preview-title" id="previewTitle">Countertop Blender E310, 48 oz</div>
-            <a id="previewLink" class="preview-link" href="https://www.amazon.com/dp/\${esc(initAsin)}" target="_blank" rel="noopener">Open Amazon listing ↗</a>
+            <a id="previewLink" class="preview-link" href="https://www.amazon.com/dp/\${esc(initAsin)}" target="_blank" rel="noopener">Open Amazon listing <svg class="ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h6v6M12 4L5 11"/></svg></a>
           </div>
         </div>
 
@@ -511,6 +522,14 @@ const html = \`<!doctype html>
         <button type="submit" class="btn-run" id="runBtnMob">Run MAP check</button>
       </div>
     </form>
+
+    <footer class="bgk-colophon">
+      <a class="bgk-colophon-brand" href="https://brandguardkit.knovalabs.com" target="_blank" rel="noopener">
+        ${prismFoot}
+        <span>BrandGuardKit by KnovaLabs</span>
+      </a>
+      <span>Zero-install n8n workflow · RFC 8785 SHA-256 sealed receipts</span>
+    </footer>
   </main>
 
   <!-- 4-Stage Calm Live Execution Overlay + Error Recovery (S-07, S-08) -->
