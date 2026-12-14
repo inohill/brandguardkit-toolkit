@@ -77,7 +77,7 @@ def main() -> None:
     )
     for item in scan.get("flagged_comparable", []):
         price_cents = item.get("advertised_price_cents", item.get("price_cents", 0))
-        seller = item.get("seller_display_name") or item.get("seller_name_raw") or item.get("seller_id") or "Unknown Seller"
+        seller = item.get("seller_label") or item.get("seller_id") or "Unknown Seller"
         chan = item.get("channel") or item.get("marketplace") or item.get("channel_id") or "marketplace"
         print(f"   - BREAK: {seller} ({chan}) ${price_cents / 100:.2f}")
 
